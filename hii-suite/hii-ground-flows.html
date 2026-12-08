@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HII Ground Flows: Current State and To-Be</title>
+<style>
+  :root{--navy:#0d2d6b;--blue:#006699;--deep:#003560;--deep2:#004F82;--teal:#00C99C;--wash:#f7f9fb;--ink:#1a1a1a;--muted:#6b7280;--muted2:#9ca3af;--line:#e2eaf0;--line2:#d0dce8;--amber:#b45309;--amberbg:#fef3c7;--red:#b91c1c;--redbg:#fef2f2;--greenbg:#e6f7f1}
+  *{box-sizing:border-box} html,body{margin:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--wash);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .top{background:var(--navy);color:#fff} .top-in{max-width:1060px;margin:0 auto;padding:22px 24px 18px}
+  .top h1{margin:0;font-size:20px;font-weight:700} .top p{margin:6px 0 0;font-size:13px;color:#b8c8e0;max-width:820px}
+  .wrap{max-width:1060px;margin:0 auto;padding:20px 24px 64px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .bar button{padding:8px 13px;border-radius:9px;font-size:13px;font-weight:650;color:var(--deep);border:1px solid var(--line2);background:#fff;cursor:pointer}
+  .bar button.on{background:var(--deep);color:#fff;border-color:var(--deep)} .bar .hint{margin-left:auto;font-size:12.5px;color:var(--muted)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  .card h2{margin:0 0 8px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2)}
+  .card p{margin:6px 0} .small{font-size:12.5px} .muted{color:var(--muted)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px} th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-size:10.5px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .map{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:16px}
+  .map h2{margin:0 0 8px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2)}
+  .chain{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .chip{border:1px solid var(--line2);background:var(--wash);border-radius:10px;padding:9px 11px;font-weight:650;font-size:12.5px;color:var(--deep);cursor:pointer;text-align:left}
+  .chip:hover{border-color:var(--blue)} .chip.central{border-color:var(--teal);background:var(--greenbg)} .chip .n{color:var(--muted2);margin-right:4px} .arr{color:var(--muted2);font-weight:700}
+  .phase{font-size:11px;font-weight:750;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:var(--deep);border-radius:8px;padding:7px 12px;margin:20px 0 10px}
+  .phase.p2{background:var(--blue)} .phase.p3{background:var(--navy)}
+  .mod{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+  .modhead{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;cursor:pointer;background:#fff;border:0;font:inherit;text-align:left}
+  .modhead:hover{background:#f4f8fb}
+  .num{width:30px;height:30px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:750;font-size:13px;flex:none}
+  .num.central{background:var(--teal);color:var(--deep)}
+  .modhead .t{flex:1;min-width:0} .modhead .t b{display:block;font-size:15px;color:var(--deep)} .modhead .t span{font-size:12.5px;color:var(--muted)}
+  .pill{font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;border:1px solid var(--line2);background:var(--wash);color:var(--deep);white-space:nowrap}
+  .pill.sys{background:#eef4f9} .pill.miss{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
+  .pill.built{background:var(--greenbg);border-color:#a7e8d5;color:#065f46} .pill.not{background:var(--redbg);border-color:#fecaca;color:var(--red)} .pill.hard{background:var(--redbg);border-color:#fecaca;color:var(--red)}
+  .chev{font-size:18px;color:var(--muted2);transition:transform .2s} .mod.open .chev{transform:rotate(90deg)}
+  .body{display:none;padding:0 16px 16px 58px} .mod.open .body{display:block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px} @media (max-width:760px){.grid{grid-template-columns:1fr}.body{padding-left:16px}}
+  .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px} .box h3{margin:0 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .box p,.box li{font-size:13px;margin:4px 0} .box ul{margin:4px 0;padding-left:18px}
+  .missbox{border:1px solid #fcd34d;background:var(--amberbg);border-radius:10px;padding:12px 14px}
+  .missbox h3{margin:0 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--amber)}
+  .missbox ul{margin:4px 0;padding-left:18px;font-size:13px}
+  .ctrl{border:1px solid #fecaca;background:var(--redbg);border-radius:10px;padding:12px 14px;margin-top:12px} .ctrl b{color:var(--red)}
+  td.tbd{color:var(--amber);font-weight:650} .hidden{display:none}
+  .status-Built{color:#065f46;font-weight:700} .status-Building{color:var(--amber);font-weight:700} .status-Not{color:var(--red);font-weight:700} .status-Partial{color:var(--amber);font-weight:700} .status-Open{color:var(--amber);font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <h1>HII Ground Flows: Current State and To-Be</h1>
+  <p>Rebuilt flows for the Logix program. Procurement is rebuilt from the 10 step current state flow, updated with the User Handbook v1.0, 20 October 2026, and the Procurement Process by phase deck, 14 August 2024. The other core processes are rebuilt from the Full Scope function inventory and the Handbook. Each step shows its status in HII Ground: Built, Building, Not in HII Ground, or Open.</p>
+</div></div>
+<div class="wrap">
+  <div class="bar">
+    <button onclick="setAll(true)">Expand all</button>
+    <button onclick="setAll(false)">Collapse all</button>
+    <button id="missBtn" onclick="toggleMissing()">Show open items only</button>
+    <span class="hint">Click a step in a map, or a module below, to open it.</span>
+  </div>
+
+  <div class="card">
+    <h2>Traceability strip: requirement to current state to HII Ground to status</h2>
+    <p class="small muted">Requirement source: Logix task order, Section C.5.1.6, Mod P00033, 30 September 2026, and Section G. Current state source: Full Scope Portals and Processes Excel, created 26 January 2026. HII Ground status source: User Handbook v1.0, 20 October 2026, and Portal Review July 2026. Open means no source in this set states the status.</p>
+    <table>
+      <tr><th>Requirement</th><th>Current state (Smartsheet / SharePoint)</th><th>HII Ground module</th><th>Status</th></tr>
+      <tr><td>C.5.1.6 a: MFA, role-based views</td><td>Open: no access control function listed in the Excel</td><td>Overview / Program Configuration, Okta, ALB authenticate-oidc, RBAC</td><td class="status-Built">Built</td></tr>
+      <tr><td>C.5.1.6 b: Dashboard per TDL, 14 fields</td><td>Funding by TDL / MIPR / Project Code, TDL Forecasts, PO Status, PRs, Voucher Report</td><td>Overview, Financial: Summary strip, Projects and Funding, Forecasting, CLINs, Funding Allocation, ROMs</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 c: Staffing roster, name, TDL, role, location, clearance</td><td>Personnel Roster, FTE by TDL, Workflow POCs, Subcontractor POCs, HRIS Alpha Roster</td><td>Staffing: positions, person, vacancy dates, requisition IDs, rosters by TDL</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 d: Workflow, RIPs / CTPs</td><td>RIP Tracker, RIP Revision Archive, RFQ, PO, PR Tracking</td><td>Procurement: RIPs</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 d: Workflow, TARs</td><td>TAR / TR Tracker, OY1 TAR / TR Trackers, TAR Change Requests</td><td>Travel: TARs and Trip Reports</td><td class="status-Built">Built</td></tr>
+      <tr><td>C.5.1.6 d: Workflow, Deliverables</td><td>Deliverables Tracker, EWP Tracker, PNR Tracker</td><td>Deliverables: CDRL Submission Queue and Schedule</td><td class="status-Built">Built</td></tr>
+      <tr><td>C.5.1.6 d: Workflow, EWP / Overtime, TDLs</td><td>EWP Tracker, PNR Tracker; TDL Detail sheet empty</td><td>Open: no EWP, overtime, or TDL workflow described in the Handbook</td><td class="status-Open">Open</td></tr>
+      <tr><td>C.5.1.6 e: Financial health views, granularity set by Government</td><td>Funding Tracker (MODs), DSO Summary, TDL Forecasts, Spend Plans, CLIN reporting, ceiling analyses, 71 Finance rows</td><td>Financial: Summary strip, Projects and Funding, Forecasting, Funding Allocation</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 f: Organized document library</td><td>Document Storage, SharePoint, CUI deliverable files</td><td>Deliverables attachments, Program Configuration Attachment Categories, S3 document store</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 g: Risk management</td><td>Open: no risk function in the Excel</td><td>Risk: register, 5 by 5 likelihood times impact, mitigation, dates, status</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>C.5.1.6 h: Lessons-learned database</td><td>Open: no lessons-learned function in the Excel</td><td>Open: no lessons-learned module in the Handbook</td><td class="status-Open">Open</td></tr>
+      <tr><td>G.2 / G.3: Invoices via ASSIST, draft invoice Excel to COR and GTM first</td><td>Draft Invoice submission, DSO_report and AP_Approval_Actions in OnBase, voucher_report in Costpoint</td><td>Financial: Draft Invoices to AAS, Reconcile Codes; ASSIST submission outside HII Ground</td><td class="status-Partial">Partially Built</td></tr>
+      <tr><td>G.4: Task order closeout</td><td>Open: no closeout function in the Excel</td><td>Not started: Portal Review July 2026, transition / closeout processes not currently built, system capable</td><td class="status-Not">Not started</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>How to read status</h2>
+    <p><span class="pill built">Built in HII Ground</span> The Handbook, 20 October 2026, describes the capability as present. <span class="pill not">Not in HII Ground</span> The capability is in Smartsheet, Costpoint, OnBase, ASSIST, eQUIP, or HII Way, not in HII Ground. <span class="pill miss">Building / Open</span> Building means the Handbook says coming later, System Administrator only. Open means no source in this set states the status.</p>
+    <p class="small muted">Workflow chains in the Handbook are examples. Programs configure their own workflows. The MPR standard chain shown is STINGRAI's. Do not treat any example chain as the Logix chain without confirmation.</p>
+  </div>
+
+  <div id="sections"></div>
+
+  <div class="card">
+    <h2>Sources</h2>
+    <p class="small muted">Logix task order extraction, Mod P00033, 30 September 2026. User Handbook v1.0, 20 October 2026. SSP Supporting Diagrams, generated 24 June 2026, modified 5 October 2026. Full Scope Portals and Processes Excel, created 26 January 2026. Procurement Process by phase deck, 14 August 2024. Portal Review, July 2026. Procurement shell, 7 December 2026, from Mark Johnson's three documents. Full scope visual, 7 December 2026.</p>
+  </div>
+</div>
+<script>
+var SECTIONS = [
+{title:"A. Procurement, rebuilt", map:"Mission Partner Request, ROM, RFQ, Corporate Procurement, RIP, Purchase Request, PO Award, Receiving, EQUIP, Invoicing, Closeout", mods:[
+{phase:"Phase 1 - Pre-award", n:"1", title:"Mission Partner Request", sub:"A mission partner need, captured somehow", sys:"TBD", status:"Not", central:false,
+ what:"The lifecycle starts when a mission partner says they need something. It can arrive as an email, a notepad, or a formal request. In the Aug 2024 deck, the TDL Lead builds a PWS or specifications, identifies vendors that meet requirements, fills out Procurement Entry Forms, adds the ICO Checklist and a risk check, confirms requirements and funding availability with the mission partner, and submits to the MOL for approval, PWS specifically.",
+ owner:"Mission partner, with TDL Lead as receiver", out:"Documented need. PWS or specifications, Procurement Entry Forms, ICO Checklist. No ID yet.",
+ data:[["Need description","Mission partner request","Required","Known"],["PWS or specifications","TDL Lead","Required","Known, Aug 2024 deck"],["Procurement Entry Forms, ICO Checklist, risk check","TDL Lead","Required","Known, Aug 2024 deck"],["TDL number","TDL Lead","Required","Open: when is it assigned"],["Requester name and org","Mission partner","Required","Open"]],
+ missing:["What counts as a valid request, email vs formal, and who logs it first.","When a TDL number is assigned, and by whom.","What happens if the request is vague or incomplete.","No HII Ground module is described for this step in the Handbook. Status: Not in HII Ground."]},
+{phase:"Phase 1 - Pre-award", n:"2", title:"ROM - Rough Order of Magnitude", sub:"Central planning artifact. Words and dollars.", sys:"Smartsheet ROM Tracker", status:"Not", central:true,
+ what:"HII replies: here is what we think you are asking for, and here is what we believe it costs. The ROM sets the ceiling. It is preliminary and revisable. The ROM template consolidates assumptions, scope, estimates, vendor information, and inputs from Operations, RFQ, Finance, and Travel. In the Aug 2024 deck, Project Control validates contract ceiling, funding, and ROM. In HII Ground, ROMs appear as a Financial tab, on some programs they set TDL ceilings (From ROM), HII only. There is no ROM workflow in HII Ground in the Handbook.",
+ owner:"TDL Lead, with PMA", out:"ROM, with ROM ID.",
+ data:[["ROM ID","Smartsheet ROM Tracker","System generated","Known"],["TDL number","ROM template","Required","Known"],["Labor estimate, by CLIN 1","ROM template","Required","Known"],["Travel estimate, CLIN 2","Travel team","As needed","Known"],["Materials estimate, CLIN 3","Pre-award / logistics","As needed","Known"],["Material details","Costpoint material management module, if used","As needed","Open: access, fields, and status unresolved"],["ODCs, CLIN 4","ROM template","As needed","Known"],["Pricing assumptions, rev number and why","ROM template","Required","Known"],["Vendor information","ROM template","As needed","Open: which fields are required"],["ROMs tab in HII Ground","Financial, HII only","Read only","Known, Handbook Ch 9.1"]],
+ missing:["Which ROM fields are mandatory before it can move to RFQ.","How a labor only ROM differs from a materials ROM, in fields and in routing.","How revisions are tracked, rev number, date, and reason.","Costpoint material management module: what fields it holds, whether Logix can use it, who uses it today, and whether it can be the material system of record and feed HII Ground. Access and status are unresolved.","No ROM approval workflow is described in HII Ground. The Excel lists ROM to GSA approval as a Finance workflow process, Medium (inferred)."]},
+{phase:"Phase 1 - Pre-award", n:"3", title:"RFQ - Request for Quote", sub:"Formal solicitation to vendors", sys:"Smartsheet RFQ Tracker", status:"Building", central:false,
+ what:"Formal RFQ goes out to vendors. Vendor quotes come back as cost support. In the Aug 2024 deck, Procurement / SCA reaches out to three vendors and obtains quotes, the TDL Lead posts three quotes and downselects a vendor or subcontractor, and the Preaward Log Cell writes the Sole Source Justification from TDL Lead documents. In HII Ground, Pre-Award (RFQ) is still being built and is visible to System Administrators only, per Handbook Ch 6.4, 20 October 2026.",
+ owner:"Pre-award team. Buyer for a specific order.", out:"RFQ, with RFQ ID. Vendor quotes.",
+ data:[["RFQ ID","Smartsheet RFQ Tracker","System generated","Known"],["ROM ID, linked","Smartsheet","Required","Known"],["Vendor list, three quotes","RFQ","Required","Known, Aug 2024 deck"],["Vendor quotes","Vendor","Required","Known"],["SSJ, sole or single source","SSJ document","When applicable","Known"],["Urgent Compelling SSJ","Mission Ops Lead, if needed","When applicable","Known, Aug 2024 deck"]],
+ missing:["How an RFQ links back to its ROM ID in the tracker, field name and format.","What a complete RFQ packet contains before it can move forward.","How sole source vs single source is decided, and who signs it.","RFQ in HII Ground: Building, System Administrator only, no date given in the Handbook."]},
+{phase:"Phase 1 - Pre-award", n:"3.5", title:"Corporate Procurement Processes", sub:"Between RFQ and RIP", sys:"Corporate, TBD", status:"Not", central:false,
+ what:"Corporate procurement processes sit between RFQ and RIP. In the Aug 2024 deck this is not one box, it is 12 lanes: AAS / MP, TDL Lead, Preaward Log Cell, Procurement, Project Control, ICO / Legal / Security, BOL, Rapid Procurement Tiger Team, Finance, MOL, Post-Award Log Cell, Subs. Procurement / SCA negotiates terms and conditions, insurance key for risk, onboards a vendor in Costpoint if necessary, and if foreign, establishes a payment mechanism with Finance and completes TRACE requirements. Project Control validates ceiling, funding, and ROM, and reviews the packet for finance terms. ICO / Security / Legal reviews the RIP packet for security issues, and if criteria are met, for international compliance, including foreign vendor, Foreign Military Sales, performance OCONUS, and work with a university. BOL gives final approval prior to RIP submission. The MOL reviews all PWS prior to subcontracts and determines if an OCONUS operational need triggers the Rapid Procurement Tiger Team.",
+ owner:"Corporate procurement. Buyer for a specific order.", out:"Open: what comes out of this step, and in what form.",
+ data:[["Process steps","Corporate procurement","TBD","Open: list the steps"],["Owner per step","Corporate procurement","TBD","Open"],["Time per step","Corporate procurement","TBD","Open: response time metric to be established after concurrence, Aug 2024 deck"],["Output to RIP","Corporate procurement","TBD","Open"],["ICO review triggers","ICO / Security / Legal","When applicable","Known: foreign vendor, FMS, OCONUS, university"],["PM approval threshold","BOL","Required","Open: written as GREATER THAN XXXXXX Dollars, a placeholder, Aug 2024 deck"]],
+ missing:["What happens in this step, in order, in the corporate flowchart itself. The Aug 2024 deck gives the lanes, not the corporate flowchart.","Who owns each part, and how long each part takes. Open questions in the Aug 2024 deck: how many days for PreAward procurement, how many days for ICO review.","Thresholds for when ICO / Legal / Security must review. Open, Aug 2024 deck."]},
+{phase:"Phase 1 - Pre-award", n:"4", title:"RIP - Request to Initiate Purchase", sub:"Central authorization artifact. Financial traceability anchor. Built in HII Ground.", sys:"HII Ground Procurement / Smartsheet RIP Tracker", status:"Built", central:true,
+ what:"The formal authorization. Documents customer approved execution authority, and serves as the basis for procurement activities. It is also the financial traceability anchor. Every cost must trace to an approved RIP. In HII Ground, a RIP requests materials, software, services, or other purchases charged to a CLIN. Example chain, Handbook Ch 6: Logistics, then Project Lead, then Finance, then GTM / MP, then PPM, then COR. Programs can also route specific CLINs through their own workflow. In the current state, the RIP Tracker is in Smartsheet, LOGIX RIP Tracker, with RIP Revision Archive as a separate Smartsheet.",
+ owner:"TDL Lead and government approver. In HII Ground: Logistics, Project Lead, Finance, GTM / MP, PPM, COR (example chain).", out:"RIP, with RIP ID.",
+ data:[["RIP ID","HII Ground / Smartsheet RIP Tracker","System generated","Known"],["Description, up to 150 characters, and purpose","RIP form","Required","Known, Handbook Ch 6.1"],["Requester, vendor, Additional requesters","RIP form","Required","Known"],["Option year, only open years offered","RIP form","Required","Known"],["CLIN","RIP form","Required","Known"],["Project (TDL)","RIP form","Required","Known"],["Sub-project / MIPR, if used","RIP form","As needed","Known: picking a Sub-project / MIPR that belongs to one MIPR fills the MIPR in"],["Item cost","RIP form","Required","Known"],["M and H, G and A, Total indirect, Fully burdened cost, Fee, Total NTE","RIP form, computed from CLIN rates","Computed","Known, Handbook Ch 6.1"],["Funding block, starting balance and balance after this RIP","RIP form","Shown","Known: dash with amber note means unavailable, not zero"],["Procurement method(s), ROM, Mark urgent, Verbal approval received","RIP form","Optional","Known: Mark urgent is a visible flag only, does not change routing"],["At least one supporting document","RIP form","Required","Known"],["Government view","HII Ground","Shown","Known: amounts and NTE, no Costpoint codes or Cost Point notes"]],
+ missing:["The full approval chain for Logix, in order. The Handbook chain is an example, not the Logix chain.","What triggers a needs clarification, and who gets notified.","How a RIP links to its ROM and RFQ IDs, so the chain is traceable."]},
+{phase:"Phase 1 - Pre-award", n:"5", title:"Purchase Request (PR)", sub:"Central execution-enabling artifact", sys:"Deltek Costpoint", status:"Building", central:true,
+ what:"Turns the approved requirement into an executable transaction in company procurement systems. This is the step where the work leaves Smartsheet and enters Costpoint. In the Aug 2024 deck, the Preaward Log Cell initiates the Purchase Request in Smartsheet, then edits and submits it in Costpoint after approval. In HII Ground, Post Award is still being built and is visible to System Administrators only, per Handbook Ch 6.4. Sub purchase requests from subs are in SharePoint in the current state, and PRs from Costpoint are tracked in Costpoint PR_Report and in the Smartsheet LOGIX PRs tracker.",
+ owner:"Open: who creates the PR, and who approves it in Costpoint.", out:"Purchase Request, with PR ID.",
+ data:[["PR ID","Deltek Costpoint","System generated","Known"],["RIP ID, linked","Costpoint","Required","Open: how the link is made, manual or automatic"],["PR details","Costpoint","Required","Open: which fields, and who enters them"],["Sub purchase requests","SharePoint","As needed","Known, Excel Procurement sheet"]],
+ missing:["Who creates the PR, and in what system, Smartsheet or Costpoint.","How the RIP ID travels into Costpoint, manual re-entry or automatic.","Which PR fields are required, and what breaks if they are blank.","PR in HII Ground: Building as part of Post Award, System Administrator only, no date given."]},
+{phase:"Phase 2 - Award", n:"6", title:"PO Award", sub:"Award is allowed only after RIP is fully approved", sys:"Deltek Costpoint", status:"Building", central:false,
+ what:"The award step. PO ID is the common identifier for purchase orders, subcontracts, and VROOZI purchases. In the Aug 2024 deck, Procurement / SCA confirms the quote and delivery schedule, awards the PO / Subk via Costpoint, and emails the PO / Subk to the LOGIX LOGCELL. PCARD and direct invoice do not generate a PO ID, and need alternate tracking. In HII Ground, Award is still being built and is visible to System Administrators only, per Handbook Ch 6.4.",
+ owner:"Buyer", out:"Purchase Order, with PO ID.",
+ data:[["PO ID","Deltek Costpoint","System generated","Known"],["RIP ID, linked","Costpoint","Required","Open"],["PR ID, linked","Costpoint","Required","Open"],["Vendor","Costpoint","Required","Open"],["Amount and CLIN","Costpoint","Required","Open"],["PO Status, from Costpoint","Smartsheet LOGIX PO Status / Costpoint PO_Line_Info","Shown","Known, Excel Procurement and Finance sheets"]],
+ missing:["How PCARD and direct invoice are tracked without a PO ID.","What the buyer checks before award, beyond RIP approval.","PO Award in HII Ground: Building, System Administrator only, no date given."]},
+{phase:"Phase 2 - Award", n:"", title:"Hard control 1", sub:"No award before an approved RIP", sys:"", status:"Built", central:false, control:true,
+ what:"RIP fully approved? No: stop. Yes: award. Any procurement execution performed before RIP approval is a formal contract breach. In the Aug 2024 deck, the Rapid Procurement Tiger Team note states award happens AFTER RIP approved, and the MOL sets priority for the team.",
+ owner:"Buyer and TDL Lead", out:"Award allowed, or stop.",
+ data:[["RIP approval status","Smartsheet RIP Tracker / HII Ground","Required","Known"],["Award date","Costpoint","Required","Open"]],
+ missing:["Is there a system check that blocks award, or is it a manual check by the buyer."]},
+{phase:"Phase 3 - Post-award", n:"7", title:"Receiving and Acceptance", sub:"Universal procurement convergence point", sys:"Deltek Costpoint", status:"Not", central:false,
+ what:"All procurement methods ultimately converge here: purchase orders, VROOZI, subcontracts, PCARD, and direct invoice. This is the point where the thing that was bought is received and accepted. In the Aug 2024 deck, the TDL Lead confirms receipt and acceptance with the Post Award Cell, fills out DD250, and tracks obligation to expenditure to budget. The Post Award Log Cell, for procurements only, no services, receives the purchase order in Smartsheet, tracks delivery and shipping, and identifies early shipments at risk.",
+ owner:"Open: who receives and who accepts.", out:"Receiving record, with Receiving ID.",
+ data:[["Receiving ID","Costpoint","System generated","Known"],["PO ID, linked","Costpoint","When applicable","Known"],["Quantity received","Receiving","Required","Open"],["Acceptance, yes or no","Receiving","Required","Open: who signs acceptance"],["DD250","TDL Lead","Required","Known, Aug 2024 deck"],["Receival Tracking","HII Ground, future state","As needed","Known, Portal Review July 2026: Receival Tracking in the Procurement future state, Low (inferred)"]],
+ missing:["Who receives, who accepts, and are they the same person.","How PCARD and direct invoice receipts are recorded without a PO ID.","What happens if what arrives does not match what was ordered.","Receiving in HII Ground: Not in HII Ground as a module in the Handbook. Receival Tracking is in the Portal Review future state only."]},
+{phase:"Phase 3 - Post-award", n:"8", title:"EQUIP - Government Property Accountability", sub:"If applicable", sys:"EQUIP", status:"Not", central:false,
+ what:"Government property accountability. Owner is custodian or post award logistics. In the Aug 2024 deck, the Post Award Log Cell receives CAP in eQUIP post acceptance, ensures all materials meet requirements with the TDL Lead and team, and owns the GFE / CAP / GFP accountability process, including return to vendor and remove EQUIP. The TDL Lead and the Post Award Cell also validate GFE, tracked in the Smartsheet LOGIX GFE tracker and LOGIX GFE Archive.",
+ owner:"Custodian / post award logistics", out:"EQUIP record, with EQUIP ID.",
+ data:[["EQUIP ID","EQUIP","System generated","Known"],["Receiving ID, linked","EQUIP","Required","Open"],["Property details","EQUIP","Required","Open: which fields"],["GFE validation","Smartsheet LOGIX GFE","Required","Known, Excel Procurement sheet"],["GFP monthly validation","HII Ground, future state","As needed","Known, Portal Review July 2026 and Excel Procurement right side, Medium (inferred)"]],
+ missing:["When EQUIP applies and when it does not.","Which property fields are required, and who enters them.","EQUIP in HII Ground: Not in HII Ground as a module in the Handbook. It is an external system, eQUIP."]},
+{phase:"Phase 3 - Post-award", n:"9", title:"Invoicing, OnBase, and Cost Recognition", sub:"Invoice package, then cost recognition", sys:"OnBase / Costpoint", status:"Partial", central:false,
+ what:"Invoice package in OnBase, then cost recognition. Not all costs become vouchers. Direct invoice and other approved mechanisms may follow alternate paths. The requirement is traceability to the approved RIP, not voucher creation. In the Aug 2024 deck, Project Control confirms the match of invoice, PO, and acceptance, approves the invoice to USG in OnBase and through Smartsheet, and tracks obligation to expense to budget. BOL approves the invoice prior to submission to AAS. Finance pays the vendor, submits the AAS draft invoice for approval, and submits the AAS invoice in ASSIST. Subs invoice HII via OnBase. In HII Ground, invoices are a submission type in the shared review pattern, and Financial has Draft Invoices to AAS and Reconcile Codes. ASSIST submission itself is outside HII Ground, per task order G.2.",
+ owner:"Open: who invoices, who recognizes cost.", out:"Invoice package. Cost recognized.",
+ data:[["Invoice amount","OnBase","Required","Open"],["RIP ID, linked","OnBase","Required","Open: how the link is made"],["Cost recognition date","Costpoint / OnBase","Required","Open"],["Voucher, or alternate path","OnBase","As applicable","Known: not all costs become vouchers"],["Invoice data, G.3","ASSIST / Excel draft invoice","Required","Known: task order G.3, labor by individual, indirect costs itemized, variances over 10 percent, materials with RIP / CTP number and variance, travel with TAR number and variance"],["Draft invoice to COR and GTM","Excel, before ASSIST","Required","Known, task order G.3"]],
+ missing:["How the RIP ID travels into OnBase, manual or automatic.","Who recognizes cost, and in what system.","What the Cognos export contains, and who runs it, how often.","Whether the full G.3 invoice detail is in HII Ground, or remains in Excel and ASSIST."]},
+{phase:"Phase 3 - Post-award", n:"10", title:"Procurement and RIP Closeout", sub:"Two workstreams, closed together", sys:"Costpoint / Smartsheet RIP Tracker", status:"Not", central:false,
+ what:"Procurement workstream: buyer, Deltek Costpoint, closed PO. Operations workstream: Smartsheet RIP Tracker, closed RIP, with final invoice amount, close checkbox, and RIP close date. In the Portal Review, July 2026, transition and closeout processes are not currently built into the model, but the system is capable. Current tables are lists, with links to resources and metrics pull from within each individual list. No dependencies. In the Excel, RIPs invoiced (close out) is a Procurement cradle to grave item, Medium (inferred).",
+ owner:"Buyer for PO closeout. Operations for RIP closeout.", out:"Closed PO, and closed RIP.",
+ data:[["Final invoice amount","RIP Tracker","Required","Known"],["Close checkbox","RIP Tracker","Required","Known"],["RIP close date","RIP Tracker","Required","Known"],["PO closed status","Costpoint","Required","Open"],["RIPs invoiced (close out)","HII Ground, future state","As needed","Known, Portal Review July 2026 and Excel, Medium (inferred)"]],
+ missing:["What must be true before a RIP can close, checklist.","Who confirms the final invoice amount, and against what.","How long closeout takes after final invoice.","Closeout in HII Ground: Not started, per Portal Review July 2026."]},
+{phase:"Phase 3 - Post-award", n:"", title:"Hard control 2", sub:"Financial traceability", sys:"", status:"Built", central:false, control:true,
+ what:"Every cost must trace to an approved RIP. Cost, to financial record, to approved RIP. This supports cost recognition, auditability, financial reconciliation, customer invoicing, and compliance validation. In the task order, G.3.3 requires materials and equipment invoicing to include the RIP or CTP number, approved RIP or CTP cost and variance from actual costs, and an explanation of variances over 10 percent.",
+ owner:"Finance and operations", out:"Traceable cost, or a gap to fix.",
+ data:[["Cost","Costpoint / OnBase","Required","Known"],["Financial record","Costpoint / OnBase","Required","Open"],["Approved RIP ID","RIP Tracker","Required","Known"],["RIP / CTP number on invoice","ASSIST / Excel draft invoice","Required","Known, task order G.3.3"]],
+ missing:["How traceability is checked today, manual audit or system report.","What happens when a cost cannot be traced to an approved RIP."]}
+]},
+{title:"B. Finance", map:"Funding and MODs, Spend plan and forecast, ROM, PO and PR tracking, Voucher and invoice, Draft invoice to GSA, Invoice in ASSIST, Reconcile and CLIN reporting", mods:[
+{phase:"Finance", n:"F1", title:"Funding and MODs", sub:"Funding Tracker, funding by TDL, MIPR, and project code", sys:"Smartsheet / HII Ground Financial", status:"Built", central:false,
+ what:"Track new and existing TO MODs, view funding at the MIPR level, at the TDL level, and at the project code level. In HII Ground, Financial Projects and Funding is drillable from task order CLIN to TDL to MIPR, and Funding Allocation shows how each MIPR is allocated across TDLs and CLIN roles, on MIPR-tracking programs.",
+ owner:"Finance, PC, PL, PM, MP, COR, PPM", out:"Funding Tracker, Funding by TDL, Funding by MIPR, Funding by Project Code.",
+ data:[["MODs, new and existing","Smartsheet LOGIX Funding Tracker","Required","Known"],["Funding by MIPR","Smartsheet / HII Ground","Required","Known"],["Funding by TDL","Smartsheet / HII Ground","Required","Known"],["Funding by Project Code","Smartsheet / HII Ground","Required","Known"],["CLIN balances, existing and incoming","HII Ground, future state","Required","Known, Excel Finance right side, Medium (inferred)"]],
+ missing:["Refresh timing for Costpoint figures in HII Ground, live or batch.","How the Government sets granularity per effort, TDL, funding document, or line of accounting."]},
+{phase:"Finance", n:"F2", title:"Spend plan, forecast, and rates", sub:"Spend Plans, TDL Forecasts, indirect rates", sys:"Smartsheet / HII Ground Financial", status:"Built", central:false,
+ what:"Manage spend plans, forecast TDLs for budget planning, track indirect rates. In HII Ground, Forecasting shows HII users Internal (raw cost) and External (fee applied) forecasts. Government users see one Forecasting tab, the external one. Spendplans, TDL and Project Forecasting, and HII and Sub Rates are listed as High priority in the Excel Finance right side.",
+ owner:"Finance, PC, PL", out:"Spend Plans, TDL Forecasts, HII Indirect Rates.",
+ data:[["Spend Plans","Smartsheet / HII Ground","Required","Known"],["TDL Forecasts","Smartsheet / HII Ground","Required","Known"],["Indirect rates","Smartsheet","Required","Known"],["Internal forecast, raw cost","HII Ground Financial","HII only","Known"],["External forecast, fee applied","HII Ground Financial","All","Known"]],
+ missing:["Forecast refresh timing and owner.","Whether rates are maintained in HII Ground or in Costpoint only."]},
+{phase:"Finance", n:"F3", title:"ROM tracking", sub:"ROM Tracker, ROM to GSA approval", sys:"Smartsheet ROM Tracker", status:"Not", central:false,
+ what:"Submit, review, and approve ROMs. In the Excel, ROM Tracking (LOFs?) is a General Funding item, Medium (inferred), and ROM to GSA approval is a Finance workflow process, Medium (inferred). In HII Ground, ROMs appear as a Financial tab, on some programs they set TDL ceilings (From ROM), HII only. There is no ROM approval workflow in HII Ground in the Handbook.",
+ owner:"PC, PS, PL, PM", out:"ROM, with ROM ID. ROM Tracker.",
+ data:[["ROM ID","Smartsheet LOGIX ROM Tracker","System generated","Known"],["ROM to GSA approval","Smartsheet / HII Ground, future state","Required","Open"],["ROMs tab","HII Ground Financial, HII only","Read only","Known"]],
+ missing:["ROM approval workflow, in HII Ground or in Smartsheet, step by step.","ROM Average Approval Days, ROM Average Internal Days, ROM Average Mission Partner Approval Days: targets are Open."]},
+{phase:"Finance", n:"F4", title:"PO and PR tracking from Costpoint", sub:"PO Status, PRs, purchase requests from subs", sys:"Costpoint / Smartsheet / SharePoint", status:"Partial", central:false,
+ what:"Track POs out of Costpoint and PRs out of Costpoint, populated directly from Costpoint into Smartsheet. Subcontractor purchase requests are submitted and reviewed in SharePoint. In HII Ground, Financial has Draft Invoices to AAS and Reconcile Codes, and Procurement has RIPs. PO and PR tracking as a Financial view is Partially Built, see Procurement steps 5 and 6 for the HII Ground status of PR and PO Award.",
+ owner:"PC, PROC, PM, PL, BUY, SUB, FIN", out:"PO Status, PRs, Subcontractor Purchase Request Submission.",
+ data:[["PO Status","Smartsheet LOGIX PO Status, populated from Costpoint","Shown","Known"],["PRs","Costpoint PR_Report / Smartsheet LOGIX PRs","Shown","Known"],["Sub purchase requests","SharePoint","Required","Known"],["Purchase Requests, financial mapping","HII Ground, future state","Required","Known, Excel Finance right side, Medium (inferred)"]],
+ missing:["Whether PO and PR status is live in HII Ground Financial, or only in Smartsheet and Costpoint."]},
+{phase:"Finance", n:"F5", title:"Voucher, invoice, and DSO", sub:"Voucher Report, DSO Summary, invoice submission", sys:"Costpoint / OnBase / Smartsheet", status:"Partial", central:false,
+ what:"Voucher reporting information out of Costpoint, DSO Summary Tracker, view all invoices in review in OnBase (DSO_report), view all approved invoices in OnBase (AP_Approval_Actions), view all vouchers in Costpoint (voucher_report), submit vendor invoices in OnBase, draft invoice submission to the Government in Smartsheet. In HII Ground, Draft Invoices to AAS and Reconcile Codes are in Financial, for Finance, PM, and PMO.",
+ owner:"Finance, PC, PM, COR, PPM", out:"Voucher Report, DSO Summary, Draft Invoice Submission Tracker, invoice in OnBase.",
+ data:[["Voucher Report","Smartsheet, populated from Costpoint","Shown","Known"],["DSO Summary","Smartsheet LOGIX DSO Summary Tracker","Shown","Known"],["Invoices in review, OnBase","OnBase DSO_report","Shown","Known"],["Approved invoices, OnBase","OnBase AP_Approval_Actions","Shown","Known"],["Vouchers, Costpoint","Costpoint voucher_report","Shown","Known"],["Draft Invoice submission","Smartsheet LOGIX Invoice Submission Tracker","Required","Known, Excel Finance right side, High"]],
+ missing:["Whether voucher and DSO views are in HII Ground Financial, or only in Smartsheet, Costpoint, and OnBase.","Automated Invoice Prep and OnBase Integration are listed as Low in the Excel Finance right side. What they mean in HII Ground is Open."]},
+{phase:"Finance", n:"F6", title:"Draft invoice to GSA, invoice in ASSIST, reconcile", sub:"Draft invoice Excel, ASSIST, Reconcile Codes", sys:"Excel / ASSIST / HII Ground Financial", status:"Partial", central:false,
+ what:"Submit a draft copy of an invoice backup in Excel to the AAS COR and GTM for review prior to submission to ASSIST. Submit simultaneous draft copies to both GSA and the client POC. Then submit invoices via ASSIST, manually entering CLIN charges into the ASSIST Invoice Service, with summary charges matching ASSIST for all CLINs. In HII Ground, Draft Invoices to AAS and Reconcile Codes match codes to Costpoint. ASSIST submission itself is outside HII Ground.",
+ owner:"Finance, COR, GTM, client POC", out:"Draft invoice Excel, invoice in ASSIST, reconciled codes.",
+ data:[["Draft invoice backup, Excel","Excel to COR and GTM","Required","Known, task order G.3"],["Invoice, ASSIST","ASSIST portal","Required","Known, task order G.2"],["CLIN charges, manual entry","ASSIST Invoice Service","Required","Known, task order G.2"],["Invoice data, G.3.1 to G.3.4","Excel spreadsheet, by individual, by CLIN","Required","Known, task order G.3"],["Reconcile Codes","HII Ground Financial","Finance, PM, PMO","Known, Handbook Ch 9.1"]],
+ missing:["Whether the full G.3 invoice detail is in HII Ground, or remains in Excel and ASSIST.","Invoice backup data, labor categories, rates, hours per labor category, is required by G.2. Where it lives in HII Ground is Open."]},
+{phase:"Finance", n:"F7", title:"CLIN reporting and ceiling analyses", sub:"CLIN Based Reporting, Ceiling Analyses, award fee", sys:"Smartsheet / HII Ground Financial", status:"Built", central:false,
+ what:"CLIN Based Reporting and Ceiling Analyses are listed in the Excel Finance right side, Medium (inferred). In HII Ground, CLINs, Modifications, Funding Sources show the contract CLINs, mods (SF-30s), and where funding came from, on the task order and contract only, HII and Finance. The Summary strip shows Executed Ceiling, Funded, and Billed. Award fee tracking is in the Excel for CMS (FMER), not for LOGIX in the Excel.",
+ owner:"Finance, PC, PM", out:"CLIN Based Reporting, Ceiling Analyses, Executed Ceiling, Funded, Billed.",
+ data:[["CLINs, Modifications, Funding Sources","HII Ground Financial","Shown","Known"],["Executed Ceiling, Funded, Billed","HII Ground Financial Summary strip","Shown","Known"],["Ceiling Analyses","Smartsheet / HII Ground, future state","Shown","Known, Excel Finance right side, Medium (inferred)"]],
+ missing:["Ceiling analysis method and owner in HII Ground.","Award fee by CLIN for LOGIX: Open in the Excel and in the Handbook."]}
+]},
+{title:"C. Travel", map:"Expense Authorization, TAR creation, TAR review, Urgent TAR, Trip, Trip Report, Expense Report, Invoice to GSA", mods:[
+{phase:"Travel", n:"T1", title:"Expense Authorization", sub:"EA, before the TAR", sys:"Smartsheet / Costpoint", status:"Not", central:false,
+ what:"Expense Authorization feeds the Travel Tracker, which feeds Project Info, in the ETAS current state. In the Excel Travel right side, Expense Authorizations are a connection to financial elements, Medium (inferred). In the Travel cradle to grave list, Expense authorization is the first item, followed by TAR to GSA, Expense report(s), TR to GSA, Invoices from subs, Invoice to GSA. That reading is an inference from layout in the Excel extraction.",
+ owner:"Open: who approves an EA, and in what system.", out:"Expense Authorization.",
+ data:[["Expense Authorization","Smartsheet ETAS Expense Authorization, directly out of Costpoint","Shown","Known"],["Expense Reports","Smartsheet ETAS Expense Reports, directly out of Costpoint","Shown","Known"]],
+ missing:["EA workflow, step by step, in HII Ground or in Smartsheet.","Whether EA is in HII Ground at all. The Handbook does not describe an EA module."]},
+{phase:"Travel", n:"T2", title:"TAR creation", sub:"TAR in HII Way, or in ePMO Travel", sys:"HII Way / HII Ground Travel", status:"Built", central:false,
+ what:"A TAR authorizes a trip and its estimated cost. Most travelers, including subcontractor travelers, submit TARs in HII Way, the HII travel portal. HII Way sends each one to HII Ground, where it is reviewed and approved. Travelers revise and correct through HII Way. ePMO Travel members can create a TAR in HII Ground: ePMO, Travel, All Work, New TAR, pick the task order and TDL, a blank draft opens with a DRAFT- number, draft notifies nobody, on Submit TAR it gets its real number and routes to step 1.",
+ owner:"Traveler, Travel team", out:"TAR, with TAR number.",
+ data:[["Itinerary, TDY locations, dates, nights, lodging, per diem","TAR form","Required","Known"],["First and last travel days at 75 percent per diem","TAR form","Computed","Known"],["Project code, from TDL, travel CLIN, Sub-project / MIPR","TAR form, HII only","Required","Known"],["Funding: Funded total, Cumulative amount, Balance, New balance","TAR form","Shown","Known: negative New balance in red if trip does not fit"]],
+ missing:["HII Way itself: Portal Review July 2026 states HII Way has not been completed, tested, or demonstrated. That is Open for HII Way, not for the TAR review in HII Ground."]},
+{phase:"Travel", n:"T3", title:"TAR review", sub:"Travel team, PM, PC, GTM, PPM, COR", sys:"HII Ground Travel", status:"Built", central:true,
+ what:"Review works as in the shared review pattern, Handbook Ch 3. Typical chain, example only: Travel team, then PM, then PC, then GTM / MP / PO, then PPM, then COR / ACOR. Each program's TAR workflow is set in Program Configuration. The Travel team can edit TAR fields in place at its step. ePMO Travel members can approve TAR and TR steps across their programs from ePMO, Travel, All Work. Verbal approvals: programs can require a verbal approval for travel within a set number of days (Program Rules). The Travel team records the approver's name and date, or records the approval on the approver's behalf. Once the TAR passes the last internal step, an amber line reads Figures as submitted to the government on a date, and funding figures stop moving. Editing the TAR back into review returns it to live figures.",
+ owner:"Travel team, PM, PC, GTM / MP / PO, PPM, COR / ACOR", out:"Approved TAR.",
+ data:[["TAR number","HII Ground","System generated","Known"],["Itinerary and totals","TAR form","Required","Known"],["Funding figures","TAR form","Shown","Known"],["Verbal approval, approver name and date","TAR form","When required","Known"]],
+ missing:["The Logix TAR chain, in order. The Handbook chain is an example."]},
+{phase:"Travel", n:"T4", title:"Urgent TAR", sub:"Act early if urgent", sys:"HII Ground Travel", status:"Built", central:false,
+ what:"Anyone who can edit the TAR clicks Mark urgent. Holders of any step flagged Act early if urgent in the workflow (often the PPM) are notified at once: Urgent: TAR needs your approval now. That reviewer opens the TAR and uses Approve now in the red Urgent, open now box, without waiting for earlier steps. Earlier steps still approve in order. When the chain reaches the early-approved step, it passes straight through.",
+ owner:"Traveler, PPM (often)", out:"Urgent TAR approved early at one step, then in order.",
+ data:[["Mark urgent","TAR form","As needed","Known"],["Act early if urgent flag","Workflow, Program Configuration","As needed","Known"]],
+ missing:["Which steps are flagged Act early if urgent for Logix. Open."]},
+{phase:"Travel", n:"T5", title:"Trip and Trip Report", sub:"TR reports what the trip actually cost", sys:"HII Way / HII Ground Travel", status:"Built", central:false,
+ what:"A trip report takes its number, program, and traveler from its TAR. Trip dates are blank because it reports actuals. Travelers attach receipts by category (lodging, airfare, and so on) and explain any cost over the estimate. Programs that allow it accept interim trip reports for long trips (TAR.I1, TAR.I2, and so on). The final report shows interim and total columns. Trip report status on every TAR: Awaiting TAR approval, Pending travel completion, Awaiting trip report (changes automatically the day after the trip ends), Trip report in draft / in review / returned / approved, Trip cancelled.",
+ owner:"Traveler, Travel team", out:"Trip Report, with receipts.",
+ data:[["Trip Report number, from TAR","HII Ground","System generated","Known"],["Receipts by category","Trip Report","Required","Known"],["Cost over estimate, explanation","Trip Report","When applicable","Known"],["Interim trip reports, TAR.I1, TAR.I2","Trip Report","When allowed","Known"]],
+ missing:["Which programs allow interim trip reports. Open for Logix."]},
+{phase:"Travel", n:"T6", title:"Expense Report and invoice to GSA", sub:"Expense reports out of Costpoint, travel invoicing", sys:"Costpoint / Smartsheet / ASSIST", status:"Partial", central:false,
+ what:"Expense reports out of Costpoint are visible in Smartsheet, LOGIX Expense Reports, populated directly from Costpoint, and ETAS Expense Reports, directly out of Costpoint. Travel invoicing, task order G.3.4, requires separate Excel worksheets for travel, with TAR number, approver name, approval date, travel days, dates, per diem, transportation, total charges, approved TAR cost and variance, explanation over 10 percent, and indirect handling rate. In the Travel cradle to grave list, the last items are Expense report(s), TR to GSA, Invoices from subs, Invoice to GSA.",
+ owner:"Travel team, Finance, PC, TT", out:"Expense Report, travel invoice in ASSIST.",
+ data:[["Expense Reports","Smartsheet, from Costpoint","Shown","Known"],["Travel invoice, G.3.4","Excel worksheets, ASSIST","Required","Known, task order G.3.4"],["TAR number, approver, approval date, on invoice","Travel invoice","Required","Known, task order G.3.4"]],
+ missing:["Whether expense reports and travel invoicing are in HII Ground Travel, or only in Smartsheet, Costpoint, and ASSIST.","Travel document output and upload are listed as High in the Excel Travel right side. What they mean in HII Ground is Open."]}
+]},
+{title:"D. Staffing", map:"HRIS Alpha Roster, Personnel Roster, Workflow POCs, FTE by TDL, Req Report, Labor report, Deployment", mods:[
+{phase:"Staffing", n:"S1", title:"Personnel Roster", sub:"Track all personnel working on the contract", sys:"Smartsheet / HII Ground Staffing", status:"Built", central:false,
+ what:"Track all personnel working on the LOGIX contract, and per program for DMATS, CMS, ETAS, and PRESS. In HII Ground, Staffing shows positions, each marked HII or subcontractor, with the person filling it, vacancy dates, and requisition IDs. Rosters group by TDL. The ADO current state uses HRIS (Alpha Roster) for all HII personnel, and Smartsheet Subcontractor POCs for subcontractors that require portal access.",
+ owner:"PERS, PM, SUP", out:"Personnel Roster, by TDL.",
+ data:[["Name","Roster","Required","Known"],["TDL","Roster","Required","Known"],["Functional role","Roster","Required","Known"],["Location","Roster","Required","Open: not listed in the Handbook Staffing section"],["Clearance level","Roster","Required","Open: not listed in the Handbook Staffing section"],["HII or subcontractor","HII Ground Staffing","Required","Known"],["Vacancy dates, requisition IDs","HII Ground Staffing","As needed","Known"]],
+ missing:["Location and clearance level, required by C.5.1.6 c, in HII Ground Staffing.","Whether the HRIS Alpha Roster feeds HII Ground, or is a separate system."]},
+{phase:"Staffing", n:"S2", title:"Workflow POCs and access", sub:"What roles and accesses employees need", sys:"Smartsheet / HII Ground Program Configuration", status:"Built", central:false,
+ what:"Track what roles and accesses LOGIX employees need, manages workflows and portal access. In HII Ground, Program Configuration, Team and Roles, is where access is granted, and Workflows is where the approval chain is set. Adding people requires email, role, and Costpoint project code (required, on a TDL it fills in automatically). Bulk upload by XLSX template is supported.",
+ owner:"PM, SUP, System Administrator", out:"Workflow POCs, Team and Roles.",
+ data:[["Workflow POCs","Smartsheet LOGIX Workflow POCs","Required","Known"],["Team and Roles","HII Ground Program Configuration","Required","Known"],["Costpoint project code","Program Configuration, adding people","Required","Known"]],
+ missing:["Whether Workflow POCs in Smartsheet and Team and Roles in HII Ground are the same list, or two lists to keep in sync."]},
+{phase:"Staffing", n:"S3", title:"FTE by TDL and workforce planning", sub:"Personnel FTE by TDL, Req Report, labor report", sys:"Smartsheet / Costpoint", status:"Partial", central:false,
+ what:"Personnel FTE by TDL for LOGIX, DMATS, and CMS. Workforce planning, Req Report for LOGIX, DMATS, and CMS. Labor reporting, Costpoint Labor report (desired), for LOGIX, PC. In HII Ground, Staffing shows positions, fills, and vacancies, and the Financial module shows funding and billing by project code. Whether FTE by TDL is in HII Ground Staffing as a view is Open.",
+ owner:"PERS, PM, PC", out:"Personnel FTE by TDL, Req Report, Labor report.",
+ data:[["Personnel FTE by TDL","Smartsheet","Shown","Known"],["Req Report","Smartsheet","Shown","Known"],["Labor report, Costpoint","Costpoint, desired","Shown","Known: listed as desired in the Excel, not as live"]],
+ missing:["FTE by TDL in HII Ground: Open.","Labor report in HII Ground: Open. The Excel lists it as desired, not as built."]},
+{phase:"Staffing", n:"S4", title:"Subcontractors and deployment", sub:"Subcontractor POCs, Deployment Tracker, Team Calendar", sys:"Smartsheet / SharePoint", status:"Not", central:false,
+ what:"Track all subcontractors that require portal access for each program. Deployment tracking for PRESS, in SharePoint, Deployment Tracker, with SUB, PM, FIN, PRO, PL roles. Team coordination for PRESS, in SharePoint, PRESS Team Calendar, with PM, FIN, PRO, COR, GTM / MP roles. Transition management for CMS, in Smartsheet, CMS Transition Tracker.",
+ owner:"PM, SUP, SUB, FIN, PRO, PL, COR, GTM / MP", out:"Subcontractor POCs, Deployment Tracker, Team Calendar, Transition Tracker.",
+ data:[["Subcontractor POCs","Smartsheet","Required","Known"],["Deployment Tracker","SharePoint","As needed","Known"],["Team Calendar","SharePoint","As needed","Known"],["Transition Tracker","Smartsheet CMS","As needed","Known"]],
+ missing:["Whether subcontractor POCs, deployment, and team calendar are in HII Ground, or only in Smartsheet and SharePoint. The Handbook does not describe them as HII Ground modules."]}
+]},
+{title:"E. Deliverables", map:"CDRL definition, Submission, PMO review, TPOC review, COR acceptance, Export for AAS, EWP and PNR", mods:[
+{phase:"Deliverables", n:"D1", title:"CDRL definition", sub:"What is owed, when, by which TDL", sys:"HII Ground Program Configuration", status:"Built", central:false,
+ what:"Define each CDRL under Deliverables with its frequency and first due date. For example, Monthly with first due 15 Sep makes every month's report due on the 15th, covering the previous month. On each TDL, tick the CDRLs that TDL owes. Make sure a deliverables workflow exists. Submissions are refused until one does. Check Deliverables, Schedule. The Expected but missing panel tells you what is still unset.",
+ owner:"PM, PMO", out:"CDRL definitions, Deliverables Schedule.",
+ data:[["CDRL number, name, frequency, first due date","Program Configuration, Deliverables","Required","Known"],["CDRLs ticked per TDL","Program Configuration, on a TDL","Required","Known"]],
+ missing:["Which CDRLs Logix owes, per TDL. Open in the sources."]},
+{phase:"Deliverables", n:"D2", title:"Submission", sub:"New submission, CDRL, due report, files", sys:"HII Ground Deliverables", status:"Built", central:false,
+ what:"Open Deliverables, Submission Queue, click New submission. Pick the CDRL from the list. Answer Which due report is this, choose the reporting period, e.g. August 2026, due 15 Sep. If only one is open it is chosen. If the document is not on the schedule, choose Not on the schedule. Fill in required fields, programs can add their own fields. Attach files and assign each to its category, required categories must be filled. Limits: 50 MB per file, 200 MB per submission. Submit. Item starts at step 1, first reviewer is notified. Choose the right due report, it decides which month the deliverable fulfils on the Schedule and in timeliness metrics. Picking the wrong month can make another month read as Late.",
+ owner:"Project Lead, PM, submitter", out:"Deliverable submission, in review.",
+ data:[["CDRL","Submission form","Required","Known"],["Due report, reporting period","Submission form","Required","Known"],["Required fields, marked with an asterisk","Submission form","Required","Known"],["Files, assigned to categories","Submission form","Required","Known: 50 MB per file, 200 MB per submission"]],
+ missing:["Which fields Logix adds per program. Open."]},
+{phase:"Deliverables", n:"D3", title:"Review: PMO, TPOC, COR", sub:"Submitter, PMO, TPOC, COR, Approved", sys:"HII Ground Deliverables", status:"Built", central:true,
+ what:"Typical chain, example only: Submitter, then PMO, then TPOC, then COR, then Approved. Dashed boxes are Government steps. Each program sets its own steps. Review: open from Your Action Items, the bell, or the queue's Your Review chip. Read Overview, open attachments with Preview. Approve and Sign, or Reject with a reason. Comments optional. Timeliness is judged by the day a deliverable reached the Government, the moment it passed the last HII step, in US Eastern time. Time in HII review before the due date does not count against you, but an item still in HII review after its due date is overdue. Rejections at an HII step are not counted as rejections in performance metrics. Government rejections are.",
+ owner:"Submitter, PMO, TPOC, COR", out:"Approved deliverable.",
+ data:[["Review chain","Deliverables workflow","Required","Known, example only"],["Timeliness badge, Early, On Time, Late","Deliverables Schedule","Shown","Known"],["Rejected, with reason","Deliverables workflow","When applicable","Known"]],
+ missing:["The Logix deliverables chain, in order. The Handbook chain is an example."]},
+{phase:"Deliverables", n:"D4", title:"Export approved for AAS", sub:"Export approved, up to 100 per export", sys:"HII Ground Deliverables", status:"Built", central:false,
+ what:"PMs and PMO, Export approved, choose date to filter on (Fully approved, Submitted, Due) and a from / to range, count updates, up to 100 deliverables per export. Download. The ZIP holds, for each deliverable, its generated PDF and an attachments folder.",
+ owner:"PM, PMO", out:"ZIP, generated PDF and attachments folder per deliverable.",
+ data:[["Export approved, date filter","Deliverables, Submission Queue","Required","Known"],["Up to 100 deliverables per export","Export","Limit","Known"]],
+ missing:["Whether AAS accepts the ZIP as submitted, or whether deliverables must also go through ASSIST. Open."]},
+{phase:"Deliverables", n:"D5", title:"EWP and PNR", sub:"EWP submission to GSA, PNR submission to GSA", sys:"Smartsheet", status:"Open", central:false,
+ what:"EWP tracking: submit, approve, and store EWPs, Smartsheet LOGIX EWP Tracker. PNR tracking: submit, approve, and store PNRs, Smartsheet LOGIX PNR Tracker. In the Excel right side, EWP submission to GSA is listed as High priority, PNR submission to GSA as Medium (inferred from fill). In the Handbook, no EWP or PNR workflow is described. In the Portal Review, July 2026, Deliverables future state lists Complete EWP submission workflow to GSA and Complete PNR submission workflow to GSA.",
+ owner:"Open: who submits and approves an EWP or PNR in HII Ground.", out:"EWP, PNR, submitted to GSA.",
+ data:[["EWP Tracker","Smartsheet LOGIX EWP Tracker","Shown","Known"],["PNR Tracker","Smartsheet LOGIX PNR Tracker","Shown","Known"],["EWP submission to GSA","HII Ground, future state","Required","Known, Excel right side, High"],["PNR submission to GSA","HII Ground, future state","Required","Known, Excel right side, Medium (inferred)"]],
+ missing:["EWP and PNR workflows in HII Ground: Open. No workflow is described in the Handbook.","EWP / Overtime workflow required by C.5.1.6 d: Open."]}
+]},
+{title:"F. TDL Detail", map:"TDL setup, hierarchy, CDRLs per TDL, no data in the Excel", mods:[
+{phase:"TDL Detail", n:"T1", title:"TDL Detail, no data in the sources", sub:"Excel sheet completely empty", sys:"Open", status:"Open", central:false,
+ what:"The Excel TDL Detail sheet is completely empty: dimension A1:A1, no values, no fills, no merged cells. The Metrics sheet and the Other sheet are also completely empty. That matters because the core 5 in the December 2026 meeting record included TDL Detail and Metrics as processes, and this file has sheets named for them with nothing in them. Whether they were never filled in, or were cleared, is not recorded in the file. In HII Ground, a TDL is a project under a task order. TDL and project mean the same level in the hierarchy. A Project Lead is the HII lead for one TDL. Program Configuration lets a program tick which task-order CDRLs a TDL owes, and Financial Projects and Funding is drillable from task order CLIN to TDL to MIPR. No TDL Detail flow, no TDL workflow, and no TDL data elements are given in any source.",
+ owner:"Open: who owns TDL Detail, and who fills it in.", out:"Open: no output is defined in any source.",
+ data:[["TDL Detail sheet","Excel","Empty","Known: completely empty"],["Metrics sheet","Excel","Empty","Known: completely empty"],["Other sheet","Excel","Empty","Known: completely empty"],["TDL as project","HII Ground hierarchy","Defined","Known, Handbook Ch 2.1"],["CDRLs ticked per TDL","HII Ground Program Configuration","Required","Known"],["Funding drillable to TDL","HII Ground Financial","Shown","Known"]],
+ missing:["Every TDL Detail data element: what fields, what system, who enters them, who reviews them.","TDL workflow required by C.5.1.6 d: Open.","Metrics: what metrics, where they are calculated, and who sees them. The Portal Review July 2026 Metrics page lists deliverable, TAR, and RIP metrics, with no PowerBI connectivity. Whether those metrics are in HII Ground, or in exported reports, is Open."]}
+]}
+];
+
+var secEl = document.getElementById('sections');
+var modIndex = 0;
+SECTIONS.forEach(function(sec){
+  var h = document.createElement('div');
+  h.className = 'card';
+  h.innerHTML = '<h2>' + sec.title + '</h2><p class="small muted">' + sec.map + '</p>';
+  secEl.appendChild(h);
+  var currentPhase = "";
+  sec.mods.forEach(function(m){
+    var i = modIndex++;
+    if(m.phase !== currentPhase){
+      currentPhase = m.phase;
+      var ph = document.createElement('div');
+      ph.className = 'phase' + (m.phase.indexOf('Phase 2')===0 || m.phase.indexOf('Finance')===0 ? ' p2' : m.phase.indexOf('Phase 3')===0 || m.phase.indexOf('Travel')===0 || m.phase.indexOf('Deliverables')===0 ? ' p3' : '');
+      ph.textContent = m.phase;
+      secEl.appendChild(ph);
+    }
+    var statusPill = m.status === 'Built' ? '<span class="pill built">Built in HII Ground</span>' : m.status === 'Building' ? '<span class="pill miss">Building, SysAdmin only</span>' : m.status === 'Partial' ? '<span class="pill miss">Partially in HII Ground</span>' : m.status === 'Not' ? '<span class="pill not">Not in HII Ground</span>' : '<span class="pill miss">Open</span>';
+    var mod = document.createElement('div');
+    mod.className = 'mod'; mod.id = 'mod-' + i;
+    mod.innerHTML =
+      '<button class="modhead" onclick="toggleMod(' + i + ')">' +
+      '<span class="num' + (m.central ? ' central' : '') + '">' + (m.n || '!') + '</span>' +
+      '<span class="t"><b>' + m.title + '</b><span>' + m.sub + '</span></span>' +
+      (m.sys ? '<span class="pill sys">' + m.sys + '</span>' : '') + statusPill +
+      '<span class="pill miss">' + m.missing.length + ' open</span>' +
+      '<span class="chev">›</span></button>' +
+      '<div class="body">' +
+      '<div class="grid"><div class="box"><h3>What it is</h3><p>' + m.what + '</p>' +
+      '<p><b>Owner:</b> ' + m.owner + '</p><p><b>Output:</b> ' + m.out + '</p></div>' +
+      '<div class="missbox"><h3>Open items</h3><ul>' +
+      m.missing.map(function(x){ return '<li>' + x + '</li>'; }).join('') +
+      '</ul></div></div>' +
+      '<div class="box" style="margin-top:12px"><h3>Data elements</h3>' +
+      '<table><tr><th>Data element</th><th>Where it should live</th><th>Required</th><th>Status</th></tr>' +
+      m.data.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="' + (r[3].indexOf('Open')===0 ? 'tbd' : '') + '">' + r[3] + '</td></tr>'; }).join('') +
+      '</table></div>' +
+      (m.control ? '<div class="ctrl"><b>Hard control.</b> This is not a guideline. If this fails, stop.</div>' : '') +
+      '</div>';
+    secEl.appendChild(mod);
+  });
+});
+function toggleMod(i){ document.getElementById('mod-' + i).classList.toggle('open'); }
+function setAll(open){ document.querySelectorAll('.mod').forEach(function(m){ m.classList.toggle('open', open); }); }
+var missingOnly = false;
+function toggleMissing(){
+  missingOnly = !missingOnly;
+  document.getElementById('missBtn').classList.toggle('on', missingOnly);
+  document.querySelectorAll('.mod').forEach(function(m){ m.classList.toggle('hidden', missingOnly && m.querySelector('.missbox') === null); });
+  if(missingOnly) setAll(true);
+}
+</script>
+</body>
+</html>
