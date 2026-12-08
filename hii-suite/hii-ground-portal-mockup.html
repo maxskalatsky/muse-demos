@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HII Ground Portal Mockup - SAMPLE DATA ONLY</title>
+<style>
+:root{--navy:#0d2d6b;--blue:#006699;--deep:#003560;--deep2:#004F82;--teal:#00C99C;--wash:#f7f9fb;--ink:#1a1a1a;--muted:#6b7280;--muted2:#9ca3af;--line:#e2eaf0;--line2:#d0dce8;--amber:#b45309;--amberbg:#fef3c7;--red:#b91c1c;--redbg:#fef2f2;--greenbg:#e6f7f1;--green:#065f46}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:var(--wash);color:var(--ink);font-size:14px;line-height:1.45;-webkit-font-smoothing:antialiased}
+.banner{background:var(--red);color:#fff;text-align:center;padding:8px 12px;font-weight:750;font-size:13px;letter-spacing:.4px}
+.topbar{background:var(--navy);color:#fff;display:flex;gap:14px;align-items:center;padding:10px 18px;flex-wrap:wrap}
+.topbar .logo{font-size:19px;font-weight:800}
+.topbar .logo span{color:var(--teal)}
+.topbar select,.topbar input{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:7px 9px;font-size:13px;color:var(--ink)}
+.topbar input{width:220px}
+.bell{background:#fff;color:var(--deep);border:0;border-radius:20px;padding:7px 12px;font-weight:700;cursor:pointer}
+.govtoggle{background:var(--teal);color:var(--deep);border:0;border-radius:20px;padding:7px 12px;font-weight:700;cursor:pointer}
+.govtoggle.gov{background:#fff}
+.layout{display:flex;max-width:1280px;margin:0 auto;min-height:80vh}
+.nav{width:230px;flex:none;background:#fff;border-right:1px solid var(--line);padding:14px 10px}
+.nav h3{margin:4px 8px 8px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;color:var(--muted)}
+.nav button{display:block;width:100%;text-align:left;padding:9px 10px;margin:2px 0;border:0;border-radius:9px;background:transparent;font:inherit;cursor:pointer;color:var(--deep)}
+.nav button:hover{background:#f4f8fb}
+.nav button.on{background:var(--deep);color:#fff}
+.nav button .tag{float:right;font-size:10px;font-weight:700;border-radius:10px;padding:2px 6px;background:var(--amberbg);color:var(--amber)}
+.main{flex:1;padding:18px 20px 60px;min-width:0}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 8px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2)}
+.card h3{margin:14px 0 6px;font-size:15px;color:var(--deep)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media(max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.layout{flex-direction:column}.nav{width:100%}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{font-size:22px;color:var(--deep);display:block}
+.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+tr.click{cursor:pointer}tr.click:hover{background:#f4f8fb}
+.pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:3px 9px;border:1px solid var(--line2);background:var(--wash);color:var(--deep)}
+.pill.built{background:var(--greenbg);border-color:#a7e8d5;color:var(--green)}
+.pill.build{background:var(--amberbg);border-color:#fcd34d;color:var(--amber)}
+.pill.not{background:var(--redbg);border-color:#fecaca;color:var(--red)}
+.pill.hii{background:#eef4f9}
+.btn{padding:8px 13px;border-radius:9px;font-size:13px;font-weight:650;color:var(--deep);border:1px solid var(--line2);background:#fff;cursor:pointer;margin:2px}
+.btn.primary{background:var(--deep);color:#fff;border-color:var(--deep)}
+.btn.teal{background:var(--teal);color:var(--deep);border-color:var(--teal)}
+.btn.danger{background:var(--redbg);color:var(--red);border-color:#fecaca}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.stepper{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0}
+.step{border:1px solid var(--line2);border-radius:10px;padding:8px 10px;font-size:12px;background:var(--wash)}
+.step.done{background:var(--greenbg);border-color:#a7e8d5}
+.step.now{background:var(--amberbg);border-color:#fcd34d;font-weight:700}
+.step .arr{color:var(--muted2)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+.box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.box h4{margin:0 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+.sample{font-size:11px;font-weight:700;color:var(--amber);background:var(--amberbg);border-radius:6px;padding:2px 6px}
+.hidden{display:none}
+input[type=text],select,textarea{padding:7px 9px;border:1px solid var(--line2);border-radius:8px;font:inherit;font-size:13px}
+textarea{width:100%;min-height:60px}
+.notice{border:1px solid #fcd34d;background:var(--amberbg);border-radius:10px;padding:10px 12px;font-size:13px}
+.govonly{display:none}
+body.gov .govonly{display:block}
+body.gov .hiionly{display:none}
+</style>
+</head>
+<body>
+<div class="banner">MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM, BASED ON THE REVERSE ENGINEERED PRD, NOT AUTHOR APPROVED</div>
+<div class="topbar">
+  <div class="logo">HII <span>Ground</span> <span class="sample">MOCKUP</span></div>
+  <select id="program" onchange="setProgram(this.value)" aria-label="Program">
+    <option>LOGIX (SAMPLE)</option>
+    <option>STINGRAI (SAMPLE)</option>
+    <option>PRESS (SAMPLE)</option>
+  </select>
+  <select id="role" onchange="setRole(this.value)" aria-label="Role">
+    <option>PMO</option>
+    <option>TDL Lead</option>
+    <option>Finance</option>
+    <option>Government reviewer</option>
+  </select>
+  <input type="text" id="search" placeholder="Search RIPs, TARs, deliverables (sample)" oninput="doSearch(this.value)">
+  <button class="bell" onclick="showModule('overview');showBell()">Bell (3 sample action items)</button>
+  <button class="govtoggle" id="govBtn" onclick="toggleGov()">View: HII (sample)</button>
+</div>
+<div class="layout">
+  <div class="nav" id="nav"></div>
+  <div class="main" id="main"></div>
+</div>
+<script>
+var MODULES=[
+["overview","Overview"],["financial","Financial"],["procurement","Procurement (RIPs)"],["travel","Travel (TARs / Trip Reports)"],["deliverables","Deliverables"],["risk","Risk"],["rail","RAIL"],["schedule","Schedule"],["staffing","Staffing"],["performance","Performance (MPR)"],["config","Program Configuration"]
+];
+var COMING=["Pre-Award (RFQ)","Award","Post Award","Procurement KPIs"];
+var state={module:"overview",role:"PMO",gov:false,search:"",ripFilter:"All",tarFilter:"All",delFilter:"All",ripStep:2,ripStatus:"In Review",ripRev:0,comments:[{who:"Sample PMO user",kind:"Internal",text:"Sample comment: funding block looks correct. This is mock data."}],delStep:1};
+var SAMPLE_RIPS=[
+{id:"RIP-1001",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample lab test equipment for TDL 1A1",vendor:"Sample Vendor A",nte:12345,step:"Finance",status:"In Review"},
+{id:"RIP-1002",tdl:"1B2-SAMPLE",clin:"CLIN 3",desc:"Sample field radios, 12 units, for TDL 1B2",vendor:"Sample Vendor B",nte:54321,step:"Logistics",status:"Draft"},
+{id:"RIP-1003",tdl:"1C3-SAMPLE",clin:"CLIN 3",desc:"Sample spare parts kit for TDL 1C3",vendor:"Sample Vendor C",nte:9876,step:"COR",status:"In Review"},
+{id:"RIP-1004",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample software licences, 25 seats",vendor:"Sample Vendor D",nte:23456,step:"Approved",status:"Approved"}
+];
+var SAMPLE_TARS=[
+{id:"TAR-2001",who:"Sample Traveler A",tdl:"1A1-SAMPLE",dest:"Sample City, ST",dates:"15-19 Dec 2026 (sample)",cost:2345,status:"In Review"},
+{id:"TAR-2002",who:"Sample Traveler B",tdl:"1B2-SAMPLE",dest:"Sample Town, ST",dates:"05-07 Jan 2027 (sample)",cost:1234,status:"Approved"},
+{id:"TAR-2003",who:"Sample Traveler C",tdl:"1C3-SAMPLE",dest:"Sample Port, ST",dates:"22-24 Jan 2027 (sample)",cost:3456,status:"Trip Report Awaiting"}
+];
+var SAMPLE_DELS=[
+{id:"CDRL-A001",tdl:"1A1-SAMPLE",title:"Sample Monthly Status Report, Nov 2026",due:"15 Dec 2026 (sample)",status:"In Review"},
+{id:"CDRL-A002",tdl:"1B2-SAMPLE",title:"Sample Technical Report, Q1",due:"10 Dec 2026 (sample)",status:"Accepted"},
+{id:"CDRL-A003",tdl:"1C3-SAMPLE",title:"Sample Plan Document, Rev 1",due:"20 Dec 2026 (sample)",status:"Returned"}
+];
+var CHAIN=["Logistics","Project Lead","Finance","GTM / MP","PPM","COR"];
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+function nav(){
+  document.getElementById("nav").innerHTML="<h3>Modules (sample)</h3>"+MODULES.map(function(m){
+    var tag=(m[0]==="procurement")?"<span class='tag'>RIP built</span>":"";
+    return "<button class='"+(state.module===m[0]?"on":"")+"' onclick=\"showModule('"+m[0]+"')\">"+m[1]+tag+"</button>";
+  }).join("")+"<p class='small muted' style='padding:8px'>All data on this page is SAMPLE / MOCK DATA. Fictional TDLs, names, and dollar amounts.</p>";
+}
+function showModule(m){state.module=m;nav();render();}
+function setRole(r){state.role=r;if(r==="Government reviewer"&&!state.gov)toggleGov();render();}
+function setProgram(p){render();}
+function toggleGov(){state.gov=!state.gov;document.body.classList.toggle("gov",state.gov);document.getElementById("govBtn").textContent=state.gov?"View: Government (sample)":"View: HII (sample)";document.getElementById("govBtn").classList.toggle("gov",state.gov);render();}
+function doSearch(q){state.search=q.toLowerCase();render();}
+function showBell(){alert("Sample action items (mock data):\n1. RIP-1001 awaits Finance review\n2. TAR-2001 awaits PM review\n3. CDRL-A001 awaits PMO review");}
+function money(n){return "$"+n.toLocaleString()+" (sample)";}
+function banner(){return "<div class='notice'><b>MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM.</b> Based on the reverse engineered PRD, not author approved. All TDLs, names, and dollar amounts are fictional and illustrative.</div>";}
+function render(){
+  var m=state.module, h=banner();
+  if(m==="overview") h+=overview();
+  else if(m==="financial") h+=financial();
+  else if(m==="procurement") h+=procurement();
+  else if(m==="travel") h+=travel();
+  else if(m==="deliverables") h+=deliverables();
+  else if(m==="risk") h+=risk();
+  else if(m==="rail") h+=rail();
+  else if(m==="schedule") h+=schedule();
+  else if(m==="staffing") h+=staffing();
+  else if(m==="performance") h+=performance();
+  else if(m==="config") h+=config();
+  document.getElementById("main").innerHTML=h;
+}
+function overview(){
+  return "<div class='kpis'>"
+  +"<div class='kpi'><b>3</b><span>Sample programs (mock)</span></div>"
+  +"<div class='kpi'><b>4</b><span>Sample RIPs in review (mock)</span></div>"
+  +"<div class='kpi'><b>3</b><span>Sample TARs (mock)</span></div>"
+  +"<div class='kpi'><b>$98,765</b><span>Sample funding, mock total</span></div></div>"
+  +"<div class='card'><h2>Program cards (sample)</h2><div class='grid2'>"
+  +"<div class='box'><h4>LOGIX (SAMPLE)</h4><p>Multi-tenant sample program. 3 sample TDLs. <span class='pill built'>Built</span></p><button class='btn primary' onclick=\"showModule('procurement')\">Open Procurement</button></div>"
+  +"<div class='box'><h4>STINGRAI (SAMPLE)</h4><p>Single-tenant sample program. MPR chain shown in the PRD is from this sample program. <span class='pill hii'>Sample</span></p><button class='btn' onclick=\"showModule('performance')\">Open Performance (MPR)</button></div></div></div>"
+  +"<div class='card'><h2>Your Action Items (sample)</h2><table><tr><th>Item</th><th>Type</th><th>Step</th><th>Due (sample)</th></tr>"
+  +"<tr class='click' onclick=\"showModule('procurement')\"><td>RIP-1001</td><td>RIP</td><td>Finance</td><td>12 Dec 2026</td></tr>"
+  +"<tr class='click' onclick=\"showModule('travel')\"><td>TAR-2001</td><td>TAR</td><td>PM</td><td>13 Dec 2026</td></tr>"
+  +"<tr class='click' onclick=\"showModule('deliverables')\"><td>CDRL-A001</td><td>Deliverable</td><td>PMO</td><td>15 Dec 2026</td></tr></table></div>"
+  +"<div class='card'><h2>Funding summary (sample)</h2><p>Executed Ceiling: <b>$500,000 (sample)</b> | Funded: <b>$300,000 (sample)</b> | Billed: <b>$120,000 (sample)</b></p><p class='small muted'>Costpoint figures arrive from the data warehouse. If they cannot be reached, figures show a dash with a note, never $0. This mockup shows sample figures only.</p></div>";
+}
+function financial(){
+  return "<div class='card'><h2>Financial (sample)</h2><p class='small muted'>Summary strip, Projects and Funding, Forecasting, CLINs, Funding Allocation, ROMs, Draft Invoices, Reconcile Codes. Source: PRD Section 6.2.</p></div>"
+  +"<div class='card'><h2>CLIN summary (sample)</h2><table><tr><th>CLIN</th><th>Allocated (sample)</th><th>Funded (sample)</th><th>Incurred (sample)</th><th>Invoiced (sample)</th><th>Burn rate (sample)</th></tr>"
+  +"<tr><td>CLIN 1</td><td>$150,000</td><td>$120,000</td><td>$60,000</td><td>$50,000</td><td>50%</td></tr>"
+  +"<tr><td>CLIN 2</td><td>$50,000</td><td>$40,000</td><td>$10,000</td><td>$8,000</td><td>25%</td></tr>"
+  +"<tr><td>CLIN 3</td><td>$250,000</td><td>$120,000</td><td>$45,000</td><td>$40,000</td><td>38%</td></tr>"
+  +"<tr><td>CLIN 4</td><td>$50,000</td><td>$20,000</td><td>$5,000</td><td>$4,000</td><td>25%</td></tr></table>"
+  +"<p class='small muted'>Note: Costpoint figures arrive from the data warehouse and show a dash if unavailable, never $0. All figures here are sample.</p></div>"
+  +"<div class='card'><h2>Funding by TDL (sample)</h2><table><tr><th>TDL (sample)</th><th>Funded (sample)</th><th>Incurred (sample)</th><th>Burn rate (sample)</th></tr>"
+  +"<tr><td>1A1-SAMPLE</td><td>$100,000</td><td>$40,000</td><td>40%</td></tr>"
+  +"<tr><td>1B2-SAMPLE</td><td>$120,000</td><td>$50,000</td><td>42%</td></tr>"
+  +"<tr><td>1C3-SAMPLE</td><td>$80,000</td><td>$30,000</td><td>38%</td></tr></table></div>"
+  +"<div class='card'><h2>Forecasting (sample)</h2><p>HII view: Internal (raw cost) and External (fee applied). Government view: one Forecasting tab, external only. <span class='hiionly'><b>Internal sample forecast: $25,000.</b></span> <span class='govonly'><b>External sample forecast: $28,000. Internal figures are hidden in Government view.</b></span></p></div>";
+}
+function procurement(){
+  var rows=SAMPLE_RIPS.filter(function(r){return state.ripFilter==="All"||r.status===state.ripFilter;}).filter(function(r){return !state.search||(r.id+r.desc+r.tdl).toLowerCase().includes(state.search);});
+  var h="<div class='card'><h2>Procurement, RIPs (sample)</h2><p class='small muted'>RIP = Request to Initiate Purchase. Example workflow chain, programs configure their own: Logistics, Project Lead, Finance, GTM / MP, PPM, COR.</p>"
+  +"<p>Filters: <select onchange=\"state.ripFilter=this.value;render()\"><option>All</option><option>In Review</option><option>Draft</option><option>Approved</option></select> "
+  +"<span class='pill built'>RIPs: Built</span> <span class='pill build'>Pre-Award (RFQ): Coming later / Building</span> <span class='pill build'>Award: Coming later / Building</span> <span class='pill build'>Post Award: Coming later / Building</span> <span class='pill build'>Procurement KPIs: Coming later / Building, System Administrator only</span></p>"
+  +"<table><tr><th>RIP ID</th><th>TDL</th><th>CLIN</th><th>Description (sample)</th><th>NTE (sample)</th><th>Step</th><th>Status</th></tr>"
+  +rows.map(function(r){return "<tr class='click' onclick=\"openRip()\"><td>"+r.id+"</td><td>"+r.tdl+"</td><td>"+r.clin+"</td><td>"+esc(r.desc)+"</td><td>"+money(r.nte)+"</td><td>"+r.step+"</td><td>"+r.status+"</td></tr>";}).join("")+"</table></div>";
+  h+=ripDetail();
+  return h;
+}
+function openRip(){state.module="procurement";render();window.scrollTo(0,0);}
+function ripDetail(){
+  var steps=CHAIN.map(function(s,i){
+    var cls=i<state.ripStep?"done":(i===state.ripStep?"now":"");
+    return "<span class='step "+cls+"'>"+s+(i<state.ripStep?" (signed, sample)":(i===state.ripStep?" (current)":""))+"</span>"+(i<CHAIN.length-1?"<span class='arr'> &gt; </span>":"");
+  }).join("");
+  return "<div class='card' id='ripdetail'><h2>RIP Detail: RIP-1001 (sample)</h2>"
+  +"<p><b>Description (150 characters max):</b> Sample lab test equipment for TDL 1A1 <span class='sample'>SAMPLE</span></p>"
+  +"<div class='grid2'><div class='box'><h4>Charging</h4><p>Option year: Year 1 (sample, open year)<br>CLIN: CLIN 3<br>Project (TDL): 1A1-SAMPLE<br>Sub-project / MIPR: SAMPLE-MIPR-01</p></div>"
+  +"<div class='box'><h4>Cost build-up (sample)</h4><p>Item cost: $10,000<br>M and H: $500<br>G and A: $800<br>Total indirect: $1,300<br>Fully burdened cost: $11,300<br>Fee: $1,045<br><b>Total NTE: $12,345 (sample)</b></p></div></div>"
+  +"<div class='grid2' style='margin-top:12px'><div class='box'><h4>Funding block (sample)</h4><p>Starting balance: $50,000 (sample)<br>Balance after this RIP: $37,655 (sample)</p></div>"
+  +"<div class='box'><h4>Supporting documents</h4><p>At least one supporting document is required. <span class='pill built'>Sample quote attached (mock)</span><br>Procurement method: Sample method<br>ROM: SAMPLE-ROM-01<br>Mark urgent: No (visible flag only)<br>Verbal approval received: No</p></div></div>"
+  +"<h3>Workflow stepper (example chain)</h3><div class='stepper'>"+steps+"</div>"
+  +"<p class='small muted'>Shared review pattern: Approve and Sign, Reject with reason, Send back, Comment (Internal / External), Revise and resubmit, Rev 1 / 2. Status: <b>"+state.ripStatus+"</b> | Revision: Rev "+state.ripRev+" (sample)</p>"
+  +"<p><button class='btn teal' onclick=\"approveRip()\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"rejectRip()\">Reject with reason (sample)</button> <button class='btn' onclick=\"sendBack()\">Send back (sample)</button> <button class='btn' onclick=\"reviseRip()\">Revise and resubmit, Rev "+(state.ripRev+1)+" (sample)</button></p>"
+  +"<div class='hiionly'><h3>Comments (sample)</h3><textarea id='cmt' placeholder='Add a comment, Internal or External (sample)'></textarea><br><button class='btn' onclick=\"addComment()\">Add comment (sample)</button>"
+  +"<ul>"+state.comments.map(function(c){return "<li><b>"+esc(c.who)+"</b> ("+c.kind+"): "+esc(c.text)+"</li>";}).join("")+"</ul>"
+  +"<p class='small muted'>History tab: HII users only. Government reviewers do not see the History tab, Costpoint codes, or internal comments. Toggle View to Government above to see the difference.</p></div>"
+  +"<div class='govonly'><p><b>Government view (sample):</b> You see amounts and NTE, but no Costpoint codes, no History tab, and no internal comments. Drafts and items still in HII internal review are hidden.</p></div>"
+  +"</div>";
+}
+function approveRip(){if(state.ripStep<CHAIN.length-1){state.ripStep++;state.comments.push({who:"Sample "+state.role,kind:"Internal",text:"Approved and signed at step "+CHAIN[state.ripStep-1]+" (sample action)."});}else{state.ripStatus="Approved";}render();}
+function rejectRip(){var r=prompt("Reject reason (sample):","Sample reason: need a supporting document");if(r){state.ripStatus="Rejected";state.comments.push({who:"Sample "+state.role,kind:"Internal",text:"Rejected: "+r+" (sample)."});}render();}
+function sendBack(){state.ripStep=Math.max(0,state.ripStep-1);state.ripStatus="In Review";state.comments.push({who:"Sample "+state.role,kind:"Internal",text:"Sent back to "+CHAIN[state.ripStep]+" (sample)."});render();}
+function reviseRip(){state.ripRev++;state.ripStatus="In Review";state.ripStep=0;render();}
+function addComment(){var v=document.getElementById("cmt").value;if(v){state.comments.push({who:"Sample "+state.role,kind:"Internal",text:v});}render();}
+function travel(){
+  var rows=SAMPLE_TARS.filter(function(r){return state.tarFilter==="All"||r.status===state.tarFilter;});
+  return "<div class='card'><h2>Travel, TARs and Trip Reports (sample)</h2><p class='small muted'>TAR = Travel Authorization Request. TR = Trip Report. Most travelers submit in HII Way, which sends each one to HII Ground for review.</p>"
+  +"<p>Filter: <select onchange=\"state.tarFilter=this.value;render()\"><option>All</option><option>In Review</option><option>Approved</option><option>Trip Report Awaiting</option></select></p>"
+  +"<table><tr><th>TAR</th><th>Traveler (sample)</th><th>TDL</th><th>Destination (sample)</th><th>Dates (sample)</th><th>Cost (sample)</th><th>Status</th></tr>"
+  +rows.map(function(r){return "<tr><td>"+r.id+"</td><td>"+r.who+"</td><td>"+r.tdl+"</td><td>"+r.dest+"</td><td>"+r.dates+"</td><td>"+money(r.cost)+"</td><td>"+r.status+"</td></tr>";}).join("")+"</table></div>"
+  +"<div class='card'><h2>Sample TAR detail: TAR-2001</h2><div class='grid2'><div class='box'><h4>Itinerary (sample)</h4><p>Sample City, ST, 15-19 Dec 2026<br>4 nights, lodging $150/night (sample)<br>Per diem $75/day (sample)<br>First and last travel days at 75% per diem</p></div><div class='box'><h4>Funding block (sample)</h4><p>Funded total: $5,000<br>Cumulative amount: $2,000<br>Balance: $3,000<br>New balance: $655 (sample, not negative)</p></div></div>"
+  +"<p><b>Trip report status:</b> Pending travel completion (sample). A trip report takes its number, program, and traveler from its TAR. Receipts by category, explanation of cost over estimate.</p>"
+  +"<p><button class='btn teal' onclick=\"alert('Sample action: TAR-2001 approved (mock).')\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"alert('Sample action: TAR-2001 rejected (mock).')\">Reject with reason (sample)</button></p></div>";
+}
+function deliverables(){
+  return "<div class='card'><h2>Deliverables (sample)</h2><p class='small muted'>CDRLs owed to the Government. Example chain: Submitter, PMO, TPOC, COR, Approved. Programs configure their own.</p>"
+  +"<table><tr><th>CDRL</th><th>TDL</th><th>Title (sample)</th><th>Due (sample)</th><th>Status</th></tr>"
+  +SAMPLE_DELS.map(function(r){return "<tr><td>"+r.id+"</td><td>"+r.tdl+"</td><td>"+esc(r.title)+"</td><td>"+r.due+"</td><td>"+r.status+"</td></tr>";}).join("")+"</table></div>"
+  +"<div class='card'><h2>Sample deliverable detail: CDRL-A001</h2><div class='stepper'><span class='step done'>Submitter (signed, sample)</span><span class='arr'> &gt; </span><span class='step now'>PMO (current)</span><span class='arr'> &gt; </span><span class='step'>TPOC</span><span class='arr'> &gt; </span><span class='step'>COR</span><span class='arr'> &gt; </span><span class='step'>Approved</span></div>"
+  +"<p>Files: 50 MB per file, 200 MB per submission (sample limits). Categories are assigned per file, required categories must be filled.</p>"
+  +"<p><button class='btn teal' onclick=\"alert('Sample action: CDRL-A001 approved by PMO (mock).')\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"alert('Sample action: CDRL-A001 rejected (mock).')\">Reject with reason (sample)</button></p></div>";
+}
+function risk(){
+  return "<div class='card'><h2>Risk (sample)</h2><p class='small muted'>Risk register per program. Likelihood times impact on a 5 by 5 scale, level computed.</p>"
+  +"<table><tr><th>Risk (sample)</th><th>Category</th><th>Likelihood x Impact</th><th>Level</th><th>Status</th></tr>"
+  +"<tr><td>Sample data delay from Costpoint feed</td><td>Data</td><td>3 x 4</td><td>12</td><td>Open</td></tr>"
+  +"<tr><td>Sample vendor lead time slip</td><td>Schedule</td><td>2 x 3</td><td>6</td><td>Mitigating</td></tr>"
+  +"<tr><td>Sample access delay for new reviewer</td><td>Access</td><td>2 x 2</td><td>4</td><td>Closed</td></tr></table>"
+  +"<p><button class='btn' onclick=\"alert('Sample action: new risk drafted with AI Assist (mock).')\">New risk, AI Assist draft (sample)</button></p></div>";
+}
+function rail(){
+  return "<div class='card'><h2>RAIL (sample)</h2><p class='small muted'>Register of Actions, Issues, and Decisions. OPR = lead, OCR = support. Government users see External items only, no Notes.</p>"
+  +"<table><tr><th>Item</th><th>Title (sample)</th><th>OPR (sample)</th><th>Priority</th><th>Suspense (sample)</th><th>Status</th></tr>"
+  +"<tr><td>PM-001</td><td>Sample RIP funding check</td><td>Sample Lead A</td><td>High</td><td>12 Dec 2026</td><td>Open</td></tr>"
+  +"<tr><td>BO-013</td><td>Sample travel policy question</td><td>Sample Lead B</td><td>Medium</td><td>18 Dec 2026</td><td>In Progress</td></tr>"
+  +"<tr><td>CU-059</td><td>Sample deliverable template update</td><td>Sample Lead C</td><td>Low</td><td>22 Dec 2026</td><td>Pending Gov't</td></tr></table></div>";
+}
+function schedule(){
+  return "<div class='card'><h2>Schedule (sample)</h2><p class='small muted'>MS-Project style Gantt, tasks, milestones, dependencies, baselines. RAIL items with a suspense date appear as markers.</p>"
+  +"<table><tr><th>Task (sample)</th><th>Start (sample)</th><th>End (sample)</th><th>Status</th></tr>"
+  +"<tr><td>Sample TDL 1A1 setup</td><td>01 Dec 2026</td><td>15 Dec 2026</td><td>On track</td></tr>"
+  +"<tr><td>Sample RIP review cycle</td><td>08 Dec 2026</td><td>19 Dec 2026</td><td>In progress</td></tr>"
+  +"<tr><td>Sample MPR scoring</td><td>02 Jan 2027</td><td>15 Jan 2027</td><td>Not started</td></tr></table></div>";
+}
+function staffing(){
+  return "<div class='card'><h2>Staffing (sample)</h2><p class='small muted'>Positions, fills, vacancies. Rosters group by TDL. Location and clearance are Open in the PRD, not shown as fields here.</p>"
+  +"<table><tr><th>Position (sample)</th><th>TDL</th><th>Person (sample)</th><th>Type</th><th>Status</th></tr>"
+  +"<tr><td>Sample Project Lead</td><td>1A1-SAMPLE</td><td>Sample Lead A</td><td>HII</td><td>Filled</td></tr>"
+  +"<tr><td>Sample Finance Analyst</td><td>1B2-SAMPLE</td><td>Sample Analyst B</td><td>HII</td><td>Filled</td></tr>"
+  +"<tr><td>Sample Subcontractor Engineer</td><td>1C3-SAMPLE</td><td>Vacant (sample)</td><td>Subcontractor</td><td>Vacant, Req SAMPLE-123</td></tr></table></div>";
+}
+function performance(){
+  return "<div class='card'><h2>Performance, MPR (sample)</h2><p class='small muted'>Monthly Performance Report. Each MPR covers one month and is due on the 15th of the following month. Example chain shown is STINGRAI's: Project Lead scores, PMO reviews and edits, TPOC scores or concurs, COR accepts. Do not treat it as the Logix chain without confirmation.</p>"
+  +"<table><tr><th>TDL (sample)</th><th>Month (sample)</th><th>Score (sample)</th><th>Status</th></tr>"
+  +"<tr><td>1A1-SAMPLE</td><td>Nov 2026</td><td>4 of 5</td><td>PMO review</td></tr>"
+  +"<tr><td>1B2-SAMPLE</td><td>Nov 2026</td><td>5 of 5</td><td>TPOC review</td></tr>"
+  +"<tr><td>1C3-SAMPLE</td><td>Nov 2026</td><td>3 of 5</td><td>Project Lead scoring</td></tr></table>"
+  +"<p><b>Sample criterion:</b> Sample delivery timeliness, score 4 of 5, narrative: Sample narrative text (mock). Concur with AI keeps the HII score and drafts a Government-voice paragraph, marked Drafted by AI until edited. AI cannot change the score.</p>"
+  +"<p><button class='btn teal' onclick=\"alert('Sample action: MPR accepted by COR (mock).')\">Accept MPR (sample)</button> <button class='btn' onclick=\"alert('Sample action: MPR Word download (mock).')\">Download MPR Word (sample)</button></p></div>";
+}
+function config(){
+  return "<div class='card'><h2>Program Configuration (sample)</h2><p class='small muted'>Where a program is set up: who has access, how items route, what is owed and when. Changing settings needs configure permission. Everyone else sees these tabs read-only.</p>"
+  +"<div class='grid2'><div class='box'><h4>Team and Roles (sample)</h4><p>PM, PMO, Project Lead, Finance, Procurement, Travel, COR, TPOC. Adding people: email, role, Costpoint project code (required).</p></div>"
+  +"<div class='box'><h4>Workflows (sample)</h4><p>Approval chain for each module: Deliverables, RIP, TAR, Trip Report, Invoice, MPR, and others. Check each step's Currently held by line. An empty step is the most common reason items stop moving.</p></div></div>"
+  +"<div class='grid2' style='margin-top:12px'><div class='box'><h4>Program Rules (sample)</h4><p>Deliverable due-date rules, TAR verbal approval window, RIP / TAR ID numbering, subprojects, MIPR tracking.</p></div>"
+  +"<div class='box'><h4>Read-only note</h4><p>Role: "+esc(state.role)+". Unless you have configure permission, this page is read-only in the real system. In this mockup, no changes are saved.</p></div></div></div>";
+}
+nav();render();
+</script>
+</body>
+</html>
