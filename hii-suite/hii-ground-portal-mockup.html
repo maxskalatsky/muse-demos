@@ -93,7 +93,7 @@ body.gov .hiionly{display:none}
 </style>
 </head>
 <body>
-<div class="banner">MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM, BASED ON THE REVERSE ENGINEERED PRD, NOT AUTHOR APPROVED</div>
+<div class="banner">MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM. MODULES AND STATUSES PER SOPHIA RUBSAMEN'S DEC 8 CURRENT-STATE DOC</div>
 <div class="topbar">
   <div class="topbar-in">
     <div>
@@ -108,10 +108,32 @@ body.gov .hiionly{display:none}
       <option>PRESS (SAMPLE)</option>
     </select>
     <select id="role" onchange="setRole(this.value)" aria-label="Role">
-      <option>PMO</option>
-      <option>TDL Lead</option>
-      <option>Finance</option>
-      <option>Government reviewer</option>
+      <optgroup label="HII program roles">
+        <option>Program Manager</option>
+        <option>Project Lead</option>
+        <option selected>PMO</option>
+        <option>PMO Quality</option>
+        <option>PMO Deliverables</option>
+        <option>Finance</option>
+        <option>Travel</option>
+        <option>Logistics</option>
+        <option>RIP Manager</option>
+        <option>P-Card Holder</option>
+        <option>Team Member</option>
+        <option>Viewer (read-only)</option>
+      </optgroup>
+      <optgroup label="Government roles">
+        <option>CO</option>
+        <option>COR</option>
+        <option>ACOR</option>
+        <option>COTR</option>
+        <option>TPOC</option>
+        <option>PPM</option>
+        <option>GTM/MP/PO</option>
+        <option>PfM</option>
+        <option>Client</option>
+        <option>Property Manager</option>
+      </optgroup>
     </select>
     <input type="text" id="search" placeholder="Search RIPs, TARs, deliverables (sample)" oninput="doSearch(this.value)">
     <button class="pillbtn" onclick="showModule('overview');showBell()">Bell (3 sample action items)</button>
@@ -121,18 +143,18 @@ body.gov .hiionly{display:none}
 </div>
 <div class="crumbs" id="crumbs"></div>
 <div class="main" id="main"></div>
-<div class="footer"><span><b>HII Ground</b> &middot; Mockup, sample data only</span><span>Delivering The Advantage</span><span>Based on the reverse engineered PRD, not author approved</span></div>
+<div class="footer"><span><b>HII Ground</b> &middot; Mockup, sample data only</span><span>Delivering The Advantage</span><span>Modules and statuses per Sophia Rubsamen, Dec 8, 2026. Statuses as claimed; Handbook v1.0 differs on Procurement.</span></div>
 <script>
 var MODULES=[
-["overview","Overview"],["financial","Financial"],["procurement","Procurement"],["travel","Travel"],["deliverables","Deliverables"],["risk","Risk"],["rail","RAIL"],["schedule","Schedule"],["staffing","Staffing"],["performance","Performance"],["config","Program Configuration"]
+["overview","Overview"],["financial","Financial"],["procurement","Procurement"],["travel","Travel"],["deliverables","Deliverables"],["risk","Risk"],["rail","RAIL"],["schedule","Schedule"],["staffing","Staffing"],["performance","Performance"],["config","Program Configuration"],["setup","Program Setup"],["roms","ROMs and Invoices"],["documents","Documents"],["property","Property"],["epmo","ePMO Portal"],["help","Help & Support"]
 ];
-var COMING=["Pre-Award (RFQ)","Award","Post Award","Procurement KPIs"];
-var state={module:"overview",role:"PMO",gov:false,search:"",ripFilter:"All",tarFilter:"All",delFilter:"All",ripStep:2,ripStatus:"In Review",ripRev:0,comments:[{who:"Sample PMO user",kind:"Internal",text:"Sample comment: funding block looks correct. This is mock data."}],delStep:1};
+var COMING=["PM Performance Metrics","Execution Quality","Compliance Dashboard","Workforce Plan","Expense Authorizations","Expense Reports","Baselines","Critical Path","Opportunity Register","Property Transaction Log","Physical Inventory","Trends & Scoring","Award Fee Evaluations"];
+var state={module:"overview",role:"PMO",gov:false,search:"",ripFilter:"All",revOnly:false,cancelOnly:false,tarFilter:"All",delFilter:"All",ripStep:2,ripStatus:"In Review",ripRev:0,comments:[{who:"Sample PMO user",kind:"Internal",text:"Sample comment: funding block looks correct. This is mock data."}],delStep:1};
 var SAMPLE_RIPS=[
-{id:"RIP-1001",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample lab test equipment for TDL 1A1",vendor:"Sample Vendor A",nte:12345,step:"Finance",status:"In Review"},
-{id:"RIP-1002",tdl:"1B2-SAMPLE",clin:"CLIN 3",desc:"Sample field radios, 12 units, for TDL 1B2",vendor:"Sample Vendor B",nte:54321,step:"Logistics",status:"Draft"},
-{id:"RIP-1003",tdl:"1C3-SAMPLE",clin:"CLIN 3",desc:"Sample spare parts kit for TDL 1C3",vendor:"Sample Vendor C",nte:9876,step:"COR",status:"In Review"},
-{id:"RIP-1004",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample software licences, 25 seats",vendor:"Sample Vendor D",nte:23456,step:"Approved",status:"Approved"}
+{id:"RIP-1001",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample lab test equipment for TDL 1A1",vendor:"Sample Vendor A",nte:12345,step:"Finance",status:"In Review",rev:1},
+{id:"RIP-1002",tdl:"1B2-SAMPLE",clin:"CLIN 3",desc:"Sample field radios, 12 units, for TDL 1B2",vendor:"Sample Vendor B",nte:54321,step:"Logistics",status:"Draft",rev:0},
+{id:"RIP-1003",tdl:"1C3-SAMPLE",clin:"CLIN 3",desc:"Sample spare parts kit for TDL 1C3",vendor:"Sample Vendor C",nte:9876,step:"COR",status:"In Review",rev:0,cancelPending:true},
+{id:"RIP-1004",tdl:"1A1-SAMPLE",clin:"CLIN 1",desc:"Sample software licences, 25 seats",vendor:"Sample Vendor D",nte:23456,step:"Approved",status:"Approved",rev:0}
 ];
 var SAMPLE_TARS=[
 {id:"TAR-2001",who:"Sample Traveler A",tdl:"1A1-SAMPLE",dest:"Sample City, ST",dates:"15-19 Dec 2026 (sample)",cost:2345,status:"In Review"},
@@ -156,13 +178,14 @@ function nav(){
   document.getElementById("crumbs").innerHTML="<span class='chip'>Contract (SAMPLE)</span><span class='arr'>&rarr;</span><span class='chip'>Task Order (SAMPLE)</span><span class='arr'>&rarr;</span><span class='chip'>TDL (project) (SAMPLE)</span><span class='arr'>&rarr;</span><span class='chip dim'>"+modName+"</span><span style='margin-left:auto' class='muted small'>All data on this page is SAMPLE / MOCK DATA. Fictional TDLs, names, and dollar amounts.</span>";
 }
 function showModule(m){state.module=m;nav();render();}
-function setRole(r){state.role=r;if(r==="Government reviewer"&&!state.gov)toggleGov();render();}
+var GOV_ROLES=["CO","COR","ACOR","COTR","TPOC","PPM","GTM/MP/PO","PfM","Client","Property Manager"];
+function setRole(r){state.role=r;var isGov=GOV_ROLES.indexOf(r)>=0;if(isGov&&!state.gov)toggleGov();else if(!isGov&&state.gov)toggleGov();render();}
 function setProgram(p){render();}
 function toggleGov(){state.gov=!state.gov;document.body.classList.toggle("gov",state.gov);document.getElementById("govBtn").textContent=state.gov?"View: Government (sample)":"View: HII (sample)";render();}
 function doSearch(q){state.search=q.toLowerCase();render();}
 function showBell(){alert("Sample action items (mock data):\n1. RIP-1001 awaits Finance review\n2. TAR-2001 awaits PM review\n3. CDRL-A001 awaits PMO review");}
 function money(n){return "$"+n.toLocaleString()+" (sample)";}
-function banner(){return "<div class='notice'><b>MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM.</b> Based on the reverse engineered PRD, not author approved. All TDLs, names, and dollar amounts are fictional and illustrative.</div>";}
+function banner(){return "<div class='notice'><b>MOCKUP, SAMPLE DATA ONLY, NOT A REAL SYSTEM.</b> Modules and statuses per Sophia Rubsamen's Dec 8 current-state doc. All TDLs, names, and dollar amounts are fictional and illustrative.</div>";}
 function render(){
   var m=state.module, h=banner();
   if(m==="overview") h+=overview();
@@ -176,6 +199,12 @@ function render(){
   else if(m==="staffing") h+=staffing();
   else if(m==="performance") h+=performance();
   else if(m==="config") h+=config();
+  else if(m==="setup") h+=setupMod();
+  else if(m==="roms") h+=romsMod();
+  else if(m==="documents") h+=docsMod();
+  else if(m==="property") h+=propertyMod();
+  else if(m==="epmo") h+=epmoMod();
+  else if(m==="help") h+=helpMod();
   document.getElementById("main").innerHTML=h;
 }
 function overview(){
@@ -192,7 +221,17 @@ function overview(){
   +"<tr class='click' onclick=\"showModule('travel')\"><td>TAR-2001</td><td>TAR</td><td>PM</td><td>13 Dec 2026</td></tr>"
   +"<tr class='click' onclick=\"showModule('deliverables')\"><td>CDRL-A001</td><td>Deliverable</td><td>PMO</td><td>15 Dec 2026</td></tr></tbody></table></div>"
   +"<div class='card'><h2 class='rule'>My RAIL items (sample)</h2><p class='sub'>Open RAIL items where you are the lead (OPR) or support (OCR), late items first.</p><table><thead><tr><th>Item</th><th>Title (sample)</th><th>Priority</th><th>Status</th></tr></thead><tbody><tr><td>PM-001</td><td>Sample RIP funding check</td><td>High</td><td>Open</td></tr></tbody></table></div>"
-  +"<div class='card'><h2 class='rule'>Funding summary (sample)</h2><p>Executed Ceiling: <b>$500,000 (sample)</b> | Funded: <b>$300,000 (sample)</b> | Billed: <b>$120,000 (sample)</b></p><p class='small muted'>Costpoint figures arrive from the data warehouse. If they cannot be reached, figures show a dash with a note, never $0. This mockup shows sample figures only.</p><button class='btn' onclick=\"alert('Sample action: support request submitted (mock).')\">Submit HII Ground Support Request (sample)</button></div>";
+  +"<div class='card'><h2 class='rule'>Funding summary (sample)</h2><p>Executed Ceiling: <b>$500,000 (sample)</b> | Funded: <b>$300,000 (sample)</b> | Billed: <b>$120,000 (sample)</b></p><p class='small muted'>Costpoint figures arrive from the data warehouse. If they cannot be reached, figures show a dash with a note, never $0. This mockup shows sample figures only.</p><button class='btn' onclick=\"alert('Sample action: support request submitted (mock).')\">Submit HII Ground Support Request (sample)</button></div>"
+  +"<div class='card'><h2 class='rule'>Outside systems (per Dec 8 current-state doc)</h2><table><thead><tr><th>System</th><th>What flows</th><th>Direction</th></tr></thead><tbody>"
+  +"<tr><td>HII Way Travel Portal</td><td>TARs and Trip Reports arrive in HII Ground for review</td><td>Into HII Ground</td></tr>"
+  +"<tr><td>Baker Tilly (BillHub)</td><td>Read-only invoice feed: approved TARs with Trip Reports, RIPs, funding lines, expense reports. Internal network only.</td><td>Out of HII Ground</td></tr>"
+  +"<tr><td>HII data warehouse (Costpoint)</td><td>Funded, billed, and actual cost figures, read when the page loads</td><td>Into HII Ground, read only</td></tr>"
+  +"<tr><td>OneStream</td><td>Estimates at completion (EAC), shown as given</td><td>Into HII Ground, read only</td></tr>"
+  +"<tr><td>Legacy trackers</td><td>One-time imports: MATRIX RIP, travel and attachment data; JNEEO deliverables tracker; JNEEO travel from SmartsheetGov; LOGIX deliverables tracker (test site)</td><td>Into HII Ground</td></tr>"
+  +"<tr><td>AI (Claude, in GovCloud)</td><td>Reads award documents into the program record; suggests template fields; help assistant</td><td>Inside GovCloud</td></tr>"
+  +"<tr><td>Email</td><td>Workflow notices, cancellation and rejection notices, scheduled report exports</td><td>Out of HII Ground</td></tr></tbody></table></div>"
+  +"<div class='card'><h2 class='rule'>Coming soon (per Dec 8 current-state doc)</h2><p>"+COMING.map(function(c){return "<span class='pill build'>"+c+"</span>";}).join(" ")+"</p><p class='small muted'>Menu items marked coming soon are placeholders, not built.</p></div>"
+  +"<div class='card'><h2 class='rule'>What's new, released Dec 7-8, 2026 (per Dec 8 current-state doc)</h2><ul><li>RIP and TAR revisions: the Edit form records what changed; a Revisions tab shows every version with who, when, why, each field old and new, its documents, and its approved PDF. Lists show a Rev badge.</li><li>One Filters panel everywhere: several values per field, money and date ranges, Revised only, Cancellation pending.</li><li>Support request filters on My support requests and the admin queue.</li><li>Cancellations on ePMO Travel: a pending cancellation shows in its Pipeline.</li><li>Team and Roles: sort by user, last active, or date added; filter by last active.</li><li>Forecasting opens on the program's current option year.</li></ul></div>";
 }
 function financial(){
   return "<div class='card'><h2 class='rule'>Financial (sample)</h2><p class='sub'>Ceiling, funding, billing, forecasts, MIPRs and funding allocation. Source: PRD Section 6.2.</p></div>"
@@ -206,15 +245,19 @@ function financial(){
   +"<tr><td>1A1-SAMPLE</td><td>$100,000</td><td>$40,000</td><td>40%</td></tr>"
   +"<tr><td>1B2-SAMPLE</td><td>$120,000</td><td>$50,000</td><td>42%</td></tr>"
   +"<tr><td>1C3-SAMPLE</td><td>$80,000</td><td>$30,000</td><td>38%</td></tr></tbody></table></div>"
-  +"<div class='card'><h2 class='rule'>Forecasting (sample)</h2><p>HII view: Internal (raw cost) and External (fee applied). Government view: one Forecasting tab, external only. <span class='hiionly'><b>Internal sample forecast: $25,000.</b></span> <span class='govonly'><b>External sample forecast: $28,000. Internal figures are hidden in Government view.</b></span></p></div>";
+  +"<div class='card'><h2 class='rule'>Forecasting (sample)</h2><p>HII view: Internal (raw cost) and External (fee applied). Government view: one Forecasting tab, external only. Opens on the program's current option year. <span class='hiionly'><b>Internal sample forecast: $25,000.</b></span> <span class='govonly'><b>External sample forecast: $28,000. Internal figures are hidden in Government view.</b></span></p></div>"
+  +"<div class='card'><h2 class='rule'>Spend Plan (on the test site)</h2><p>Built Dec 6-7, 2026. Plans per Costpoint project ID with typed lines, and actual cost from the Cognos reports.</p><p class='small muted'>Estimates at completion (EAC) come from OneStream, shown as given.</p></div>";
 }
 function procurement(){
-  var rows=SAMPLE_RIPS.filter(function(r){return state.ripFilter==="All"||r.status===state.ripFilter;}).filter(function(r){return !state.search||(r.id+r.desc+r.tdl).toLowerCase().includes(state.search);});
+  var rows=SAMPLE_RIPS.filter(function(r){return state.ripFilter==="All"||r.status===state.ripFilter;}).filter(function(r){return !state.search||(r.id+r.desc+r.tdl).toLowerCase().includes(state.search);}).filter(function(r){return !state.revOnly||r.rev>0;}).filter(function(r){return !state.cancelOnly||r.cancelPending;});
   var h="<div class='card'><h2 class='rule'>Procurement, RIPs (sample)</h2><p class='sub'>RIP = Request to Initiate Purchase. Example workflow chain, programs configure their own: Logistics, Project Lead, Finance, GTM / MP, PPM, COR.</p>"
   +"<p>Filters: <select onchange=\"state.ripFilter=this.value;render()\"><option>All</option><option>In Review</option><option>Draft</option><option>Approved</option></select> "
-  +"<span class='pill built'>RIPs: Built</span> <span class='pill build'>Pre-Award (RFQ): Coming later / Building</span> <span class='pill build'>Award: Coming later / Building</span> <span class='pill build'>Post Award: Coming later / Building</span> <span class='pill build'>Procurement KPIs: Coming later / Building, System Administrator only</span></p>"
-  +"<table><thead><tr><th>RIP ID</th><th>TDL</th><th>CLIN</th><th>Description (sample)</th><th>NTE (sample)</th><th>Step</th><th>Status</th></tr></thead><tbody>"
-  +rows.map(function(r){return "<tr class='click' onclick=\"openRip()\"><td>"+r.id+"</td><td>"+r.tdl+"</td><td>"+r.clin+"</td><td>"+esc(r.desc)+"</td><td>"+money(r.nte)+"</td><td>"+r.step+"</td><td>"+r.status+"</td></tr>";}).join("")+"</tbody></table></div>";
+  +"<label><input type='checkbox' onchange=\"state.revOnly=this.checked;render()\""+(state.revOnly?" checked":"")+"> Revised only</label> "
+  +"<label><input type='checkbox' onchange=\"state.cancelOnly=this.checked;render()\""+(state.cancelOnly?" checked":"")+"> Cancellation pending</label> "
+  +"<span class='pill built'>RIPs: Production</span> <span class='pill built'>Pre-Award (RFQ): Production</span> <span class='pill built'>Award: Production</span> <span class='pill built'>Post Award: Production</span> <span class='pill built'>Procurement KPIs: Production</span> <span class='pill build'>P-Card Log: test site</span> <span class='pill build'>DPAS rated orders: test site</span></p>"
+  +"<p class='small muted'>Statuses per Sophia Rubsamen's Dec 8 current-state doc. Handbook v1.0 (Oct 20) lists Pre-Award, Award, Post Award, and Procurement KPIs as still being built and visible to System Administrators only. P-Card Log (Nov 16) and DPAS rated orders (Nov 17) are on the test site.</p>"
+  +"<table><thead><tr><th>RIP ID</th><th>TDL</th><th>CLIN</th><th>Description (sample)</th><th>NTE (sample)</th><th>Step</th><th>Status</th><th>Rev</th></tr></thead><tbody>"
+  +rows.map(function(r){return "<tr class='click' onclick=\"openRip()\"><td>"+r.id+"</td><td>"+r.tdl+"</td><td>"+r.clin+"</td><td>"+esc(r.desc)+"</td><td>"+money(r.nte)+"</td><td>"+r.step+"</td><td>"+r.status+(r.cancelPending?" <span class='pill build'>Cancellation pending</span>":"")+"</td><td>"+(r.rev>0?"<span class='pill'>Rev "+r.rev+"</span>":"")+"</td></tr>";}).join("")+"</tbody></table></div>";
   h+=ripDetail();
   return h;
 }
@@ -236,7 +279,10 @@ function ripDetail(){
   +"<div class='box topped'><h4>Supporting documents</h4><p>At least one supporting document is required. <span class='pill built'>Sample quote attached (mock)</span><br>Procurement method: Sample method<br>ROM: SAMPLE-ROM-01<br>Mark urgent: No (visible flag only)<br>Verbal approval received: No</p></div></div>"
   +"<h3>Workflow stepper (example chain)</h3>"+stepperHTML(CHAIN, state.ripStep)
   +"<p class='small muted'>Shared review pattern: Approve and Sign, Reject with reason, Send back, Comment (Internal / External), Revise and resubmit, Rev 1 / 2. Status: <b>"+state.ripStatus+"</b> | Revision: Rev "+state.ripRev+" (sample)</p>"
-  +"<p><button class='btn teal' onclick=\"approveRip()\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"rejectRip()\">Reject with reason (sample)</button> <button class='btn' onclick=\"sendBack()\">Send back (sample)</button> <button class='btn' onclick=\"reviseRip()\">Revise and resubmit, Rev "+(state.ripRev+1)+" (sample)</button></p>"
+  +"<h3>Revisions (sample)</h3><table><thead><tr><th>Rev</th><th>Who (sample)</th><th>When (sample)</th><th>Why (sample)</th><th>What changed (sample)</th></tr></thead><tbody>"
+  +"<tr><td>Rev 0</td><td>Sample PMO user</td><td>02 Dec 2026</td><td>Original submission</td><td>Created</td></tr>"
+  +"<tr><td>Rev 1</td><td>Sample Finance user</td><td>05 Dec 2026</td><td>Corrected NTE after vendor quote</td><td>NTE $11,000 to $12,345; fee $950 to $1,045</td></tr></tbody></table><p class='small muted'>Per the Dec 8 current-state doc, a Revisions tab shows every version: who, when, why, each field old and new, its documents, and its approved PDF. Lists show a Rev badge.</p>"
+  +"<p><button class='btn teal' onclick=\"approveRip()\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"rejectRip()\">Reject with reason (sample)</button> <button class='btn' onclick=\"sendBack()\">Send back (sample)</button> <button class='btn' onclick=\"reviseRip()\">Revise and resubmit, Rev "+(state.ripRev+1)+" (sample)</button> <button class='btn' onclick=\"alert('Sample action: cancellation requested (mock). Per the Dec 8 doc, a RIP in review or approved is cancelled only when every HII step agrees, and the Government reviewers are then told why.')\">Request cancellation (sample)</button></p>"
   +"<div class='hiionly'><h3>Comments (sample)</h3><textarea id='cmt' placeholder='Add a comment, Internal or External (sample)'></textarea><br><button class='btn' onclick=\"addComment()\">Add comment (sample)</button>"
   +"<ul>"+state.comments.map(function(c){return "<li><b>"+esc(c.who)+"</b> ("+c.kind+"): "+esc(c.text)+"</li>";}).join("")+"</ul>"
   +"<div class='warn'><b>History tab:</b> HII users only. Government reviewers do not see the History tab, Costpoint codes, or internal comments. Toggle View to Government above to see the difference.</div></div>"
@@ -255,7 +301,7 @@ function travel(){
   +"<table><thead><tr><th>TAR</th><th>Traveler (sample)</th><th>TDL</th><th>Destination (sample)</th><th>Dates (sample)</th><th>Cost (sample)</th><th>Status</th></tr></thead><tbody>"
   +rows.map(function(r){return "<tr><td>"+r.id+"</td><td>"+r.who+"</td><td>"+r.tdl+"</td><td>"+r.dest+"</td><td>"+r.dates+"</td><td>"+money(r.cost)+"</td><td>"+r.status+"</td></tr>";}).join("")+"</tbody></table></div>"
   +"<div class='card'><h2 class='rule'>Sample TAR detail: TAR-2001</h2><div class='grid2'><div class='box topped'><h4>Itinerary (sample)</h4><p>Sample City, ST, 15-19 Dec 2026<br>4 nights, lodging $150/night (sample)<br>Per diem $75/day (sample)<br>First and last travel days at 75% per diem</p></div><div class='box topped'><h4>Funding block (sample)</h4><p>Funded total: $5,000<br>Cumulative amount: $2,000<br>Balance: $3,000<br>New balance: $655 (sample, not negative)</p></div></div>"
-  +"<p><b>Trip report status:</b> Pending travel completion (sample). A trip report takes its number, program, and traveler from its TAR. Receipts by category, explanation of cost over estimate.</p>"
+  +"<p><b>Trip report status:</b> Pending travel completion (sample). A trip report takes its number, program, and traveler from its TAR. Receipts by category, explanation of cost over estimate. A traveller can revise a fully approved TAR from HII Way, as long as no Trip Report has been started.</p>"
   +"<p><button class='btn teal' onclick=\"alert('Sample action: TAR-2001 approved (mock).')\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"alert('Sample action: TAR-2001 rejected (mock).')\">Reject with reason (sample)</button></p></div>";
 }
 function deliverables(){
@@ -269,7 +315,8 @@ function deliverables(){
   +"<span class='step gov'>COR<small></small></span><span class='steparr'>&rarr;</span>"
   +"<span class='step'>Approved<small></small></span></div><p class='small muted'>Dashed boxes are Government steps. Each program sets its own steps.</p>"
   +"<p>Files: 50 MB per file, 200 MB per submission (sample limits). Categories are assigned per file, required categories must be filled.</p>"
-  +"<p><button class='btn teal' onclick=\"alert('Sample action: CDRL-A001 approved by PMO (mock).')\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"alert('Sample action: CDRL-A001 rejected (mock).')\">Reject with reason (sample)</button></p></div>";
+  +"<p><button class='btn teal' onclick=\"alert('Sample action: CDRL-A001 approved by PMO (mock).')\">Approve and Sign (sample)</button> <button class='btn danger' onclick=\"alert('Sample action: CDRL-A001 rejected (mock).')\">Reject with reason (sample)</button></p></div>"
+  +"<div class='card'><h2 class='rule'>Deliverables tracker import (on the test site)</h2><p>Built Dec 7, 2026, first for LOGIX's Smartsheet format. Each fully approved or rejected row lands on its TDL with its approvals and comments, after a preview of what would be created, skipped, or refused.</p></div>";
 }
 function risk(){
   return "<div class='card'><h2 class='rule'>Risk (sample)</h2><p class='sub'>Risk register per program. Likelihood times impact on a 5 by 5 scale, level computed.</p>"
@@ -301,7 +348,7 @@ function staffing(){
   +"<tr><td>Sample Subcontractor Engineer</td><td>1C3-SAMPLE</td><td>Vacant (sample)</td><td>Subcontractor</td><td>Vacant, Req SAMPLE-123</td></tr></tbody></table></div>";
 }
 function performance(){
-  return "<div class='card'><h2 class='rule'>Performance, MPR (sample)</h2><p class='sub'>Monthly Performance Report. Each MPR covers one month and is due on the 15th of the following month. Example chain shown is STINGRAI's: Project Lead scores, PMO reviews and edits, TPOC scores or concurs, COR accepts. Do not treat it as the Logix chain without confirmation.</p>"
+  return "<div class='card'><h2 class='rule'>Performance, MPR (sample)</h2><p class='sub'>Monthly Performance Report. Each MPR covers one month and is due on the 15th of the following month. Example chain shown is STINGRAI's: Project Lead scores, PMO reviews and edits, TPOC scores or concurs, COR accepts. Do not treat it as the Logix chain without confirmation. Covers D240 Monitor and Control and delivery metrics.</p>"
   +"<div class='stepper'><span class='step done'>Project Lead<small>scores</small></span><span class='steparr'>&rarr;</span><span class='step now'>PMO<small>reviews and edits</small></span><span class='steparr'>&rarr;</span><span class='step gov'>TPOC<small>scores or concurs</small></span><span class='steparr'>&rarr;</span><span class='step gov'>COR<small>accepts</small></span></div><p class='small muted'>Dashed boxes are Government steps. The standard chain is STINGRAI's. Each program's MPR workflow decides who scores, reviews and accepts.</p>"
   +"<table><thead><tr><th>TDL (sample)</th><th>Month (sample)</th><th>Score (sample)</th><th>Status</th></tr></thead><tbody>"
   +"<tr><td>1A1-SAMPLE</td><td>Nov 2026</td><td>4 of 5</td><td>PMO review</td></tr>"
@@ -312,10 +359,40 @@ function performance(){
 }
 function config(){
   return "<div class='card'><h2 class='rule'>Program Configuration (sample)</h2><p class='sub'>Where a program is set up: who has access, how items route, what is owed and when. Changing settings needs configure permission. Everyone else sees these tabs read-only.</p>"
-  +"<div class='grid2'><div class='box topped'><h4>Team and Roles (sample)</h4><p>PM, PMO, Project Lead, Finance, Procurement, Travel, COR, TPOC. Adding people: email, role, Costpoint project code (required).</p></div>"
+  +"<div class='grid2'><div class='box topped'><h4>Team and Roles (sample)</h4><p>PM, PMO, Project Lead, Finance, Procurement, Travel, COR, TPOC. Adding people: email, role, Costpoint project code (required). Sort by user, last active, or date added; filter by last active.</p></div>"
   +"<div class='box topped'><h4>Workflows (sample)</h4><p>Approval chain for each module: Deliverables, RIP, TAR, Trip Report, Invoice, MPR, and others. Check each step's Currently held by line. An empty step is the most common reason items stop moving.</p></div></div>"
   +"<div class='grid2' style='margin-top:12px'><div class='box topped'><h4>Program Rules (sample)</h4><p>Deliverable due-date rules, TAR verbal approval window, RIP / TAR ID numbering, subprojects, MIPR tracking.</p></div>"
-  +"<div class='box topped'><h4>Read-only note</h4><p>Role: "+esc(state.role)+". Unless you have configure permission, this page is read-only in the real system. In this mockup, no changes are saved.</p></div></div></div>";
+  +"<div class='box topped'><h4>Read-only note</h4><p>Role: "+esc(state.role)+". Unless you have configure permission, this page is read-only in the real system. In this mockup, no changes are saved.</p></div></div><div class='notice'><b>Government users</b> cannot add people to a program. A System Admin can stop HII Ground emailing a program's gsa.gov addresses (used for JNEEO's AAS-D).</div></div>";
+}function setupMod(){
+  return "<div class='card'><h2 class='rule'>Program Setup (sample)</h2><p class='sub'>A program is set up once as contract, task order, and TDLs. Each module works on that record. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<div class='grid2'><div class='box topped'><h4>Setup (sample)</h4><p>Contracts, task orders, and TDLs. Award documents are read by AI into the program record for a PM to review.</p></div>"
+  +"<div class='box topped'><h4>Initiation and Planning (sample)</h4><p>D210 Initiation and D220 Planning live here.</p></div></div>"
+  +"<p class='small muted'>Team, roles, and workflows are set in Program Configuration.</p></div>";
+}
+function romsMod(){
+  return "<div class='card'><h2 class='rule'>ROMs and Invoices (sample)</h2><p class='sub'>Rough-order-of-magnitude estimates and invoice approval, each with a workflow. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<div class='grid2'><div class='box topped'><h4>ROMs (sample)</h4><p>Estimates with their own approval workflow. <span class='pill built'>Production</span></p><table><thead><tr><th>ROM (sample)</th><th>TDL</th><th>Amount (sample)</th><th>Status</th></tr></thead><tbody><tr><td>SAMPLE-ROM-01</td><td>1A1-SAMPLE</td><td>$12,345</td><td>Approved</td></tr><tr><td>SAMPLE-ROM-02</td><td>1B2-SAMPLE</td><td>$54,321</td><td>In Review</td></tr></tbody></table></div>"
+  +"<div class='box topped'><h4>Invoices (sample)</h4><p>Invoice approval with its own workflow. <span class='pill built'>Production</span></p><p class='small muted'>Invoice figures come from Costpoint through the data warehouse. If they cannot be reached, figures show a dash, never $0.</p></div></div></div>";
+}
+function docsMod(){
+  return "<div class='card'><h2 class='rule'>Documents (sample)</h2><p class='sub'>A document library per program. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<table><thead><tr><th>Document (sample)</th><th>Category</th><th>Program</th></tr></thead><tbody><tr><td>Sample award document</td><td>Award</td><td>LOGIX (SAMPLE)</td></tr><tr><td>Sample modification P00033</td><td>Modification</td><td>LOGIX (SAMPLE)</td></tr><tr><td>Sample handbook</td><td>Reference</td><td>LOGIX (SAMPLE)</td></tr></tbody></table></div>";
+}
+function propertyMod(){
+  return "<div class='card'><h2 class='rule'>Property (sample)</h2><p class='sub'>Government property register. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<table><thead><tr><th>Item (sample)</th><th>TDL</th><th>Status</th></tr></thead><tbody><tr><td>Sample test equipment</td><td>1A1-SAMPLE</td><td>On hand</td></tr><tr><td>Sample laptop</td><td>1B2-SAMPLE</td><td>On hand</td></tr></tbody></table>"
+  +"<p><span class='pill build'>Property Transaction Log: coming soon</span> <span class='pill build'>Physical Inventory: coming soon</span></p></div>";
+}
+function epmoMod(){
+  return "<div class='card'><h2 class='rule'>ePMO Portal (sample)</h2><p class='sub'>Cross-program workspaces. The ePMO teams work across programs. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<div class='grid2'><div class='box topped'><h4>Workspaces (sample)</h4><p>Travel, Procurement, Staffing, Finance, Contracts, Security, IT / Portals.</p></div>"
+  +"<div class='box topped'><h4>Travel cancellations (sample)</h4><p>A TAR cancellation waiting on the Travel team shows in its Pipeline. All Work marks and filters pending cancellations. Released Dec 7-8, 2026.</p></div></div></div>";
+}
+function helpMod(){
+  return "<div class='card'><h2 class='rule'>Help and Support (sample)</h2><p class='sub'>In-app help, support requests, announcements, and email notifications. Statuses per Sophia Rubsamen's Dec 8 current-state doc.</p>"
+  +"<div class='grid2'><div class='box topped'><h4>Help assistant (sample)</h4><p>Answers questions from HII Ground's own help articles. Built on Claude in GovCloud.</p></div>"
+  +"<div class='box topped'><h4>Support requests (sample)</h4><p>Requests go to the admin team. Search, status, and filters on My support requests and the admin queue. Released Dec 7-8, 2026.</p></div></div>"
+  +"<table><thead><tr><th>Request (sample)</th><th>Status</th></tr></thead><tbody><tr><td>Sample access request</td><td>Open</td></tr><tr><td>Sample how-to question</td><td>Closed</td></tr></tbody></table></div>";
 }
 nav();render();
 </script>
