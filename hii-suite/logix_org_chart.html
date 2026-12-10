@@ -914,7 +914,7 @@ function fromHash(){
   if (k === "a" && A[id]) return {k:"area", id};
   return null;
 }
-window.addEventListener("popstate", () => select(fromHash(), false));
+window.addEventListener("popstate", () => { const s = fromHash(); select(s, false); if (s && s.k === "tdl") openTdlModal(s.id); else closeTdlModal(); });
 
 
 /* ==========================================================
@@ -969,6 +969,18 @@ function shortScope(pr){
 }
 function openTdlModal(id){
   const t = T[id]; if (!t) return;
+  // Activate the right column inspector for this TDL too, so the
+  // inspector behind the modal shows this TDL instead of Overview.
+  // renderInspector() also applies highlights.
+  if (!state.sel || state.sel.k !== "tdl" || state.sel.id !== id){
+    state.sel = {k:"tdl", id};
+    state.area = null;
+    renderToolbar();
+    setOpenArea(null);
+    renderInspector();
+    const h = "t/" + id;
+    if (location.hash.replace("#","") !== h) history.pushState(null, "", "#" + h);
+  }
   const pr = PROFILES[id] || {};
   const lead = t.lead ? P[t.lead] : null;
   const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? pr.subks : null;
@@ -1033,6 +1045,17 @@ function closeTdlModal(){
   modalTdlId = null;
   tdlModal.hidden = true;
   document.body.style.overflow = "";
+  // Leave the inspector on this TDL, do not reset it to Overview.
+  // On narrow screens the inspector sits below the main content, so
+  // bring it into view when the modal closes.
+  if (window.innerWidth <= 1100 && state.sel && state.sel.k === "tdl") ins.scrollIntoView({behavior:"smooth", block:"start"});
+}
+// Open the modal for a TDL and activate the right column inspector
+// for that TDL. Use this for every TDL click so the two stay in sync.
+function showTdl(id){
+  if (!T[id]) return;
+  select({k:"tdl", id});
+  openTdlModal(id);
 }
 tdlModal.addEventListener("click", e => {
   if (e.target === tdlModal || e.target.closest("[data-tdl-close]")) closeTdlModal();
@@ -1047,7 +1070,7 @@ document.addEventListener("click", e => {
   if (el.closest(".results")) hideResults();
   if (el.hasAttribute("data-clear")) return select(null);
   if (el.dataset.person) return select({k:"person", id:el.dataset.person});
-  if (el.dataset.tdl) return openTdlModal(el.dataset.tdl);
+  if (el.dataset.tdl) return showTdl(el.dataset.tdl);
   if (el.dataset.role){ state.role = el.dataset.role; renderToolbar(); applyHighlights(); return; }
   if (el.dataset.phase){ state.phase = el.dataset.phase; renderToolbar(); renderTdls(); document.querySelector(".tdlsec").scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
   if (el.dataset.area !== undefined){
@@ -1117,7 +1140,7 @@ q.addEventListener("input", () => { hits = search(q.value); active = 0; drawResu
 q.addEventListener("keydown", e => {
   if (e.key === "ArrowDown"){ e.preventDefault(); active = Math.min(active + 1, hits.length - 1); drawResults(); }
   else if (e.key === "ArrowUp"){ e.preventDefault(); active = Math.max(active - 1, 0); drawResults(); }
-  else if (e.key === "Enter" && hits[active]){ const h = hits[active]; if (h.k === "tdl") openTdlModal(h.id); else select({k:h.k, id:h.id}); hideResults(); q.value = ""; q.blur(); }
+  else if (e.key === "Enter" && hits[active]){ const h = hits[active]; if (h.k === "tdl") showTdl(h.id); else select({k:h.k, id:h.id}); hideResults(); q.value = ""; q.blur(); }
   else if (e.key === "Escape"){ q.value = ""; hideResults(); q.blur(); }
 });
 document.addEventListener("click", e => { if (!e.target.closest(".search")) hideResults(); });
@@ -1127,7 +1150,9 @@ document.addEventListener("click", e => { if (!e.target.closest(".search")) hide
    ========================================================== */
 document.getElementById("foot").textContent = DATA.asOf;
 renderToolbar(); renderHub(); renderAreas(); renderTdls();
-select(fromHash(), false);
+const initialSel = fromHash();
+select(initialSel, false);
+if (initialSel && initialSel.k === "tdl") openTdlModal(initialSel.id);
 </script>
 <script>
 
