@@ -287,6 +287,54 @@
   .rmfoot button{color:var(--blue);font-weight:650;font-size:12px}
   @media (max-width:900px){.rmcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
   @media (max-width:560px){.rmcols{grid-template-columns:1fr}}
+
+  /* ---------- TDL pop-out modal (page 2 of the short sheets, written better) ---------- */
+  .tdl-modal{position:fixed;inset:0;z-index:200;background:rgba(13,45,107,.55);display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
+  .tdl-modal[hidden]{display:none}
+  .tdl-modal-card{background:#fff;border-radius:16px;max-width:1080px;width:100%;box-shadow:0 24px 64px rgba(13,45,107,.35);overflow:hidden;flex:none}
+  .tm-head{background:var(--navy);color:#fff;padding:20px 24px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .tm-kicker{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;color:#8fd8c3;font-weight:700}
+  .tm-head h2{margin:4px 0 6px;font-size:22px;line-height:1.25;font-weight:800;color:#fff}
+  .tm-meta{font-size:12.5px;color:#b8c8e0;display:flex;flex-wrap:wrap;gap:4px 14px}
+  .tm-meta b{color:#fff;font-weight:650}
+  .tm-exit{flex:none;padding:9px 16px;border-radius:9px;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:13px;font-weight:650;background:rgba(255,255,255,.08);white-space:nowrap}
+  .tm-exit:hover{background:rgba(255,255,255,.18)}
+  .tm-body{padding:22px 24px 26px}
+  .tm-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .tm-main section{margin:0 0 22px}
+  .tm-main h3,.tm-below h3{margin:0 0 8px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2);font-weight:750;padding-bottom:6px;border-bottom:2px solid var(--teal)}
+  .tm-lede{font-size:15px;line-height:1.6;color:var(--ink);margin:0 0 12px}
+  .tm-main h4{margin:14px 0 6px;font-size:13.5px;color:var(--navy);font-weight:700}
+  .tm-main ul,.tm-main ol{margin:0;padding-left:20px}
+  .tm-main li{margin:3px 0;font-size:13.5px;line-height:1.5}
+  .tm-main ol li::marker{color:var(--navy);font-weight:700}
+  .tm-side{display:flex;flex-direction:column;gap:14px}
+  .tm-side section{background:var(--wash);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .tm-side h3{margin:0 0 6px;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--deep2);font-weight:750}
+  .tm-side p{margin:0;font-size:13.5px;line-height:1.5}
+  .tm-side p b{font-size:14.5px;color:var(--navy)}
+  .tm-side .org{display:block;font-size:12.5px;color:var(--muted)}
+  .tm-side ul{margin:0;padding-left:18px}
+  .tm-side li{margin:3px 0;font-size:13px;line-height:1.45}
+  .tm-side .kv{font-size:13px;line-height:1.6}
+  .tm-side .kv b{color:var(--deep)}
+  .tm-below{margin-top:6px;padding-top:18px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px 28px}
+  .tm-below h3{margin:0 0 6px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2);font-weight:750;padding-bottom:6px;border-bottom:2px solid var(--teal)}
+  .tm-below p{margin:0;font-size:13.5px;line-height:1.55}
+  .tm-below ul{margin:0;padding-left:18px}
+  .tm-below li{margin:3px 0;font-size:13.5px;line-height:1.5}
+  .tm-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
+  .tm-foot button{padding:9px 18px;border-radius:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:650}
+  .tm-foot button:hover{background:var(--deep)}
+  @media (max-width:860px){.tm-grid{grid-template-columns:1fr}.tm-head h2{font-size:19px}}
+
+  .tm-total{font-size:24px;font-weight:800;color:var(--navy);line-height:1.1}
+  .tm-total-lab{font-size:12px;color:var(--muted);margin:2px 0 10px}
+  .tm-clin-head,.tm-clin{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:13px;padding:5px 0}
+  .tm-clin-head{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
+  .tm-clin{border-bottom:1px solid var(--line)}
+  .tm-clin span:nth-child(2){font-weight:650;color:var(--deep)}
+  .tm-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -340,6 +388,10 @@
 
 <footer id="foot"></footer>
 <div id="tip" role="tooltip"></div>
+<div class="tdl-modal" id="tdlModal" role="dialog" aria-modal="true" aria-labelledby="tdlModalTitle" hidden>
+  <div class="tdl-modal-card" id="tdlModalCard"></div>
+</div>
+
 
 <div class="rmoverlay" id="rmOverlay"></div>
 <aside class="rmpanel" id="rmPanel" aria-label="Product roadmap">
@@ -744,7 +796,6 @@ function profileSection(t){
 
 function insTdl(t){
   const lead = t.lead ? P[t.lead] : null;
-  const via = lead && lead.reportsTo ? P[lead.reportsTo] : null;
   let score = MISSING;
   if (t.score != null){
     score = `<div class="big">${t.score}<small>subfactor 1.d</small></div>`;
@@ -759,7 +810,6 @@ function insTdl(t){
       </div>
       <div class="fields" style="margin-top:10px">
         <div class="f"><div class="fl">Lead</div><div class="fv">${lead ? node(lead) : MISSING}</div></div>
-        <div class="f"><div class="fl">Lead reports to</div><div class="fv">${via ? node(via) : MISSING}</div></div>
         <div class="f"><div class="fl">Title</div><div class="fv">${t.title ? esc(t.title) : MISSING}</div></div>
         <div class="f"><div class="fl">Mission partner</div><div class="fv">${t.partner ? esc(t.partner) : MISSING}</div></div>
         <div class="f"><div class="fl">Current funding</div><div class="fv">${t.funding ? esc(t.funding) : MISSING}</div></div>
@@ -867,6 +917,125 @@ function fromHash(){
 }
 window.addEventListener("popstate", () => select(fromHash(), false));
 
+
+/* ==========================================================
+   TDL pop-out modal. Modeled on page 2 of the TDL short sheets:
+   left column is the plain-language narrative ("The project
+   provides..." plus "Work includes:" bullets), right column is
+   the supporting panel (Mission Partner, Backup, POCs, funding).
+   No images on the sheets are copied in; clean type instead.
+   ========================================================== */
+const tdlModal = document.getElementById("tdlModal");
+const tdlModalCard = document.getElementById("tdlModalCard");
+let modalTdlId = null;
+const OPEN_TXT = "Open, not stated in the short sheet.";
+function modalList(arr){
+  return arr && arr.length ? `<ul>${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<span class="missing">${OPEN_TXT}</span>`;
+}
+function modalPoc(pr, role){
+  const x = (pr.poc || []).find(p => p.role === role);
+  if (!x || !x.name || x.name === "Not stated") return `<p><span class="missing">${OPEN_TXT}</span></p>`;
+  return `<p><b>${esc(x.name)}</b>${x.org && x.org !== "Not stated" ? `<span class="org">${esc(x.org)}</span>` : ""}</p>`;
+}
+
+function clinRows(pr){
+  const rows = [1,2,3,4].map(n => {
+    const m = pr.clin ? pr.clin.match(new RegExp("CLIN " + n + "\\s+([\\d.]+%|None)", "i")) : null;
+    const pct = m ? m[1] : null;
+    const val = pct && pct.toLowerCase() !== "none" ? esc(pct) : '<span class="missing">Open, not stated</span>';
+    return `<div class="tm-clin"><span>CLIN ${n}</span><span>${val}</span><span class="missing">Not stated</span></div>`;
+  }).join("");
+  return `<div class="tm-clin-head"><span>CLIN</span><span>Share</span><span>Dollars</span></div>${rows}<div class="tm-note">Dollar amounts per CLIN are not stated on the short sheet, so they are not calculated here.</div>`;
+}
+function openTdlModal(id){
+  const t = T[id]; if (!t) return;
+  const pr = PROFILES[id] || {};
+  const lead = t.lead ? P[t.lead] : null;
+  const others = (pr.poc || []).filter(p => p.role !== "Mission Partner" && p.role !== "Backup MP");
+  const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? pr.subks : null;
+  const phasePill = t.retired
+    ? '<span class="pill" style="background:#f0f2f5;color:#6b7280"><i style="background:#9ca3af"></i>Retired</span>'
+    : pill(t.phase);
+  tdlModalCard.innerHTML = `
+    <div class="tm-head">
+      <div>
+        <div class="tm-kicker">TDL ${esc(t.id)} ${t.retired ? "&middot; Retired" : "&middot; " + esc(t.phase)}</div>
+        <h2 id="tdlModalTitle">${esc(t.title || ("TDL " + t.id))}</h2>
+        <div class="tm-meta">
+          <span>Lead: <b>${lead ? esc(lead.name) : "Lead not named"}</b></span>
+          <span>Period of performance: <b>${esc(pr.pop || "Not stated")}</b></span>
+          <span>Signed: <b>${esc(pr.signed || "Not stated")}</b></span>
+          <span>Current funding: <b>${t.funding ? esc(t.funding) : "Not stated"}</b></span>
+        </div>
+      </div>
+      <button class="tm-exit" data-tdl-close aria-label="Close and return to the org chart">&#10005; Exit to org chart</button>
+    </div>
+    <div class="tm-body">
+      <div style="margin-bottom:18px">${phasePill}</div>
+      <div class="tm-grid">
+        <div class="tm-main">
+          <section>
+            <h3>Scope</h3>
+            <p class="tm-lede">${pr.scope ? esc(pr.scope) : OPEN_TXT}</p>
+            ${pr.does && pr.does.length ? `<h4>What the work includes</h4><ul>${pr.does.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+          </section>
+          <section>
+            <h3>Key deliverables</h3>
+            ${pr.deliverables && pr.deliverables.length ? `<ol>${pr.deliverables.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<span class="missing">${OPEN_TXT}</span>`}
+          </section>
+          <section>
+            <h3>Work products</h3>
+            ${modalList(pr.work_products)}
+          </section>
+        </div>
+        <aside class="tm-side">
+          <section><h3>Mission partner</h3>${modalPoc(pr, "Mission Partner")}</section>
+          <section><h3>Backup</h3>${modalPoc(pr, "Backup MP")}</section>
+          <section><h3>Subcontractors</h3>${subks ? `<p>${esc(subks)}</p>` : `<p><span class="missing">Subcontractors: ${OPEN_TXT}</span></p>`}</section>
+          <section><h3>Points of contact</h3>
+            ${others.length ? `<ul>${others.map(x => `<li><b>${esc(x.role)}:</b> ${esc(x.name)}${x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : ""}</li>`).join("")}</ul>` : `<span class="missing">${OPEN_TXT}</span>`}
+          </section>
+          <section><h3>Government customer</h3><p>${pr.gov_customer ? esc(pr.gov_customer) : OPEN_TXT}</p></section>
+          <section><h3>Funding</h3>
+            <div class="tm-total">${t.funding ? esc(t.funding) : "Not stated"}</div>
+            <div class="tm-total-lab">Current funding, total</div>
+            ${clinRows(pr)}
+            <div class="kv" style="margin-top:10px">TDL funded: <b>${pr.funded ? esc(pr.funded) : "Not stated"}</b></div>
+          </section>
+        </aside>
+      </div>
+      <div class="tm-below">
+        <section><h3>Tasks</h3>${modalList(pr.tasks)}</section>
+        <section><h3>Places of performance</h3><p>${pr.places ? esc(pr.places) : OPEN_TXT}</p></section>
+        <section><h3>Clearance level</h3><p>${pr.clearance ? esc(pr.clearance) : OPEN_TXT}</p></section>
+        <section><h3>Staffing per PMR</h3><p>${pr.staffing ? esc(pr.staffing) : OPEN_TXT}</p></section>
+        <section><h3>Government furnished equipment</h3><p>${pr.gfe ? esc(pr.gfe) : OPEN_TXT}</p></section>
+        <section><h3>Milestones / schedule</h3>${modalList(pr.milestones)}</section>
+        <section><h3>Additional information</h3><p>${pr.additional_info ? esc(pr.additional_info) : OPEN_TXT}</p></section>
+        <section><h3>Status</h3><p>${pr.status ? esc(pr.status) : OPEN_TXT}</p></section>
+        ${t.score != null ? `<section><h3>Portal score</h3><p><b>${t.score}</b> (AFEB Period 4, subfactor 1.d)${t.monthly ? "<br>Monthly: " + esc(t.monthly.join(", ")) : ""}${t.comment ? "<br> Award fee comment: \"" + esc(t.comment) + "\"" : ""}</p></section>` : ""}
+        ${pr.notes && pr.notes.length ? `<section><h3>Notes / Open items</h3>${modalList(pr.notes)}</section>` : ""}
+        ${pr.other_fields && pr.other_fields.length ? `<section><h3>Other fields on the sheet</h3>${modalList(pr.other_fields)}</section>` : ""}
+      </div>
+      <div class="tm-foot"><button data-tdl-close>Exit to org chart</button></div>
+    </div>`;
+  modalTdlId = id;
+  tdlModal.hidden = false;
+  document.body.style.overflow = "hidden";
+  tdlModal.scrollTop = 0;
+  const x = tdlModalCard.querySelector("[data-tdl-close]");
+  if (x) x.focus();
+}
+function closeTdlModal(){
+  if (!modalTdlId) return;
+  modalTdlId = null;
+  tdlModal.hidden = true;
+  document.body.style.overflow = "";
+}
+tdlModal.addEventListener("click", e => {
+  if (e.target === tdlModal || e.target.closest("[data-tdl-close]")) closeTdlModal();
+});
+
 /* ==========================================================
    Events
    ========================================================== */
@@ -876,7 +1045,7 @@ document.addEventListener("click", e => {
   if (el.closest(".results")) hideResults();
   if (el.hasAttribute("data-clear")) return select(null);
   if (el.dataset.person) return select({k:"person", id:el.dataset.person});
-  if (el.dataset.tdl) return select({k:"tdl", id:el.dataset.tdl});
+  if (el.dataset.tdl) return openTdlModal(el.dataset.tdl);
   if (el.dataset.role){ state.role = el.dataset.role; renderToolbar(); applyHighlights(); return; }
   if (el.dataset.phase){ state.phase = el.dataset.phase; renderToolbar(); renderTdls(); document.querySelector(".tdlsec").scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
   if (el.dataset.area !== undefined){
@@ -896,6 +1065,7 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   const t = e.target.closest && e.target.closest(".tile");
+  if (e.key === "Escape" && modalTdlId){ closeTdlModal(); return; }
   if (t && e.target === t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); t.click(); }
   if (e.key === "/" && document.activeElement !== q){ e.preventDefault(); q.focus(); }
   if (e.key === "Escape" && document.activeElement !== q && state.sel) select(null);
@@ -945,7 +1115,7 @@ q.addEventListener("input", () => { hits = search(q.value); active = 0; drawResu
 q.addEventListener("keydown", e => {
   if (e.key === "ArrowDown"){ e.preventDefault(); active = Math.min(active + 1, hits.length - 1); drawResults(); }
   else if (e.key === "ArrowUp"){ e.preventDefault(); active = Math.max(active - 1, 0); drawResults(); }
-  else if (e.key === "Enter" && hits[active]){ select({k:hits[active].k, id:hits[active].id}); hideResults(); q.value = ""; q.blur(); }
+  else if (e.key === "Enter" && hits[active]){ const h = hits[active]; if (h.k === "tdl") openTdlModal(h.id); else select({k:h.k, id:h.id}); hideResults(); q.value = ""; q.blur(); }
   else if (e.key === "Escape"){ q.value = ""; hideResults(); q.blur(); }
 });
 document.addEventListener("click", e => { if (!e.target.closest(".search")) hideResults(); });
