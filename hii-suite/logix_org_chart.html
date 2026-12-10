@@ -1112,8 +1112,27 @@ function search(term){
   const out = [];
   DATA.tdls.forEach(t => {
     const lead = t.lead ? P[t.lead].name : "";
-    if (("tdl " + t.id + " " + lead + " " + t.phase + " " + (t.title || "") + " " + (t.partner || "") + " " + (t.funding || "") + " " + (t.does || "")).toLowerCase().includes(term))
-      out.push({k:"tdl", id:t.id, title:"TDL " + t.id, sub:(lead || "Lead not named") + (t.phase ? ", " + t.phase : ""), rank: t.id.toLowerCase().startsWith(term) ? 0 : 2});
+    const pr = PROFILES[t.id] || {};
+    const pocs = (pr.poc || []).filter(p => p.name && p.name !== "Not stated").map(p => ({role: p.role, name: cleanName(p.name)}));
+    const pocNames = pocs.map(p => p.name).join(" ");
+    const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? pr.subks : "";
+    const hay = ("tdl " + t.id + " " + lead + " " + (t.phase || "") + " " + (t.title || "") + " " + (t.partner || "") + " " + (t.funding || "") + " " + (t.does || "") + " " + pocNames + " " + subks).toLowerCase();
+    if (!hay.includes(term)) return;
+    let match = null;
+    const mp = pocs.find(p => p.role === "Mission Partner");
+    const backup = pocs.find(p => p.role === "Backup MP");
+    if (mp && mp.name.toLowerCase().includes(term)) match = "Mission Partner: " + mp.name;
+    else if (backup && backup.name.toLowerCase().includes(term)) match = "Backup: " + backup.name;
+    else {
+      const poc = pocs.find(p => p.name.toLowerCase().includes(term));
+      if (poc) match = poc.role + ": " + poc.name;
+      else if (subks) {
+        const sub = subks.split(/,\s*/).find(s => s.toLowerCase().includes(term));
+        if (sub) match = "Subcontractor: " + sub;
+      }
+    }
+    const rank = t.id.toLowerCase().startsWith(term) ? 0 : (match ? 1 : 2);
+    out.push({k:"tdl", id:t.id, title:"TDL " + t.id, sub: match || ((lead || "Lead not named") + (t.phase ? ", " + t.phase : "")), rank});
   });
   DATA.people.forEach(p => {
     if ((p.name + " " + p.role + " " + (p.owns || "") + " " + (A[p.area] ? A[p.area].title : "")).toLowerCase().includes(term))
