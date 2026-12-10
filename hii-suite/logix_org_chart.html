@@ -328,12 +328,12 @@
   .tm-foot button:hover{background:var(--deep)}
   @media (max-width:860px){.tm-grid{grid-template-columns:1fr}.tm-head h2{font-size:19px}}
 
-  .tm-total{font-size:24px;font-weight:800;color:var(--navy);line-height:1.1}
-  .tm-total-lab{font-size:12px;color:var(--muted);margin:2px 0 10px}
-  .tm-clin-head,.tm-clin{display:grid;grid-template-columns:1fr auto auto;gap:10px;font-size:13px;padding:5px 0}
-  .tm-clin-head{font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);font-weight:700;border-bottom:1px solid var(--line)}
-  .tm-clin{border-bottom:1px solid var(--line)}
-  .tm-clin span:nth-child(2){font-weight:650;color:var(--deep)}
+  .tm-pie{display:flex;gap:12px;align-items:center}
+  .tm-pie svg{flex:none}
+  .tm-pie-leg{list-style:none;margin:0;padding:0;font-size:12.5px;line-height:1.7}
+  .tm-pie-leg li{display:flex;gap:6px;align-items:baseline}
+  .tm-pie-leg i{width:10px;height:10px;border-radius:3px;flex:none;display:inline-block}
+  .tm-pie-leg b{color:var(--deep)}
   .tm-note{font-size:12px;color:var(--muted);margin-top:8px;line-height:1.5}
 </style>
 </head>
@@ -682,10 +682,9 @@ function renderTdls(){
   document.getElementById("tdlgrid").innerHTML = list.map(t => {
     const lead = t.lead ? P[t.lead] : null;
     const sc = t.score != null ? `<span class="sc ${t.score < 90 ? "low" : ""}">${t.score}</span>` : "";
-    return `<button class="tdl" data-tdl="${t.id}" style="--ph:${PHASE[t.phase]}" data-tip="TDL ${t.id}" data-tip2="${esc(t.phase)}${lead ? ", " + esc(lead.name) : ""}">
+    return `<button class="tdl" data-tdl="${t.id}" style="--ph:${PHASE[t.phase]}" data-tip="TDL ${t.id}">
       ${sc}<span class="id">${t.id}</span>
       <span class="tt">${t.title ? esc(t.title) : "Title not in the record yet."}</span>
-      <span class="pt">${t.partner ? esc(t.partner) : "Mission partner not in the record yet."}</span>
       <span class="fd">${t.funding ? esc(t.funding) : "Funding not in the record yet."}</span>
       <span class="ds">${t.does ? esc(t.does) : "What it does is not in the record yet."}</span>
       <span class="row">${lead ? av(lead) : `<span class="av" style="background:#f0f2f5;color:#9ca3af">?</span>`}<span class="ln">${lead ? esc(lead.name) : "Lead not named"}</span></span>
@@ -938,20 +937,40 @@ function modalPoc(pr, role){
   return `<p><b>${esc(x.name)}</b>${x.org && x.org !== "Not stated" ? `<span class="org">${esc(x.org)}</span>` : ""}</p>`;
 }
 
-function clinRows(pr){
-  const rows = [1,2,3,4].map(n => {
-    const m = pr.clin ? pr.clin.match(new RegExp("CLIN " + n + "\\s+([\\d.]+%|None)", "i")) : null;
-    const pct = m ? m[1] : null;
-    const val = pct && pct.toLowerCase() !== "none" ? esc(pct) : '<span class="missing">Open, not stated</span>';
-    return `<div class="tm-clin"><span>CLIN ${n}</span><span>${val}</span><span class="missing">Not stated</span></div>`;
-  }).join("");
-  return `<div class="tm-clin-head"><span>CLIN</span><span>Share</span><span>Dollars</span></div>${rows}<div class="tm-note">Dollar amounts per CLIN are not stated on the short sheet, so they are not calculated here.</div>`;
+function clinPct(pr, n){
+  const m = pr.clin ? pr.clin.match(new RegExp("CLIN " + n + "\\s+([\\d.]+%|None)", "i")) : null;
+  if (!m || m[1].toLowerCase() === "none") return null;
+  const v = parseFloat(m[1]);
+  return isNaN(v) ? null : v;
+}
+function clinPie(pr){
+  const colors = {1:"#0d2d6b", 2:"#006699", 3:"#00C99C", 4:"#d0dce8"};
+  const vals = [1,2,3,4].map(n => ({n, pct: clinPct(pr, n)}));
+  const total = vals.reduce((s,v) => s + (v.pct || 0), 0);
+  let paths = "", start = -Math.PI/2;
+  if (total > 0){
+    vals.forEach(v => {
+      if (!v.pct) return;
+      const frac = v.pct / total, end = start + frac * Math.PI * 2;
+      const x1 = 60 + 50 * Math.cos(start), y1 = 60 + 50 * Math.sin(start);
+      const x2 = 60 + 50 * Math.cos(end), y2 = 60 + 50 * Math.sin(end);
+      const large = frac > 0.5 ? 1 : 0;
+      paths += `<path d="M60 60 L${x1.toFixed(2)} ${y1.toFixed(2)} A50 50 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z" fill="${colors[v.n]}"/>`;
+      start = end;
+    });
+  }
+  const legend = vals.map(v => `<li><i style="background:${colors[v.n]}"></i><span>CLIN ${v.n}</span>&nbsp;<b>${v.pct != null ? v.pct + "%" : "Open, not stated"}</b></li>`).join("");
+  return `<div class="tm-pie"><svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="CLIN breakdown pie chart">${total > 0 ? paths : `<circle cx="60" cy="60" r="50" fill="#eef4f9"/>`}</svg><ul class="tm-pie-leg">${legend}</ul></div><div class="tm-note">Shares as stated on the short sheet. Dollar amounts per CLIN are not stated, so they are not calculated here.</div>`;
+}
+function shortScope(pr){
+  if (!pr.scope) return null;
+  const parts = pr.scope.split(/(?<=[.!?])\s+/).filter(Boolean);
+  return parts.slice(0,2).join(" ");
 }
 function openTdlModal(id){
   const t = T[id]; if (!t) return;
   const pr = PROFILES[id] || {};
   const lead = t.lead ? P[t.lead] : null;
-  const others = (pr.poc || []).filter(p => p.role !== "Mission Partner" && p.role !== "Backup MP");
   const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? pr.subks : null;
   const phasePill = t.retired
     ? '<span class="pill" style="background:#f0f2f5;color:#6b7280"><i style="background:#9ca3af"></i>Retired</span>'
@@ -989,33 +1008,16 @@ function openTdlModal(id){
           </section>
         </div>
         <aside class="tm-side">
+          <section><h3>TDL name</h3><p><b>${esc(t.id)} - ${esc(t.title || ("TDL " + t.id))}</b></p></section>
+          <section><h3>Lead</h3><p><b>${lead ? esc(lead.name) : "Lead not named"}</b></p></section>
+          <section><h3>What it does</h3><p>${shortScope(pr) ? esc(shortScope(pr)) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+          <section><h3>Signed</h3><p>${pr.signed ? esc(pr.signed) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+          <section><h3>Period of performance</h3><p>${pr.pop ? esc(pr.pop) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+          <section><h3>CLIN breakdown</h3>${clinPie(pr)}</section>
           <section><h3>Mission partner</h3>${modalPoc(pr, "Mission Partner")}</section>
           <section><h3>Backup</h3>${modalPoc(pr, "Backup MP")}</section>
           <section><h3>Subcontractors</h3>${subks ? `<p>${esc(subks)}</p>` : `<p><span class="missing">Subcontractors: ${OPEN_TXT}</span></p>`}</section>
-          <section><h3>Points of contact</h3>
-            ${others.length ? `<ul>${others.map(x => `<li><b>${esc(x.role)}:</b> ${esc(x.name)}${x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : ""}</li>`).join("")}</ul>` : `<span class="missing">${OPEN_TXT}</span>`}
-          </section>
-          <section><h3>Government customer</h3><p>${pr.gov_customer ? esc(pr.gov_customer) : OPEN_TXT}</p></section>
-          <section><h3>Funding</h3>
-            <div class="tm-total">${t.funding ? esc(t.funding) : "Not stated"}</div>
-            <div class="tm-total-lab">Current funding, total</div>
-            ${clinRows(pr)}
-            <div class="kv" style="margin-top:10px">TDL funded: <b>${pr.funded ? esc(pr.funded) : "Not stated"}</b></div>
-          </section>
         </aside>
-      </div>
-      <div class="tm-below">
-        <section><h3>Tasks</h3>${modalList(pr.tasks)}</section>
-        <section><h3>Places of performance</h3><p>${pr.places ? esc(pr.places) : OPEN_TXT}</p></section>
-        <section><h3>Clearance level</h3><p>${pr.clearance ? esc(pr.clearance) : OPEN_TXT}</p></section>
-        <section><h3>Staffing per PMR</h3><p>${pr.staffing ? esc(pr.staffing) : OPEN_TXT}</p></section>
-        <section><h3>Government furnished equipment</h3><p>${pr.gfe ? esc(pr.gfe) : OPEN_TXT}</p></section>
-        <section><h3>Milestones / schedule</h3>${modalList(pr.milestones)}</section>
-        <section><h3>Additional information</h3><p>${pr.additional_info ? esc(pr.additional_info) : OPEN_TXT}</p></section>
-        <section><h3>Status</h3><p>${pr.status ? esc(pr.status) : OPEN_TXT}</p></section>
-        ${t.score != null ? `<section><h3>Portal score</h3><p><b>${t.score}</b> (AFEB Period 4, subfactor 1.d)${t.monthly ? "<br>Monthly: " + esc(t.monthly.join(", ")) : ""}${t.comment ? "<br> Award fee comment: \"" + esc(t.comment) + "\"" : ""}</p></section>` : ""}
-        ${pr.notes && pr.notes.length ? `<section><h3>Notes / Open items</h3>${modalList(pr.notes)}</section>` : ""}
-        ${pr.other_fields && pr.other_fields.length ? `<section><h3>Other fields on the sheet</h3>${modalList(pr.other_fields)}</section>` : ""}
       </div>
       <div class="tm-foot"><button data-tdl-close>Exit to org chart</button></div>
     </div>`;
