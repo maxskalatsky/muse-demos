@@ -361,7 +361,7 @@
    Unknown fields stay null and show as "Not in the record yet."
    ========================================================== */
 const DATA = {
-  asOf: "Org chart as of November 2, 2026. Phases as of November 9, 2026. Portal scores from AFEB Period 4.",
+  asOf: "Org chart as of November 2, 2026. Phases as of November 9, 2026. Portal scores from AFEB Period 4. Updated Dec 10, 2026 from LOGIX TDL Short Sheets (GSA CUI).",
 
   areas: [
     {id:"leadership", title:"Program leadership", short:"Leadership", sub:"Runs the program.", bg:"#0d2d6b", fg:"#ffffff"},
@@ -449,36 +449,37 @@ const DATA = {
   ],
 
   tdls: [
-    {id:"1A1", lead:"austin", phase:"Planning",
-     does:"ASARS 2C radar processor modernization, ATR governance, and U2 flight test support.",
+    {id:"1A1", lead:"austin", phase:"Planning", title:"AFLCMC, U-2 Dragon Lady", partner:"AFLCMC High Altitude ISR SPO, US Air Force", funding:"$4,262,382", does:"Modernize and upgrade the U-2 aircraft: sensors, cameras, communications, radar integration, flight testing, and open systems engineering support.",
      score:96, monthly:[100,100,100,100,100,100], comment:"Katie Logged into the Portal and is looking to maybe use it more."},
-    {id:"1A2", lead:"benjamin", phase:"Initiation", score:94, monthly:[95]},
-    {id:"1A3", lead:"matthew", phase:"Not Started", score:96, monthly:[100,100,100,100]},
-    {id:"1A5", lead:"benjamin", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100]},
-    {id:"1C1", lead:"jeremy", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100],
+    {id:"1A2", lead:"benjamin", phase:"Initiation", title:"AFLCMC, C3BM / ABMS Digital Infrastructure", partner:"DAF ABMS, US Air Force", funding:"$800,218", does:"Improve how military networks share information for C3BM and ABMS under JADC2, by simplifying, securing, measuring, and mitigating network path performance.", score:94, monthly:[95]},
+    {id:"1A3", lead:"matthew", phase:"Not Started", title:"C-5M Super Galaxy GRIME", partner:"AFLCMC / WLS, US Air Force", funding:"$11,988,460", does:"Keep the 52 aircraft C-5M Super Galaxy fleet safe, reliable, and mission-ready through analysis, testing, maintenance improvement, obsolescence management, and parts procurement support.", score:96, monthly:[100,100,100,100]},
+    {id:"1A5", lead:"benjamin", phase:"Not Started", title:"Air Force Weather, Inc 5 Weather Platform", partner:"AFLCMC / ESAW Air Force Weather, US Air Force", funding:"$2,026,342", does:"Modernize Air Force Weather by moving legacy systems to a hybrid cloud DevSecOps environment and fusing weather data with GEOINT, SIGINT, and other ISR inputs.", score:96, monthly:[100,100,100,100,100,100]},
+    {id:"1C1", lead:"jeremy", phase:"Not Started", title:"PMA-290E, Manned Recon and 802 Depot Repairs", partner:"PMA-290E, NSWC Crane, US Navy", funding:"$6,817,350", does:"Modernize and sustain the P-8 maritime patrol aircraft and its ISR systems, and repair and sustain ACU-802 ground air-conditioning and heating units.", score:96, monthly:[100,100,100,100,100,100],
      comment:"Offered training to the new SETA contractor."},
-    {id:"1C2", lead:"jasona", phase:"Not Started"},
-    {id:"1C3", lead:"rebecca", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100]},
-    {id:"1C5", lead:"kregg", phase:"Initiation", score:96,
+    {id:"1C2", lead:"jasona", phase:"Not Started", title:"AN/AVQ-39 Tactical Airborne Sensors", partner:"NSWC Crane, US Navy", funding:"$8,482,069", does:"Keep the Tactical Airborne Sensor system updated, reliable, and mission-ready through hardware and software support, obsolescence tracking, procurement, engineering analysis, and logistics."},
+    {id:"1C3", lead:"rebecca", phase:"Not Started", title:"P-8A Inc 3 Blk 2 Support", partner:"NSWC Crane, US Navy", funding:"$86,874,834", does:"Install, upgrade, and sustain P-8A Increment 3 Block 2 B-Kit mission systems for US Navy and Australian maritime patrol teams, including A-kit airframe changes.", score:96, monthly:[100,100,100,100,100,100]},
+    {id:"1C5", lead:"kregg", phase:"Initiation", title:"SEWIP Logistics Support", partner:"NSWC Crane, US Navy", funding:"$9,794,502", does:"Upgrade, maintain, and support shipboard electronic warfare and self-defense systems, including SEWIP Block II and Block III.", score:96,
      comment:"Email attachments to MP due to firewall issues to enable MP Approval."},
-    {id:"1C6", lead:"jj", phase:"Not Started"},
-    {id:"1C7", lead:"kregg", phase:"Not Started"},
-    {id:"1C8", lead:"gina", phase:"Not Started", does:"DDG and CVN installation work.",
+    {id:"1C6", lead:"jj", phase:"Not Started", title:"Project R, Unmanned Systems", partner:"NSWC Port Hueneme, US Navy", funding:"$9,193,958", does:"Research, assess, acquire, test, and integrate new unmanned autonomous technologies for air, surface, and maritime use, mainly at Fathomwerx proving grounds."},
+    {id:"1C7", lead:"kregg", phase:"Not Started", title:"AN/SLQ-59(v)1 Sustainment Support", partner:"US Navy (customer field blank on sheet)", funding:"$19,512", does:"Modernize, install, sustain, and repair AN/SLQ-59(v)1 electronic warfare systems on Navy ships. Funding $19,512 is an outlier in the short sheets, flagged Open."},
+    {id:"1C8", lead:"gina", phase:"Not Started", title:"SEWIP Fleet Modernization AIT Support", partner:"NSWC Crane, US Navy", funding:"$8,240,420", does:"Keep Navy and Coast Guard shipboard SEWIP electronic warfare systems modern, properly installed, and reliable, including AN/SLQ-32(V)6 and (V)7 sensors, antennas, and countermeasures.",
      score:70, monthly:[100,100,100,100,100,100], comment:"Worked with MP to approve deliverables."},
-    {id:"1C9", lead:"lonniem", phase:"Not Started", score:96, monthly:[100,100,100,100]},
-    {id:"1C13", lead:"benjamin", phase:"Not Started", score:95, monthly:[100,100,100]},
-    {id:"1C14", lead:"jj", phase:"Not Started"},
-    {id:"1C18", lead:"paul", phase:"Not Started"},
-    {id:"1D1", lead:"charles", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100],
+    {id:"1C9", lead:"lonniem", phase:"Not Started", title:"Long Endurance Electronic Decoy (LEED)", partner:"NSWC Crane, US Navy", funding:"$3,970,856", does:"Sustain Navy ship decoy-based defense equipment, including the Long Endurance Electronic Decoy and Decoy Launching Systems, so ships can divert incoming anti-ship missiles toward a decoy.", score:96, monthly:[100,100,100,100]},
+    {id:"1C13", lead:"benjamin", phase:"Not Started", title:"Global Test Range, Blue Water Instrumentation", partner:"NAWC Weapons Division, Point Mugu, US Navy", funding:"$9,584,557", does:"Design, build, and support a new Blue Water Instrumentation Command and Control Center at NAS Point Mugu to remotely operate unmanned surface vessels and collect test data.", score:95, monthly:[100,100,100]},
+    {id:"1C14", lead:"jj", phase:"Not Started", title:"R&D, Energy Security and Hybrid Threats", partner:"Naval Postgraduate School Energy Academic Group", funding:"$2,146,984", does:"Research, develop, and improve power and energy systems for Navy aircraft, ships, sensors, and mission equipment, and produce training and education programs."},
+    {id:"1C18", lead:"paul", phase:"Not Started", title:"PMA-265, F/A-18E/F Super Hornet Block III", partner:"PMA-265, US Navy", funding:"$7,952,288", does:"Provide analytic, logistics, and programmatic support to assess and mitigate risks in Block III capability modification production, repair capacity, and Service Life Modification performance."},
+    {id:"1D1", lead:"charles", phase:"Not Started", title:"Theater Communications, Security, and Transport", partner:"HQ USAFE-AFAFRICA, US Air Force", funding:"$10,395,380", does:"Sustain and modernize security systems, the BlackNet transport network, and fiber optic infrastructure at Air Force bases in Europe.", score:96, monthly:[100,100,100,100,100,100],
      comment:"Portal Access is fine. MP is working it."},
-    {id:"1E1", lead:"austin", phase:"Not Started"},
-    {id:"1L4", lead:"evan", phase:"Not Started"},
-    {id:"1L5", lead:"evan", phase:"Not Started", score:92, monthly:[100,100,100,100,100,100],
+    {id:"1E1", lead:"austin", phase:"Not Started", title:"MCAGCC Rotary Medical Evacuation", partner:"MCAGCC / MAGTFTC, US Marine Corps", funding:"$4,532,827", does:"Provide 24/7 on-call rotary wing air ambulance (MEDEVAC) and non-medical air transportation at Twentynine Palms, with a standby helicopter and certified medical crew."},
+    {id:"1L4", lead:"evan", phase:"Not Started", title:"COCO HA-ISR System", partner:"Fixed Wing, US Army", funding:"$0", does:"Open: page 41 of the short sheets describes logistics for long lead hardware from Syracuse, NY, while page 42 describes a COCO HA-ISR jet with SIGINT sensors, the same as 1L5. Current Funding $0."},
+    {id:"1L5", lead:"evan", phase:"Not Started", title:"COCO HA-ISR System", partner:"Fixed Wing Project Office, US Army", funding:"$33,892,932", does:"Provide a contractor-owned, contractor-operated jet aircraft, meeting or exceeding a Bombardier Global Express 6000, with modern SIGINT sensors for high-altitude, long-range A-ISR collection for Army Combatant Commands.", score:92, monthly:[100,100,100,100,100,100],
      comment:"Portal is not being used / How to Approved GFE CDRLs / MP acknowledge Portal and say that they will not."},
-    {id:"1L7", lead:null, phase:"Not Started"},
-    {id:"1R1", lead:"kim", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100]},
-    {id:"1U1", lead:"brent", phase:"Not Started", score:85, monthly:[95,95,95,96.5,97,97]},
-    {id:"1U2", lead:"jasoni", phase:"Not Started", score:96, monthly:[100,100,100,100,100,100]}
+    {id:"1L7", lead:"mike", phase:"Not Started", retired:true, title:"Retired, F-16 transport for mishap recovery", partner:"F-35 Joint Program Office", funding:"$146,341", does:"Retired TDL, PoP ended 15 Sept 2026. Logistics and transportation to move two F-16 aircraft from Sheppard AFB, TX to Volk Field, WI for mishap and crash recovery training. Sheet title says AFLCMC High Altitude ISR Technology Support, which does not match this scope, flagged Open."},
+    {id:"1L8", lead:"mike", phase:"Not Started", title:"September Guardian", partner:"Office of the Secretary of War", funding:"$25,042,161", does:"Provide end-to-end integrator support to rapidly test, validate, integrate, and field emerging SIGINT technologies across ground, vehicle-mounted, manpack, and airborne domains."},
+    {id:"1R1", lead:"kim", phase:"Not Started", title:"REMUS 620 Medium UUV for MK19", partner:"NAVSEA Office of Unmanned Systems, US Navy", funding:"$6,990,196", does:"Purchase and support REMUS 620 unmanned undersea vehicles capable of submarine torpedo tube launch and recovery, to modernize and replace fielded REMUS 600 systems for the PMS406 MK19 UUV Program.", score:96, monthly:[100,100,100,100,100,100]},
+    {id:"1U1", lead:"brent", phase:"Not Started", title:"COMSUBPAC LOGIX Support", partner:"COMSUBPAC, US Navy", funding:"$31,082,752", does:"Provide on-site technical assistance, hardware support, and program management for C5ISR and messaging systems at multiple CONUS and OCONUS surveillance facilities.", score:85, monthly:[95,95,95,96.5,97,97]},
+    {id:"1U2", lead:"jasoni", phase:"Not Started", title:"RAS Operations, CTF-66", partner:"COMUSNAVEUR / USNAVAF, CTF-66, US Navy", funding:"$4,830,113", does:"Provide RAS operations, analysis, evaluation, and technical expertise in support of CTF-66, including theater-wide multi-domain operations, capability validation, planning and execution, technical demonstrations, and exercise participation.", score:96, monthly:[100,100,100,100,100,100]},
+    {id:"1U3", lead:"jasoni", phase:"Not Started", title:"RAS Operations, CTF-166", partner:"COMUSNAVEUR / USNAVAF, CTF-166, US Navy", funding:"$2,787,431", does:"Provide RAS operations, analysis, evaluation, and technical expertise in support of CTF-166. Open: scope text is otherwise identical to 1U2, and the second page of the 1U3 sheet repeats the 1U2 description."},
   ]
 };
 
@@ -713,12 +714,14 @@ function insTdl(t){
     <div class="ins-head"><span class="lbl">TDL</span><button class="back" data-clear>‹ Overview</button></div>
     <div class="ins-body">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
-        <h3 style="margin:0;font-size:26px;color:var(--navy);font-weight:800">TDL ${t.id}</h3>${pill(t.phase)}
+        <h3 style="margin:0;font-size:26px;color:var(--navy);font-weight:800">TDL ${t.id}</h3>${t.retired ? '<span class="pill" style="background:#f0f2f5;color:#6b7280"><i style="background:#9ca3af"></i>Retired</span>' : pill(t.phase)}
       </div>
       <div class="fields" style="margin-top:10px">
         <div class="f"><div class="fl">Lead</div><div class="fv">${lead ? node(lead) : MISSING}</div></div>
         <div class="f"><div class="fl">Lead reports to</div><div class="fv">${via ? node(via) : MISSING}</div></div>
-        <div class="f"><div class="fl">Mission partner</div><div class="fv">${MISSING}</div></div>
+        <div class="f"><div class="fl">Title</div><div class="fv">${t.title ? esc(t.title) : MISSING}</div></div>
+        <div class="f"><div class="fl">Mission partner</div><div class="fv">${t.partner ? esc(t.partner) : MISSING}</div></div>
+        <div class="f"><div class="fl">Current funding</div><div class="fv">${t.funding ? esc(t.funding) : MISSING}</div></div>
         <div class="f"><div class="fl">What it does</div><div class="fv">${t.does ? esc(t.does) : '<span class="missing">Not in the record yet. See the task order, Section C.</span>'}</div></div>
         <div class="f"><div class="fl">Portal score</div><div class="fv">${score}</div></div>
         <div class="f"><div class="fl">Key personnel</div><div class="fv stacklist">
@@ -878,7 +881,7 @@ function search(term){
   const out = [];
   DATA.tdls.forEach(t => {
     const lead = t.lead ? P[t.lead].name : "";
-    if (("tdl " + t.id + " " + lead + " " + t.phase + " " + (t.does || "")).toLowerCase().includes(term))
+    if (("tdl " + t.id + " " + lead + " " + t.phase + " " + (t.title || "") + " " + (t.partner || "") + " " + (t.funding || "") + " " + (t.does || "")).toLowerCase().includes(term))
       out.push({k:"tdl", id:t.id, title:"TDL " + t.id, sub:(lead || "Lead not named") + ", " + t.phase, rank: t.id.toLowerCase().startsWith(term) ? 0 : 2});
   });
   DATA.people.forEach(p => {
