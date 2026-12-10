@@ -326,6 +326,8 @@
   .tm-foot{margin-top:20px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:flex-end}
   .tm-foot button{padding:9px 18px;border-radius:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:650}
   .tm-foot button:hover{background:var(--deep)}
+  .ins-full{margin-top:6px;padding:9px 16px;border-radius:9px;background:var(--navy);color:#fff;font-size:13px;font-weight:650;cursor:pointer;border:0}
+  .ins-full:hover{background:var(--deep)}
   @media (max-width:860px){.tm-grid{grid-template-columns:1fr}.tm-head h2{font-size:19px}}
 
   .tm-pie{display:flex;gap:12px;align-items:center}
@@ -763,38 +765,15 @@ function insPerson(p){
     </div>`;
 }
 
-function profileSection(t){
-  const pr = PROFILES[t.id];
-  if (!pr) return "";
-  const list = arr => arr && arr.length ? `<ul class="plist">${arr.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : '<span class="missing">Not stated in the short sheet.</span>';
-  const clin = pr.clin ? esc(pr.clin) : '<span class="missing">Not stated in the short sheet.</span>';
-  return `
-        <div class="f"><div class="fl">What it does, in full</div><div class="fv">${esc(pr.scope)}${pr.does && pr.does.length ? list(pr.does) : ""}</div></div>
-        <div class="f"><div class="fl">Key deliverables</div><div class="fv">${list(pr.deliverables)}</div></div>
-        <div class="f"><div class="fl">Work products</div><div class="fv">${list(pr.work_products)}</div></div>
-        <div class="f"><div class="fl">What is already done / status</div><div class="fv">${esc(pr.status)}</div></div>
-        <div class="f"><div class="fl">TDL signed</div><div class="fv">${esc(pr.signed)}</div></div>
-        <div class="f"><div class="fl">TDL funded</div><div class="fv">${esc(pr.funded)}</div></div>
-        <div class="f"><div class="fl">Period of performance</div><div class="fv">${esc(pr.pop)}</div></div>
-        <div class="f"><div class="fl">CLIN breakdown</div><div class="fv">${clin}</div></div>
-        <div class="f"><div class="fl">Places of performance</div><div class="fv">${esc(pr.places)}</div></div>
-        <div class="f"><div class="fl">Workshare lead</div><div class="fv">${esc(pr.workshare)}</div></div>
-        <div class="f"><div class="fl">Subcontractors</div><div class="fv">${esc(pr.subks)}</div></div>
-        <div class="f"><div class="fl">Clearance level</div><div class="fv">${esc(pr.clearance)}</div></div>
-        <div class="f"><div class="fl">Staffing per PMR</div><div class="fv">${esc(pr.staffing)}</div></div>
-        <div class="f"><div class="fl">Tasks</div><div class="fv">${list(pr.tasks)}</div></div>
-        <div class="f"><div class="fl">Points of contact</div><div class="fv">${pr.poc && pr.poc.length ? `<ul class="plist">${pr.poc.map(x => `<li><b>${esc(x.role)}:</b> ${esc(x.name)}${x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : ""}</li>`).join("")}</ul>` : '<span class="missing">Not stated in the short sheet.</span>'}</div></div>
-        <div class="f"><div class="fl">Government customer</div><div class="fv">${esc(pr.gov_customer)}</div></div>
-        <div class="f"><div class="fl">Workshare business line</div><div class="fv">${esc(pr.workshare_business_line)}</div></div>
-        <div class="f"><div class="fl">Government furnished equipment</div><div class="fv">${esc(pr.gfe)}</div></div>
-        <div class="f"><div class="fl">Milestones / schedule</div><div class="fv">${list(pr.milestones)}</div></div>
-        <div class="f"><div class="fl">Additional information</div><div class="fv">${esc(pr.additional_info)}</div></div>
-        ${pr.other_fields && pr.other_fields.length ? `<div class="f"><div class="fl">Other fields on the sheet</div><div class="fv">${list(pr.other_fields)}</div></div>` : ""}
-        ${pr.notes && pr.notes.length ? `<div class="f"><div class="fl">Notes / Open items</div><div class="fv">${list(pr.notes)}</div></div>` : ""}`;
-}
-
 function insTdl(t){
+  const pr = PROFILES[t.id] || {};
   const lead = t.lead ? P[t.lead] : null;
+  const poc = role => {
+    const x = (pr.poc || []).find(p => p.role === role);
+    if (!x || !x.name || x.name === "Not stated") return '<span class="missing">Open, not stated in the short sheet.</span>';
+    return esc(x.name) + (x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : "");
+  };
+  const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? esc(pr.subks) : '<span class="missing">Subcontractors: Open, not stated in the short sheet.</span>';
   let score = MISSING;
   if (t.score != null){
     score = `<div class="big">${t.score}<small>subfactor 1.d</small></div>`;
@@ -802,23 +781,25 @@ function insTdl(t){
     if (t.comment) score += `<div class="quote">Award fee comment: "${esc(t.comment)}"</div>`;
   }
   return `
-    <div class="ins-head"><span class="lbl">TDL</span><button class="back" data-clear>‹ Overview</button></div>
+    <div class="ins-head"><span class="lbl">TDL</span><button class="back" data-clear>\u2039 Overview</button></div>
     <div class="ins-body">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
         <h3 style="margin:0;font-size:26px;color:var(--navy);font-weight:800">TDL ${t.id}</h3>${t.retired ? '<span class="pill" style="background:#f0f2f5;color:#6b7280"><i style="background:#9ca3af"></i>Retired</span>' : pill(t.phase)}
       </div>
       <div class="fields" style="margin-top:10px">
+        <div class="f"><div class="fl">TDL name</div><div class="fv"><b>${esc(t.id)} - ${t.title ? esc(t.title) : "Title not in the record yet."}</b></div></div>
         <div class="f"><div class="fl">Lead</div><div class="fv">${lead ? node(lead) : MISSING}</div></div>
-        <div class="f"><div class="fl">Title</div><div class="fv">${t.title ? esc(t.title) : MISSING}</div></div>
-        <div class="f"><div class="fl">Mission partner</div><div class="fv">${t.partner ? esc(t.partner) : MISSING}</div></div>
+        <div class="f"><div class="fl">TDL signed</div><div class="fv">${pr.signed ? esc(pr.signed) : '<span class="missing">Open, not stated in the short sheet.</span>'}</div></div>
+        <div class="f"><div class="fl">Period of performance</div><div class="fv">${pr.pop ? esc(pr.pop) : '<span class="missing">Open, not stated in the short sheet.</span>'}</div></div>
+        <div class="f"><div class="fl">CLIN breakdown</div><div class="fv">${clinPie(pr)}</div></div>
+        <div class="f"><div class="fl">Mission partner</div><div class="fv">${poc("Mission Partner")}</div></div>
+        <div class="f"><div class="fl">Backup</div><div class="fv">${poc("Backup MP")}</div></div>
+        <div class="f"><div class="fl">Subcontractors</div><div class="fv">${subks}</div></div>
         <div class="f"><div class="fl">Current funding</div><div class="fv">${t.funding ? esc(t.funding) : MISSING}</div></div>
-        <div class="f"><div class="fl">What it does</div><div class="fv">${t.does ? esc(t.does) : '<span class="missing">Not in the record yet. See the task order, Section C.</span>'}</div></div>
-        ${profileSection(t)}
+        <div class="f"><div class="fl">Short description</div><div class="fv">${t.does ? esc(t.does) : '<span class="missing">Not in the record yet.</span>'}</div></div>
         <div class="f"><div class="fl">Portal score</div><div class="fv">${score}</div></div>
-        <div class="f"><div class="fl">Key personnel</div><div class="fv stacklist">
-          ${DATA.tdlSupport.map(s => `<button class="node" data-person="${s.id}">${av(P[s.id])}<span class="t"><div class="n">${esc(P[s.id].name)}</div><div class="r">${esc(s.label)}</div></span></button>`).join("")}
-        </div></div>
       </div>
+      <button class="ins-full" data-full-tdl="${t.id}">Open full details</button>
     </div>`;
 }
 
@@ -984,6 +965,8 @@ function openTdlModal(id){
   const pr = PROFILES[id] || {};
   const lead = t.lead ? P[t.lead] : null;
   const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? pr.subks : null;
+  const pocList = (pr.poc && pr.poc.length) ? `<ul>${pr.poc.map(x => `<li><b>${esc(x.role)}:</b> ${esc(x.name)}${x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : ""}</li>`).join("")}</ul>` : `<span class="missing">${OPEN_TXT}</span>`;
+  const modalScore = t.score != null ? `<b>${t.score}</b> subfactor 1.d${t.monthly ? `, monthly: ${t.monthly.join(", ")}` : ""}${t.comment ? `<br>Award fee comment: &quot;${esc(t.comment)}&quot;` : ""}` : `<span class="missing">${OPEN_TXT}</span>`;
   const phasePill = t.retired
     ? '<span class="pill" style="background:#f0f2f5;color:#6b7280"><i style="background:#9ca3af"></i>Retired</span>'
     : pill(t.phase);
@@ -1030,6 +1013,24 @@ function openTdlModal(id){
           <section><h3>Subcontractors</h3>${subks ? `<p>${esc(subks)}</p>` : `<p><span class="missing">Subcontractors: ${OPEN_TXT}</span></p>`}</section>
         </aside>
       </div>
+      <div class="tm-below">
+        <section><h3>Tasks</h3>${modalList(pr.tasks)}</section>
+        <section><h3>Places of performance</h3><p>${pr.places ? esc(pr.places) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Clearance level</h3><p>${pr.clearance ? esc(pr.clearance) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Staffing per PMR</h3><p>${pr.staffing ? esc(pr.staffing) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Government furnished equipment</h3><p>${pr.gfe ? esc(pr.gfe) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Milestones / schedule</h3>${modalList(pr.milestones)}</section>
+        <section><h3>Additional information</h3><p>${pr.additional_info ? esc(pr.additional_info) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Status</h3><p>${pr.status ? esc(pr.status) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Portal score</h3><p>${modalScore}</p></section>
+        <section><h3>Notes / Open items</h3>${modalList(pr.notes)}</section>
+        <section><h3>Other fields on the sheet</h3>${modalList(pr.other_fields)}</section>
+        <section><h3>Points of contact</h3>${pocList}</section>
+        <section><h3>Government customer</h3><p>${pr.gov_customer ? esc(pr.gov_customer) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Workshare lead</h3><p>${pr.workshare ? esc(pr.workshare) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>Workshare business line</h3><p>${pr.workshare_business_line ? esc(pr.workshare_business_line) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+        <section><h3>TDL funded</h3><p>${pr.funded ? esc(pr.funded) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
+      </div>
       <div class="tm-foot"><button data-tdl-close>Exit to org chart</button></div>
     </div>`;
   modalTdlId = id;
@@ -1049,13 +1050,15 @@ function closeTdlModal(){
   // bring it into view when the modal closes.
   if (window.innerWidth <= 1100 && state.sel && state.sel.k === "tdl") ins.scrollIntoView({behavior:"smooth", block:"start"});
 }
-// Open the modal for a TDL and activate the right column inspector
-// for that TDL. Use this for every TDL click so the two stay in sync.
+// Three levels: first click on a TDL activates the dynamic column
+// summary only, it does not open the modal. A second click on the
+// same TDL, or the "Open full details" button, opens the modal.
 function showTdl(id){
   if (!T[id]) return;
+  if (state.sel && state.sel.k === "tdl" && state.sel.id === id){ openTdlModal(id); return; }
   select({k:"tdl", id});
-  openTdlModal(id);
 }
+function openFullDetails(id){ openTdlModal(id); }
 tdlModal.addEventListener("click", e => {
   if (e.target === tdlModal || e.target.closest("[data-tdl-close]")) closeTdlModal();
 });
@@ -1064,11 +1067,12 @@ tdlModal.addEventListener("click", e => {
    Events
    ========================================================== */
 document.addEventListener("click", e => {
-  const el = e.target.closest("[data-person],[data-tdl],[data-area],[data-role],[data-phase],[data-clear],[data-tile]");
+  const el = e.target.closest("[data-person],[data-tdl],[data-full-tdl],[data-area],[data-role],[data-phase],[data-clear],[data-tile]");
   if (!el) return;
   if (el.closest(".results")) hideResults();
   if (el.hasAttribute("data-clear")) return select(null);
   if (el.dataset.person) return select({k:"person", id:el.dataset.person});
+  if (el.dataset.fullTdl) return openFullDetails(el.dataset.fullTdl);
   if (el.dataset.tdl) return showTdl(el.dataset.tdl);
   if (el.dataset.role){ state.role = el.dataset.role; renderToolbar(); applyHighlights(); return; }
   if (el.dataset.phase){ state.phase = el.dataset.phase; renderToolbar(); renderTdls(); document.querySelector(".tdlsec").scrollIntoView({behavior:"smooth", block:"nearest"}); return; }
@@ -1139,7 +1143,7 @@ q.addEventListener("input", () => { hits = search(q.value); active = 0; drawResu
 q.addEventListener("keydown", e => {
   if (e.key === "ArrowDown"){ e.preventDefault(); active = Math.min(active + 1, hits.length - 1); drawResults(); }
   else if (e.key === "ArrowUp"){ e.preventDefault(); active = Math.max(active - 1, 0); drawResults(); }
-  else if (e.key === "Enter" && hits[active]){ const h = hits[active]; if (h.k === "tdl") showTdl(h.id); else select({k:h.k, id:h.id}); hideResults(); q.value = ""; q.blur(); }
+  else if (e.key === "Enter" && hits[active]){ const h = hits[active]; if (h.k === "tdl") openTdlModal(h.id); else select({k:h.k, id:h.id}); hideResults(); q.value = ""; q.blur(); }
   else if (e.key === "Escape"){ q.value = ""; hideResults(); q.blur(); }
 });
 document.addEventListener("click", e => { if (!e.target.closest(".search")) hideResults(); });
