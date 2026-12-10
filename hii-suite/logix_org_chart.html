@@ -774,12 +774,6 @@ function insTdl(t){
     return esc(x.name) + (x.org && x.org !== "Not stated" ? " (" + esc(x.org) + ")" : "");
   };
   const subks = (pr.subks && pr.subks !== "N/A" && pr.subks !== "Not stated") ? esc(pr.subks) : '<span class="missing">Subcontractors: Open, not stated in the short sheet.</span>';
-  let score = MISSING;
-  if (t.score != null){
-    score = `<div class="big">${t.score}<small>subfactor 1.d</small></div>`;
-    if (t.monthly) score += `<div class="bars">${t.monthly.map(v => `<div style="height:${Math.max(4, v / 100 * 30)}px" title="${v}"></div>`).join("")}</div><div class="barlab">Monthly: ${t.monthly.join(", ")}</div>`;
-    if (t.comment) score += `<div class="quote">Award fee comment: "${esc(t.comment)}"</div>`;
-  }
   return `
     <div class="ins-head"><span class="lbl">TDL</span><button class="back" data-clear>\u2039 Overview</button></div>
     <div class="ins-body">
@@ -795,9 +789,6 @@ function insTdl(t){
         <div class="f"><div class="fl">Mission partner</div><div class="fv">${poc("Mission Partner")}</div></div>
         <div class="f"><div class="fl">Backup</div><div class="fv">${poc("Backup MP")}</div></div>
         <div class="f"><div class="fl">Subcontractors</div><div class="fv">${subks}</div></div>
-        <div class="f"><div class="fl">Current funding</div><div class="fv">${t.funding ? esc(t.funding) : MISSING}</div></div>
-        <div class="f"><div class="fl">Short description</div><div class="fv">${t.does ? esc(t.does) : '<span class="missing">Not in the record yet.</span>'}</div></div>
-        <div class="f"><div class="fl">Portal score</div><div class="fv">${score}</div></div>
       </div>
       <button class="ins-full" data-full-tdl="${t.id}">Open full details</button>
     </div>`;
