@@ -144,7 +144,7 @@
 
   /* ---------- TDLs ---------- */
   .tdlsec{padding:16px 18px 18px}
-  .tdlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(122px,1fr));gap:8px}
+  .tdlgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
   .tdl{position:relative;border:1px solid var(--line);border-radius:11px;padding:10px 10px 9px 13px;background:#fff;display:flex;flex-direction:column;gap:6px;overflow:hidden;
        transition:transform .2s var(--ease), box-shadow .2s, border-color .2s, opacity .25s}
   .tdl::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--ph)}
@@ -153,6 +153,10 @@
   .tdl .row{display:flex;align-items:center;gap:6px;min-width:0}
   .tdl .row .av{width:20px;height:20px;font-size:8.5px}
   .tdl .ln{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tdl .tt{font-size:12.5px;font-weight:700;color:var(--deep);line-height:1.3}
+  .tdl .pt{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tdl .fd{font-size:12px;font-weight:750;color:var(--navy)}
+  .tdl .ds{font-size:12px;color:var(--muted);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .tdl .sc{position:absolute;top:9px;right:9px;font-size:11px;font-weight:700;border-radius:6px;padding:1px 6px;background:#eef4f9;color:var(--deep)}
   .tdl .sc.low{background:var(--navy);color:#fff}
   .tdl.lit{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,201,156,.35)}
@@ -625,6 +629,10 @@ function renderTdls(){
     const sc = t.score != null ? `<span class="sc ${t.score < 90 ? "low" : ""}">${t.score}</span>` : "";
     return `<button class="tdl" data-tdl="${t.id}" style="--ph:${PHASE[t.phase]}" data-tip="TDL ${t.id}" data-tip2="${esc(t.phase)}${lead ? ", " + esc(lead.name) : ""}">
       ${sc}<span class="id">${t.id}</span>
+      <span class="tt">${t.title ? esc(t.title) : "Title not in the record yet."}</span>
+      <span class="pt">${t.partner ? esc(t.partner) : "Mission partner not in the record yet."}</span>
+      <span class="fd">${t.funding ? esc(t.funding) : "Funding not in the record yet."}</span>
+      <span class="ds">${t.does ? esc(t.does) : "What it does is not in the record yet."}</span>
       <span class="row">${lead ? av(lead) : `<span class="av" style="background:#f0f2f5;color:#9ca3af">?</span>`}<span class="ln">${lead ? esc(lead.name) : "Lead not named"}</span></span>
     </button>`;
   }).join("");
@@ -921,7 +929,7 @@ select(fromHash(), false);
    ROADMAP. Kanban inside the tool. State saves in localStorage
    on this machine, so moves and done items survive a reload.
    ========================================================== */
-const RM_KEY = "logix-roadmap-v2";
+const RM_KEY = "logix-roadmap-v3";
 const RM_COLS = [
   {id:"now", title:"Now", hint:"Being worked on."},
   {id:"next", title:"Next", hint:"Queued up."},
@@ -929,8 +937,8 @@ const RM_COLS = [
   {id:"done", title:"Done", hint:"Shipped. Closed out."}
 ];
 const RM_DEFAULT = [
-  {id:"finish-tdls", col:"now", tag:"Spec", by:"Max Skalatsky", title:"Finish the 20 remaining TDLs", note:"Layer 2 is still empty for 20 of 23 TDLs. Add the lead, phase, portal score, and what each one does."},
-  {id:"tdl-details", col:"now", tag:"Spec", by:"Max Skalatsky", title:"Mission partner, description, and contact info per TDL", note:"One line on what the TDL does, who the mission partner is, and how to reach the lead."},
+  {id:"finish-tdls", col:"done", tag:"Spec", by:"Max Skalatsky", title:"Finish the remaining TDLs", note:"Done Dec 10, 2026. All 25 TDLs now have title, mission partner, current funding, and a one-line description, from the LOGIX TDL Short Sheets (GSA CUI)."},
+  {id:"tdl-details", col:"next", tag:"Spec", by:"Max Skalatsky", title:"Mission partner, description, and contact info per TDL", note:"Title, mission partner, funding, and description are now in for all 25 TDLs (Dec 10, 2026, LOGIX TDL Short Sheets). Contact info per lead is still open."},
   {id:"mod-auto", col:"next", tag:"Angela", by:"Angela Edwards", title:"A mod change updates the chart by itself", note:"When a mod changes a COR or ACOR, the new name should land in the chart and the short sheets without someone retyping it. Start with COR and ACOR only."},
   {id:"person-docs", col:"next", tag:"Angela", by:"Angela Edwards", title:"Click a name, see their documents", note:"RIPs, training records, and links tied to the person, searchable from their name. Angela asked for this."},
   {id:"partner-view", col:"next", tag:"Eric", by:"Eric Lachance", title:"A view for mission partners and customers", note:"Let the customer see their contractor team. Open question: they are off the HII network, so access needs a decision before this ships."},
@@ -952,11 +960,18 @@ function rmVisible(c){
 }
 function rmLoad(){
   try{
+    // v2 seed had "Finish the 20 remaining TDLs" in Now. v3 defaults mark it Done.
+    // Ignore and clear the v2 seed so it can never override the Done state.
+    localStorage.removeItem("logix-roadmap-v2");
     const raw = localStorage.getItem(RM_KEY);
     if (raw){
       const saved = JSON.parse(raw);
       if (saved && Array.isArray(saved.cards)){
         rmCards = saved.cards;
+        // Migration: "Finish the remaining TDLs" is Done as of Dec 10, 2026, whatever an older seed says.
+        rmCards.forEach(c => {
+          if (c.id === "finish-tdls"){ c.col = "done"; c.title = "Finish the remaining TDLs"; c.note = "Done Dec 10, 2026. All 25 TDLs now have title, mission partner, current funding, and a one-line description, from the LOGIX TDL Short Sheets (GSA CUI)."; }
+        });
         rmCards.forEach(c => { if (!c.by){ const d = RM_DEFAULT.find(x => x.id === c.id); c.by = d ? d.by : (c.tag || "Team"); } });
         const have = new Set(rmCards.map(c => c.id));
         RM_DEFAULT.forEach(d => { if (!have.has(d.id)) rmCards.push({...d}); });
