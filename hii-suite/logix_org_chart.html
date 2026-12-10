@@ -1022,7 +1022,6 @@ function openTdlModal(id){
         <aside class="tm-side">
           <section><h3>TDL name</h3><p><b>${esc(t.id)} - ${esc(t.title || ("TDL " + t.id))}</b></p></section>
           <section><h3>Lead</h3><p><b>${lead ? esc(lead.name) : "Lead not named"}</b></p></section>
-          <section><h3>What it does</h3><p>${shortScope(pr) ? esc(shortScope(pr)) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
           <section><h3>Signed</h3><p>${pr.signed ? esc(pr.signed) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
           <section><h3>Period of performance</h3><p>${pr.pop ? esc(pr.pop) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
           <section><h3>CLIN breakdown</h3>${clinPie(pr)}</section>
