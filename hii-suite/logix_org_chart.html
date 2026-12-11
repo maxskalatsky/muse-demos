@@ -465,7 +465,8 @@ const DATA = {
     {id:"olivia", name:"Olivia Corsello", role:"Deployment Coordinator", area:"perf", tdls:"all", owns:"Deployments."},
 
     {id:"paula", name:"Paula Tudor", role:"PSO Travel Manager", area:"support", tdls:"all", owns:"Travel for all of ADO."},
-    {id:"bill", name:"Bill McDonough", role:"PSO Lead and Portal Admin", area:"support", tdls:"all", tdlScope:"portal",
+    {id:"jen", name:"Jen Kara", role:"Enterprise PMO Lead", area:"support", tdls:"all", owns:"The enterprise PMO."},
+    {id:"bill", name:"Bill McDonough", role:"PSO Lead and Portal Admin", area:"support", reportsTo:"jen", tdls:"all", tdlScope:"portal",
      owns:"HII Ground (the portal) and the EPMO roadmap."},
     {id:"sophia", name:"Sophia Rubsamen", role:"Portal Admin (HII Ground)", area:"support", reportsTo:"bill", tdls:"all", tdlScope:"portal",
      owns:"Building HII Ground with Bill. One of two developers."},
@@ -477,7 +478,7 @@ const DATA = {
     {id:"kim", name:"Kim Huber", role:"Deputy Ops Lead", area:"mission", reportsTo:"eric", owns:"Mission support."},
     {id:"mike", name:"Mike Kwiatkowski", role:"ISR Lead", area:"mission", tdls:"all", owns:"ISR."},
     {id:"chris", name:"Chris Shannon", role:"Engineering Lead", area:"mission", tdls:"all", owns:"Engineering."},
-    {id:"marcj", name:"Marc Johnson", role:"Procurement Specialist (Pre award)", area:"mission", reportsTo:"eric", tdls:"all", tdlScope:"pre award",
+    {id:"marcj", name:"Marc Johnson", role:"Procurement Specialist (Pre award)", area:"mission", reportsTo:"kim", tdls:"all", tdlScope:"pre award",
      owns:"The procurement process, cradle to grave. Runs pre award."},
     {id:"william", name:"William Beaty", role:"Transition Specialist", area:"mission", tdls:"all", owns:"Transition."},
     {id:"victor", name:"Victor Mastrucci", role:"GFE Inventory Manager", area:"mission", tdls:"all", owns:"Government furnished equipment inventory."},
