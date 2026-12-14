@@ -1345,15 +1345,15 @@ function openFeedbackModal(prefillTdl, prefill){
       <label for="fbBy">Requested by</label>
       <input id="fbBy" name="requestedBy" type="text" value="${esc(by)}" placeholder="Your name">
       <p class="fb-note" id="fbMsg" aria-live="polite"></p>
-      <div class="tm-foot" style="margin-top:16px"><button type="button" data-fb-close>Cancel</button>&nbsp;<button type="submit" id="fbSubmit">Submit feedback</button></div>
+      <div class="tm-foot" style="margin-top:16px"><button type="button" data-fb-close>Cancel</button>&nbsp;<button type="button" id="fbSubmit">Submit feedback</button></div>
     </form></div>`;
   const modal = document.getElementById("fbModal");
   modal.hidden = false;
   document.body.style.overflow = "hidden";
   const first = card.querySelector("#fbDetails");
   if (first) first.focus();
-  card.querySelector("#fbForm").addEventListener("submit", async e => {
-    e.preventDefault();
+  const handleFbSubmit = async e => {
+    if (e) e.preventDefault();
     const msg = card.querySelector("#fbMsg");
     const btn = card.querySelector("#fbSubmit");
     const data = {
@@ -1392,7 +1392,9 @@ function openFeedbackModal(prefillTdl, prefill){
     }
     msg.textContent = "Could not save to SharePoint (status " + (res.status || "unknown") + "). Check the list exists and is called Logix Program Feedback, then try again.";
     msg.className = "fb-note err";
-  });
+  };
+  card.querySelector("#fbForm").addEventListener("submit", handleFbSubmit);
+  card.querySelector("#fbSubmit").addEventListener("click", handleFbSubmit);
 }
 function closeFeedbackModal(){
   const modal = document.getElementById("fbModal");
