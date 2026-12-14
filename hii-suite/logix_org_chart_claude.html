@@ -1238,7 +1238,7 @@ async function getRequestDigest(){
   const ctx = window._spPageContextInfo;
   if (ctx && ctx.formDigestValue) return ctx.formDigestValue;
   try {
-    const r = await fetch(fbApiBase() + "/_api/contextinfo", {method: "POST", headers: {"Accept": "application/json;odata=verbose"}});
+    const r = await fbFetch(fbApiBase() + "/_api/contextinfo", {method: "POST", headers: {"Accept": "application/json;odata=verbose"}});
     const j = await r.json();
     return j && j.d && j.d.GetContextWebInformation ? j.d.GetContextWebInformation.FormDigestValue : "";
   } catch (err){ return ""; }
@@ -1246,11 +1246,32 @@ async function getRequestDigest(){
 function fbListApi(){
   return fbApiBase() + "/_api/web/lists/getbytitle('" + encodeURIComponent(FB_LIST_TITLE) + "')/items";
 }
+async function fbFetch(url, opts){
+  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+  const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+  try {
+    const o = Object.assign({}, opts || {});
+    if (ctrl) o.signal = ctrl.signal;
+    return await fetch(url, o);
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
 async function submitFeedback(data){
   if (!isSharePoint()) return {ok: false, reason: "not-sharepoint"};
   const digest = await getRequestDigest();
+  let entityType = "SP.Data.Logix_x0020_Program_x0020_FeedbackListItem";
+  try {
+    const infoUrl = fbApiBase() + "/_api/web/lists/getbytitle('" + encodeURIComponent(FB_LIST_TITLE) + "')?$select=ListItemEntityTypeFullName";
+    const infoRes = await fbFetch(infoUrl, {headers: {"Accept": "application/json;odata=verbose"}});
+    if (infoRes.status === 404) return {ok: false, reason: "list-not-found", status: 404};
+    if (infoRes.ok){
+      const info = await infoRes.json();
+      if (info && info.d && info.d.ListItemEntityTypeFullName) entityType = info.d.ListItemEntityTypeFullName;
+    }
+  } catch (err){}
   const body = {
-    "__metadata": {"type": "SP.Data.Logix_x0020_Program_x0020_FeedbackListItem"},
+    "__metadata": {"type": entityType},
     "Title": data.title || (data.tdl + " " + data.type),
     "TDL": data.tdl || "General",
     "FeedbackType": data.type,
@@ -1260,7 +1281,7 @@ async function submitFeedback(data){
   };
   let r;
   try {
-    r = await fetch(fbListApi(), {
+    r = await fbFetch(fbListApi(), {
       method: "POST",
       headers: {
         "Accept": "application/json;odata=verbose",
@@ -1305,7 +1326,7 @@ function openFeedbackModal(prefillTdl, prefill){
       </div>
       <button class="tm-exit" data-fb-close aria-label="Close feedback form">&#10005; Close</button>
     </div>
-    <div class="tm-body"><form class="fb-form" id="fbForm">
+    <div class="tm-body"><form class="fb-form" id="fbForm" novalidate>
       <p class="fb-note" style="margin-top:0">Request a correction, ask for a TDL to be added or updated, request a dashboard item, or leave general feedback. ${isSharePoint() ? "It will be saved to the SharePoint list Logix Program Feedback, with status New." : "This page is not running in SharePoint right now, so the request cannot be saved to the SharePoint list. Submitting will offer an email instead."}</p>
       <label for="fbTdl">TDL</label>
       <select id="fbTdl" name="tdl">${fbTdlOptions(prefillTdl || null)}</select>
@@ -1337,8 +1358,17 @@ function openFeedbackModal(prefillTdl, prefill){
     if (!data.details){ msg.textContent = "Please add a few words in Details before submitting."; msg.className = "fb-note err"; return; }
     data.title = (data.tdl === "General" ? "General" : data.tdl) + " " + data.type;
     btn.disabled = true;
-    const res = await submitFeedback(data);
+    btn.textContent = "Saving...";
+    msg.textContent = "Saving to SharePoint...";
+    msg.className = "fb-note";
+    let res;
+    try {
+      res = await submitFeedback(data);
+    } catch (err) {
+      res = {ok: false, reason: "sharepoint-error", status: 0};
+    }
     btn.disabled = false;
+    btn.textContent = "Submit feedback";
     if (res.ok){
       msg.textContent = "Thanks, your request was saved to the SharePoint list, status New.";
       msg.className = "fb-note ok";
