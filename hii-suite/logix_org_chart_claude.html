@@ -383,7 +383,7 @@
       <input id="q" type="search" placeholder="Search a TDL, partner, subcontractor, or name  ( / )" autocomplete="off" aria-label="Search">
       <div class="results" id="results" role="listbox"></div>
     </div>
-    <button class="fb-btn" id="fbOpen" type="button">Give feedback</button><span id="buildStamp" style="font-size:11px;opacity:.75;margin-left:8px">Build Dec 14 feedback fix 3</span>
+    <button class="fb-btn" id="fbOpen" type="button">Give feedback</button><span id="buildStamp" style="font-size:11px;opacity:.75;margin-left:8px">Build Dec 14 feedback fix 4</span>
   </div>
 </div>
 
@@ -1204,6 +1204,29 @@ tdlModal.addEventListener("click", e => {
    pretend to save.
    ========================================================== */
 const FB_LIST_TITLE = "Logix Program Feedback";
+/* SETUP, one time, by Max before uploading to SharePoint:
+   Replace the placeholder below with the full SharePoint address of
+   the Logix Program Feedback list, copied from your browser address
+   bar while viewing that list. Example shape only:
+   https://yourtenant.sharepoint.com/sites/yoursite/Lists/Logix%20Program%20Feedback/AllItems.aspx
+   Do not put a password or key here, just the list address.
+   Why: SharePoint opens this HTML file in a sandboxed viewer, so
+   the file cannot save to the list by itself. The feedback button
+   therefore opens the native SharePoint list form in a new tab,
+   where the user submits and Max can see who requested what. */
+const FB_LIST_URL = "PASTE_FEEDBACK_LIST_URL_HERE";
+function fbConfiguredListUrl(){
+  const u = String(FB_LIST_URL || "").trim();
+  if (!u || u === "PASTE_FEEDBACK_LIST_URL_HERE") return "";
+  return u;
+}
+function fbNewItemUrl(){
+  const u = fbConfiguredListUrl();
+  if (!u) return "";
+  if (/AllItems\.aspx/i.test(u)) return u.replace(/AllItems\.aspx.*$/i, "NewForm.aspx");
+  if (/\.aspx/i.test(u)) return u;
+  return u.replace(/\/?$/, "/NewForm.aspx");
+}
 const FB_TYPES = ["Correction", "Add / update TDL", "Dashboard request", "Roadmap request", "General"];
 /* Hosting model: this page is a plain static .html file uploaded
    to a SharePoint document library, opened in the browser from
@@ -1335,7 +1358,7 @@ function openFeedbackModal(prefillTdl, prefill){
       <button class="tm-exit" data-fb-close aria-label="Close feedback form">&#10005; Close</button>
     </div>
     <div class="tm-body"><form class="fb-form" id="fbForm" novalidate>
-      <p class="fb-note" style="margin-top:0">Request a correction, ask for a TDL to be added or updated, request a dashboard item, or leave general feedback. ${isSharePoint() ? "It will be saved to the SharePoint list Logix Program Feedback, with status New." : "This page is not running in SharePoint right now, so the request cannot be saved to the SharePoint list. Submitting will offer an email instead."}</p>
+      <p class="fb-note" style="margin-top:0">Request a correction, ask for a TDL to be added or updated, request a dashboard item, or leave general feedback. ${fbConfiguredListUrl() ? "Submitting will open the SharePoint feedback form in a new tab, where you complete the submission. Max can then see who requested what." : (isSharePoint() ? "It will be saved to the SharePoint list Logix Program Feedback, with status New." : "This page is not running in SharePoint right now, so the request cannot be saved to the SharePoint list. Submitting will offer an email instead.")}</p>
       <label for="fbTdl">TDL</label>
       <select id="fbTdl" name="tdl">${fbTdlOptions(prefillTdl || null)}</select>
       <label for="fbType">Feedback type</label>
@@ -1365,6 +1388,13 @@ function openFeedbackModal(prefillTdl, prefill){
     };
     if (!data.details){ msg.textContent = "Please add a few words in Details before submitting."; msg.className = "fb-note err"; return; }
     data.title = (data.tdl === "General" ? "General" : data.tdl) + " " + data.type;
+    const fbUrl = fbNewItemUrl();
+    if (fbUrl){
+      msg.innerHTML = "Opening the SharePoint feedback form in a new tab. Complete the submission there, with TDL <b>" + esc(data.tdl) + "</b>, type <b>" + esc(data.type) + "</b>, and your details. It is not saved until you submit that SharePoint form.";
+      msg.className = "fb-note";
+      window.open(fbUrl, "_blank", "noopener");
+      return;
+    }
     btn.disabled = true;
     btn.textContent = "Saving...";
     msg.textContent = "Saving to SharePoint...";
