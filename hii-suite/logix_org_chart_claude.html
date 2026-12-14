@@ -948,6 +948,14 @@ function applyHighlights(){
 /* ==========================================================
    Selection and routing (#p/id, #t/id, #a/id)
    ========================================================== */
+function safePushHash(h){
+  try {
+    if (location.hash.replace("#","") === h) return;
+    history.pushState(null, "", h ? "#" + h : location.pathname + location.search);
+  } catch (err) {
+    try { if (h) location.hash = h; } catch (err2) {}
+  }
+}
 function select(sel, push=true){
   state.sel = sel;
   if (sel && sel.k === "person"){
@@ -963,7 +971,7 @@ function select(sel, push=true){
   renderInspector();
   if (push){
     const h = !sel ? "" : (sel.k === "person" ? "p/" : sel.k === "tdl" ? "t/" : "a/") + sel.id;
-    if (location.hash.replace("#","") !== h) history.pushState(null, "", h ? "#" + h : location.pathname + location.search);
+    safePushHash(h);
   }
   if (window.innerWidth <= 1100 && sel && state.view === "tdls") ins.scrollIntoView({behavior:"smooth", block:"start"});
 }
@@ -1039,7 +1047,7 @@ function openTdlModal(id){
     setOpenArea(null);
     renderInspector();
     const h = "t/" + id;
-    if (location.hash.replace("#","") !== h) history.pushState(null, "", "#" + h);
+    safePushHash(h);
   }
   const pr = PROFILES[id] || {};
   const lead = t.lead ? P[t.lead] : null;
@@ -1229,7 +1237,7 @@ function getSharePointContext(){
 function isSharePoint(){
   if (getSharePointContext()) return true;
   const host = window.location.hostname || "";
-  if (host.endsWith(".sharepoint.com")) return true;
+  if (host.endsWith(".sharepoint.com") || host.endsWith(".sharepointusercontent.com") || host.indexOf("sharepoint") !== -1) return true;
   return window.location.pathname.indexOf("/sites/") === 0 || window.location.pathname.indexOf("/teams/") === 0;
 }
 async function getRequestDigest(){
