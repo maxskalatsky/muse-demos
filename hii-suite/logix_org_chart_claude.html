@@ -243,51 +243,6 @@
   }
   @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important}}
 
-  /* ---------- Roadmap ---------- */
-  .rmbtn{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:700;color:#fff;background:var(--navy);border:1px solid var(--navy)}
-  .rmbtn:hover{background:var(--deep2)}
-  .rmcount{background:var(--teal);color:var(--navy);border-radius:10px;padding:0 7px;font-size:11px;font-weight:800;line-height:18px}
-  .rmoverlay{position:fixed;inset:0;background:rgba(13,45,107,.45);z-index:60;display:none}
-  .rmoverlay.open{display:block}
-  .rmpanel{position:fixed;top:0;right:0;bottom:0;width:min(920px,96vw);background:var(--wash);z-index:61;box-shadow:-16px 0 40px rgba(13,45,107,.25);display:none;flex-direction:column}
-  .rmpanel.open{display:flex}
-  .rmhead{background:var(--navy);color:#fff;padding:16px 20px;display:flex;align-items:flex-start;gap:14px}
-  .rmhead h2{margin:0;font-size:16px;font-weight:750}
-  .rmhead p{margin:3px 0 0;font-size:12.5px;color:#b8c8e0;max-width:560px}
-  .rmclose{margin-left:auto;color:#fff;font-size:22px;line-height:1;padding:4px 8px;border-radius:8px}
-  .rmclose:hover{background:rgba(255,255,255,.14)}
-  .rmbody{padding:16px 20px 24px;overflow:auto;flex:1}
-  .rmsearch{margin-bottom:12px}
-  .rmsearch input{width:100%;padding:9px 12px;border:1px solid var(--line2);border-radius:9px;font:inherit;font-size:13px;background:#fff}
-  .rmcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
-  .rmcol{background:#eef3f8;border:1px solid var(--line);border-radius:12px;padding:10px;min-height:180px}
-  .rmcol.drop{border-color:var(--teal);background:#eafaf5}
-  .rmcol h3{margin:0 0 2px;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--deep2);font-weight:750;display:flex;justify-content:space-between}
-  .rmcol h3 span{color:var(--muted);font-weight:700}
-  .rmcol .hint{font-size:11.5px;color:var(--muted);margin:0 0 10px}
-  .rmcards{display:flex;flex-direction:column;gap:8px}
-  .rmcard{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 11px;cursor:grab}
-  .rmcard:hover{border-color:var(--blue);box-shadow:0 4px 12px rgba(0,102,153,.10)}
-  .rmcard.dragging{opacity:.45}
-  .rmcard.done{opacity:.75;background:#f4f8fb}
-  .rmcard .tag{display:inline-block;font-size:10.5px;font-weight:750;letter-spacing:.6px;text-transform:uppercase;color:var(--blue);background:#e7f1f8;border-radius:5px;padding:2px 7px;margin-bottom:6px}
-  .rmcard h4{margin:0 0 4px;font-size:13.5px;font-weight:700;color:var(--navy);line-height:1.3}
-  .rmcard p{margin:0 0 6px;font-size:12.5px;color:var(--muted);line-height:1.45}
-  .rmcard .req{font-size:11.5px;color:var(--muted);margin:0 0 8px}
-  .rmcard .req b{color:var(--deep);font-weight:650}
-  .rmcard .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-  .rmcard .acts button{font-size:11.5px;font-weight:700;color:var(--blue);border:1px solid var(--line2);border-radius:7px;padding:3px 9px;background:#fff}
-  .rmcard .acts button:hover{border-color:var(--blue)}
-  .rmcard .acts button.donebtn{background:var(--teal);border-color:var(--teal);color:var(--navy)}
-  .rmcard .acts select{font-size:11.5px;font-weight:600;color:var(--deep);border:1px solid var(--line2);border-radius:7px;padding:3px 6px;background:#fff}
-  .rm-link{float:right;color:var(--blue);font-weight:700;font-size:11px;letter-spacing:.8px;text-transform:uppercase}
-  .rm-item{display:block;width:100%;text-align:left;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#fff;font-size:13px;font-weight:650;color:var(--navy)}
-  .rm-item:hover{border-color:var(--blue)}
-  .rmfoot{padding:12px 20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);background:#fff}
-  .rmfoot button{color:var(--blue);font-weight:650;font-size:12px}
-  @media (max-width:900px){.rmcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media (max-width:560px){.rmcols{grid-template-columns:1fr}}
-
   /* ---------- TDL pop-out modal (page 2 of the short sheets, written better) ---------- */
   .tdl-modal{position:fixed;inset:0;z-index:200;background:rgba(13,45,107,.55);display:flex;align-items:flex-start;justify-content:center;padding:28px 16px;overflow-y:auto}
   .tdl-modal[hidden]{display:none}
@@ -356,18 +311,6 @@
   .orgperson{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
   .orgperson .tchips{padding-left:2px}
   .tdlsec .sechead .scoredtog{height:32px;padding:0 14px;font-size:12.5px}
-  /* ---------- Feedback layer ---------- */
-  .fb-btn{flex:none;padding:9px 16px;border-radius:9px;border:1px solid rgba(255,255,255,.5);color:#fff;font-size:13px;font-weight:650;background:rgba(255,255,255,.08);white-space:nowrap;cursor:pointer}
-  .fb-btn:hover{background:rgba(255,255,255,.18)}
-  .fb-form label{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--deep2);font-weight:750;margin:14px 0 6px}
-  .fb-form select,.fb-form textarea,.fb-form input{width:100%;padding:10px 12px;border:1px solid var(--line2);border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink)}
-  .fb-form textarea{min-height:120px;resize:vertical;line-height:1.5}
-  .fb-note{font-size:13px;line-height:1.5;color:var(--muted);margin-top:12px}
-  .fb-note.err{color:#9b1c1c}
-  .fb-note.ok{color:#0d5c3f}
-  .fb-list{margin:0;padding-left:18px}
-  .fb-list li{margin:6px 0;font-size:13.5px;line-height:1.5}
-  .fb-list .fb-meta{font-size:12px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -383,7 +326,6 @@
       <input id="q" type="search" placeholder="Search a TDL, partner, subcontractor, or name  ( / )" autocomplete="off" aria-label="Search">
       <div class="results" id="results" role="listbox"></div>
     </div>
-    <button class="fb-btn" id="fbOpen" type="button">Give feedback</button><span id="buildStamp" style="font-size:11px;opacity:.75;margin-left:8px">Build Dec 14 feedback fix 4</span>
   </div>
 </div>
 
@@ -395,14 +337,12 @@
     </div>
     <span style="flex:1"></span>
     <div hidden><div class="seg" id="areaSeg"></div><div class="seg" id="roleSeg"></div></div>
-    <button class="rmbtn" id="rmOpen">Roadmap <span class="rmcount" id="rmCount"></span></button>
   </div>
 </div>
 
 <div class="app" id="app">
   <div class="canvas">
     <div id="viewTdls">
-      <div id="dashboardSlot" hidden></div><!-- Dashboard extension point, early 2027. Nothing designed yet. -->
       <section class="card tdlsec" aria-label="TDLs by government customer">
         <div class="sechead"><h2>TDLs by government customer</h2><button class="scoredtog" id="scoredTog" data-scored aria-pressed="false">Scored only</button></div>
         <div id="tdlgrid"></div>
@@ -423,31 +363,6 @@
 <div class="tdl-modal" id="tdlModal" role="dialog" aria-modal="true" aria-labelledby="tdlModalTitle" hidden>
   <div class="tdl-modal-card" id="tdlModalCard"></div>
 </div>
-<div class="tdl-modal" id="fbModal" role="dialog" aria-modal="true" aria-labelledby="fbModalTitle" hidden>
-  <div class="tdl-modal-card" id="fbModalCard"></div>
-</div>
-
-
-<div class="rmoverlay" id="rmOverlay"></div>
-<aside class="rmpanel" id="rmPanel" aria-label="Product roadmap">
-  <div class="rmhead">
-    <div>
-      <h2>Feature Roadmap</h2>
-      <p>What is next for this page, in order. Search filters every card. Drag a card to move it, or use the buttons. Mark it done when it ships. Changes here save only on this machine. A roadmap request only reaches Max when you use Request this, which saves it to SharePoint. A local change alone does not reach him.</p>
-    </div>
-    <button class="rmclose" id="rmClose" aria-label="Close roadmap">&times;</button>
-  </div>
-  <div class="rmbody">
-    <div class="rmsearch"><input id="rmQ" type="search" placeholder="Search the roadmap, try: Angela, mod, TDL" aria-label="Search the roadmap"></div>
-    <div class="rmcols" id="rmCols"></div>
-  </div>
-  <div class="rmfoot">
-    <span id="rmMeta"></span>
-    <button id="rmReset">Reset to the published roadmap</button>
-  </div>
-</aside>
-
-
 <script>
 /* ==========================================================
    DATA. Edit here. Everything on the page is built from this.
@@ -849,7 +764,6 @@ function insPerson(p){
         </div></div>` : ""}
         <div class="f"><div class="fl">TDLs</div><div class="fv">${tdls}</div></div>
         <div class="f"><div class="fl">Owns</div><div class="fv">${p.owns ? esc(p.owns) : MISSING}</div></div>
-        ${(typeof rmPersonSection === "function") ? rmPersonSection(p) : ""}
       </div>
     </div>`;
 }
@@ -1113,11 +1027,6 @@ function openTdlModal(id){
         <section><h3>Workshare business line</h3><p>${pr.workshare_business_line ? esc(cleanText(pr.workshare_business_line)) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
         <section><h3>TDL funded</h3><p>${pr.funded ? esc(cleanText(pr.funded)) : `<span class="missing">${OPEN_TXT}</span>`}</p></section>
       </div>
-      <section style="margin-top:20px;padding-top:18px;border-top:1px solid var(--line)">
-        <h3 style="margin:0 0 8px;font-size:12px;letter-spacing:1.1px;text-transform:uppercase;color:var(--deep2);font-weight:750;padding-bottom:6px;border-bottom:2px solid var(--teal)">Open feedback for this TDL</h3>
-        <div id="fb-tdl-list"><p class="fb-note">Checking the feedback list.</p></div>
-        <p style="margin-top:10px"><button class="ins-full" type="button" data-fb-tdl="${esc(t.id)}">Give feedback on this TDL</button></p>
-      </section>
       <div class="tm-foot"><button data-tdl-close>Close</button></div>
     </div>`;
   modalTdlId = id;
@@ -1126,7 +1035,6 @@ function openTdlModal(id){
   tdlModal.scrollTop = 0;
   const x = tdlModalCard.querySelector("[data-tdl-close]");
   if (x) x.focus();
-  loadTdlFeedback(id);
 }
 function closeTdlModal(){
   if (!modalTdlId) return;
@@ -1188,281 +1096,6 @@ tdlModal.addEventListener("click", e => {
 
 
 /* ==========================================================
-   Feedback layer.
-   SharePoint List: "Logix Program Feedback".
-   Access rule: no extra permission gate. The page and the
-   list inherit the SharePoint site permissions. Anyone who
-   can open the site can view the program tab and submit
-   feedback, with their own SharePoint login. Only status
-   changes (New, In review, Done, Not doing) are limited to
-   PMO / Max, in the list itself, not in this page.
-   Auth: none in this file. No API key, no secret, no
-   hardcoded site URL. All calls use relative _api paths,
-   so the same file works if the site URL changes.
-   When not in SharePoint, submit and read-back say so
-   plainly and offer a mailto fallback. They never
-   pretend to save.
-   ========================================================== */
-const FB_LIST_TITLE = "Logix Program Feedback";
-/* SETUP, one time, by Max before uploading to SharePoint:
-   Replace the placeholder below with the full SharePoint address of
-   the Logix Program Feedback list, copied from your browser address
-   bar while viewing that list. Example shape only:
-   https://yourtenant.sharepoint.com/sites/yoursite/Lists/Logix%20Program%20Feedback/AllItems.aspx
-   Do not put a password or key here, just the list address.
-   Why: SharePoint opens this HTML file in a sandboxed viewer, so
-   the file cannot save to the list by itself. The feedback button
-   therefore opens the native SharePoint list form in a new tab,
-   where the user submits and Max can see who requested what. */
-const FB_LIST_URL = "PASTE_FEEDBACK_LIST_URL_HERE";
-function fbConfiguredListUrl(){
-  const u = String(FB_LIST_URL || "").trim();
-  if (!u || u === "PASTE_FEEDBACK_LIST_URL_HERE") return "";
-  return u;
-}
-function fbNewItemUrl(){
-  const u = fbConfiguredListUrl();
-  if (!u) return "";
-  if (/AllItems\.aspx/i.test(u)) return u.replace(/AllItems\.aspx.*$/i, "NewForm.aspx");
-  if (/\.aspx/i.test(u)) return u;
-  return u.replace(/\/?$/, "/NewForm.aspx");
-}
-const FB_TYPES = ["Correction", "Add / update TDL", "Dashboard request", "Roadmap request", "General"];
-/* Hosting model: this page is a plain static .html file uploaded
-   to a SharePoint document library, opened in the browser from
-   SharePoint. No SPFx, no SharePoint page web part, no server code.
-   _spPageContextInfo is often NOT present for a plain file in a
-   library, so do not assume it. The digest flow below handles
-   both cases: use _spPageContextInfo.formDigestValue if it is
-   there, otherwise POST to /_api/contextinfo to get a
-   FormDigestValue, then POST to the list. That contextinfo
-   call is the main path for a file in a library. */
-function fbApiBase(){
-  try {
-    const ctx = window._spPageContextInfo;
-    if (ctx && ctx.webAbsoluteUrl) return String(ctx.webAbsoluteUrl).replace(/\/$/, "");
-  } catch (err){}
-  const m = window.location.pathname.match(/^\/(sites|teams)\/[^\/]+/);
-  if (m) return window.location.origin + m[0];
-  return "";
-}
-function getSharePointContext(){
-  try {
-    const ctx = window._spPageContextInfo || null;
-    if (!ctx || !ctx.webAbsoluteUrl) return null;
-    return {
-      webAbsoluteUrl: ctx.webAbsoluteUrl,
-      userLoginName: ctx.userLoginName || "",
-      userDisplayName: ctx.userDisplayName || ""
-    };
-  } catch (err){ return null; }
-}
-function isSharePoint(){
-  if (getSharePointContext()) return true;
-  const host = window.location.hostname || "";
-  if (host.endsWith(".sharepoint.com") || host.endsWith(".sharepointusercontent.com") || host.indexOf("sharepoint") !== -1) return true;
-  return window.location.pathname.indexOf("/sites/") === 0 || window.location.pathname.indexOf("/teams/") === 0;
-}
-async function getRequestDigest(){
-  const el = document.getElementById("__REQUESTDIGEST");
-  if (el && el.value) return el.value;
-  const ctx = window._spPageContextInfo;
-  if (ctx && ctx.formDigestValue) return ctx.formDigestValue;
-  try {
-    const r = await fbFetch(fbApiBase() + "/_api/contextinfo", {method: "POST", headers: {"Accept": "application/json;odata=verbose"}});
-    const j = await r.json();
-    return j && j.d && j.d.GetContextWebInformation ? j.d.GetContextWebInformation.FormDigestValue : "";
-  } catch (err){ return ""; }
-}
-function fbListApi(){
-  return fbApiBase() + "/_api/web/lists/getbytitle('" + encodeURIComponent(FB_LIST_TITLE) + "')/items";
-}
-async function fbFetch(url, opts){
-  const ctrl = (typeof AbortController !== "undefined") ? new AbortController() : null;
-  const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
-  try {
-    const o = Object.assign({}, opts || {});
-    if (ctrl) o.signal = ctrl.signal;
-    return await fetch(url, o);
-  } finally {
-    if (timer) clearTimeout(timer);
-  }
-}
-async function submitFeedback(data){
-  if (!isSharePoint()) return {ok: false, reason: "not-sharepoint"};
-  const digest = await getRequestDigest();
-  let entityType = "SP.Data.Logix_x0020_Program_x0020_FeedbackListItem";
-  try {
-    const infoUrl = fbApiBase() + "/_api/web/lists/getbytitle('" + encodeURIComponent(FB_LIST_TITLE) + "')?$select=ListItemEntityTypeFullName";
-    const infoRes = await fbFetch(infoUrl, {headers: {"Accept": "application/json;odata=verbose"}});
-    if (infoRes.status === 404) return {ok: false, reason: "list-not-found", status: 404};
-    if (infoRes.ok){
-      const info = await infoRes.json();
-      if (info && info.d && info.d.ListItemEntityTypeFullName) entityType = info.d.ListItemEntityTypeFullName;
-    }
-  } catch (err){}
-  const body = {
-    "__metadata": {"type": entityType},
-    "Title": data.title || (data.tdl + " " + data.type),
-    "TDL": data.tdl || "General",
-    "FeedbackType": data.type,
-    "Details": data.details,
-    "RequestedBy": data.requestedBy || "",
-    "Status": "New"
-  };
-  let r;
-  try {
-    r = await fbFetch(fbListApi(), {
-      method: "POST",
-      headers: {
-        "Accept": "application/json;odata=verbose",
-        "Content-Type": "application/json;odata=verbose",
-        "X-RequestDigest": digest
-      },
-      body: JSON.stringify(body)
-    });
-  } catch (err){ return {ok: false, reason: "sharepoint-error", status: 0}; }
-  if (r.status === 404) return {ok: false, reason: "list-not-found", status: 404};
-  if (!r.ok) return {ok: false, reason: "sharepoint-error", status: r.status};
-  return {ok: true};
-}
-async function listFeedback(tdl){
-  if (!isSharePoint()) return {ok: false, reason: "not-sharepoint", items: []};
-  const filter = "TDL eq '" + String(tdl).replace(/'/g, "''") + "' and Status ne 'Done' and Status ne 'Not doing'";
-  const url = fbListApi() + "?$select=Id,Title,TDL,FeedbackType,Details,Status,Created&$filter=" + encodeURIComponent(filter) + "&$orderby=Created desc&$top=20";
-  let r;
-  try {
-    r = await fetch(url, {headers: {"Accept": "application/json;odata=verbose"}});
-  } catch (err){ return {ok: false, reason: "sharepoint-error", items: []}; }
-  if (r.status === 404) return {ok: false, reason: "list-not-found", items: []};
-  if (!r.ok) return {ok: false, reason: "sharepoint-error", items: []};
-  const j = await r.json();
-  return {ok: true, items: (j.d && j.d.results) || []};
-}
-function fbTdlOptions(selected){
-  const opts = DATA.tdls.slice().sort((a, b) => a.id.localeCompare(b.id)).map(t =>
-    `<option value="${esc(t.id)}"${t.id === selected ? " selected" : ""}>${esc(t.id)} ${esc(t.title || "")}</option>`).join("");
-  return `<option value="General"${!selected || selected === "General" ? " selected" : ""}>General, not a specific TDL</option>` + opts;
-}
-function openFeedbackModal(prefillTdl, prefill){
-  const ctx = getSharePointContext();
-  const by = ctx ? (ctx.userDisplayName || ctx.userLoginName || "") : "";
-  prefill = prefill || {};
-  const card = document.getElementById("fbModalCard");
-  card.innerHTML = `
-    <div class="tm-head">
-      <div>
-        <div class="tm-kicker">Logix Program Map</div>
-        <h2 id="fbModalTitle">Give feedback</h2>
-      </div>
-      <button class="tm-exit" data-fb-close aria-label="Close feedback form">&#10005; Close</button>
-    </div>
-    <div class="tm-body"><form class="fb-form" id="fbForm" novalidate>
-      <p class="fb-note" style="margin-top:0">Request a correction, ask for a TDL to be added or updated, request a dashboard item, or leave general feedback. ${fbConfiguredListUrl() ? "Submitting will open the SharePoint feedback form in a new tab, where you complete the submission. Max can then see who requested what." : (isSharePoint() ? "It will be saved to the SharePoint list Logix Program Feedback, with status New." : "This page is not running in SharePoint right now, so the request cannot be saved to the SharePoint list. Submitting will offer an email instead.")}</p>
-      <label for="fbTdl">TDL</label>
-      <select id="fbTdl" name="tdl">${fbTdlOptions(prefillTdl || null)}</select>
-      <label for="fbType">Feedback type</label>
-      <select id="fbType" name="type">${FB_TYPES.map(t => `<option${prefill.type === t ? " selected" : ""}>${esc(t)}</option>`).join("")}</select>
-      <label for="fbDetails">Details</label>
-      <textarea id="fbDetails" name="details" required placeholder="What should change, and what should it say instead?">${esc(prefill.details || "")}</textarea>
-      <label for="fbBy">Requested by</label>
-      <input id="fbBy" name="requestedBy" type="text" value="${esc(by)}" placeholder="Your name">
-      <p class="fb-note" id="fbMsg" aria-live="polite"></p>
-      <div class="tm-foot" style="margin-top:16px"><button type="button" data-fb-close>Cancel</button>&nbsp;<button type="button" id="fbSubmit">Submit feedback</button></div>
-    </form></div>`;
-  const modal = document.getElementById("fbModal");
-  modal.hidden = false;
-  document.body.style.overflow = "hidden";
-  const first = card.querySelector("#fbDetails");
-  if (first) first.focus();
-  const handleFbSubmit = async e => {
-    if (e) e.preventDefault();
-    const msg = card.querySelector("#fbMsg");
-    const btn = card.querySelector("#fbSubmit");
-    const data = {
-      tdl: card.querySelector("#fbTdl").value,
-      type: card.querySelector("#fbType").value,
-      details: card.querySelector("#fbDetails").value.trim(),
-      requestedBy: card.querySelector("#fbBy").value.trim(),
-      title: ""
-    };
-    if (!data.details){ msg.textContent = "Please add a few words in Details before submitting."; msg.className = "fb-note err"; return; }
-    data.title = (data.tdl === "General" ? "General" : data.tdl) + " " + data.type;
-    const fbUrl = fbNewItemUrl();
-    if (fbUrl){
-      msg.innerHTML = "Opening the SharePoint feedback form in a new tab. Complete the submission there, with TDL <b>" + esc(data.tdl) + "</b>, type <b>" + esc(data.type) + "</b>, and your details. It is not saved until you submit that SharePoint form.";
-      msg.className = "fb-note";
-      window.open(fbUrl, "_blank", "noopener");
-      return;
-    }
-    btn.disabled = true;
-    btn.textContent = "Saving...";
-    msg.textContent = "Saving to SharePoint...";
-    msg.className = "fb-note";
-    let res;
-    try {
-      res = await submitFeedback(data);
-    } catch (err) {
-      res = {ok: false, reason: "sharepoint-error", status: 0};
-    }
-    btn.disabled = false;
-    btn.textContent = "Submit feedback";
-    if (res.ok){
-      msg.textContent = "Thanks, your request was saved to the SharePoint list, status New.";
-      msg.className = "fb-note ok";
-      card.querySelector("#fbDetails").value = "";
-      if (modalTdlId) loadTdlFeedback(modalTdlId);
-      return;
-    }
-    if (res.reason === "not-sharepoint" || res.reason === "list-not-found"){
-      const why = res.reason === "list-not-found" ? "Not saved to SharePoint, list not found. The list Logix Program Feedback does not exist on this site yet." : "Not saved to SharePoint, this page is not running in SharePoint right now.";
-      msg.innerHTML = why + " You can send it by email instead: <a href=\"mailto:?subject=" + encodeURIComponent("Logix Program Map feedback: " + data.title) + "&body=" + encodeURIComponent(data.details + "\n\nTDL: " + data.tdl + "\nType: " + data.type + "\nRequested by: " + data.requestedBy) + "\">send by email</a>. Nothing was saved to localStorage.";
-      msg.className = "fb-note err";
-      return;
-    }
-    msg.textContent = "Could not save to SharePoint (status " + (res.status || "unknown") + "). Check the list exists and is called Logix Program Feedback, then try again.";
-    msg.className = "fb-note err";
-  };
-  card.querySelector("#fbForm").addEventListener("submit", handleFbSubmit);
-  card.querySelector("#fbSubmit").addEventListener("click", handleFbSubmit);
-}
-function closeFeedbackModal(){
-  const modal = document.getElementById("fbModal");
-  if (!modal || modal.hidden) return;
-  modal.hidden = true;
-  if (document.getElementById("tdlModal").hidden) document.body.style.overflow = "";
-}
-async function loadTdlFeedback(tdlId){
-  const box = document.getElementById("fb-tdl-list");
-  if (!box) return;
-  if (!isSharePoint()){
-    box.innerHTML = `<p class="fb-note">Feedback list not available outside SharePoint.</p>`;
-    return;
-  }
-  const res = await listFeedback(tdlId);
-  if (!res.ok && res.reason === "list-not-found"){
-    box.innerHTML = `<p class="fb-note">Feedback list not found in SharePoint. The list Logix Program Feedback does not exist on this site yet.</p>`;
-    return;
-  }
-  if (!res.ok || !res.items.length){
-    box.innerHTML = `<p class="fb-note">No open feedback for this TDL.</p>`;
-    return;
-  }
-  box.innerHTML = `<ul class="fb-list">` + res.items.map(it =>
-    `<li><b>${esc(it.FeedbackType || "Feedback")}</b> ${esc(it.Details || it.Title || "")}<br><span class="fb-meta">${esc(it.Status || "New")} ${it.Created ? " " + esc(String(it.Created).slice(0, 10)) : ""}</span></li>`).join("") + `</ul>`;
-}
-document.getElementById("fbOpen").addEventListener("click", () => openFeedbackModal(null));
-document.getElementById("fbModal").addEventListener("click", e => {
-  if (e.target === document.getElementById("fbModal") || e.target.closest("[data-fb-close]")) closeFeedbackModal();
-  const tdlBtn = e.target.closest("[data-fb-tdl]");
-  if (tdlBtn){ closeFeedbackModal(); openFeedbackModal(tdlBtn.dataset.fbTdl); }
-});
-document.addEventListener("click", e => {
-  const tdlBtn = e.target.closest("[data-fb-tdl]");
-  if (tdlBtn && !e.target.closest("#fbModal")){ e.stopPropagation(); openFeedbackModal(tdlBtn.dataset.fbTdl); }
-});
-
-/* ==========================================================
    Events
    ========================================================== */
 document.addEventListener("click", e => {
@@ -1497,7 +1130,6 @@ document.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   const t = e.target.closest && e.target.closest(".tile");
-  if (e.key === "Escape" && !document.getElementById("fbModal").hidden){ closeFeedbackModal(); return; }
   if (e.key === "Escape" && (modalTdlId || modalPersonId)){ closeTdlModal(); closePersonModal(); return; }
   if (t && e.target === t && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); t.click(); }
   if (e.key === "/" && document.activeElement !== q){ e.preventDefault(); q.focus(); }
@@ -1579,176 +1211,6 @@ renderToolbar(); renderHub(); renderAreas(); renderSummary(); renderTdls(); setV
 const initialSel = fromHash();
 select(initialSel, false);
 if (initialSel && initialSel.k === "tdl") openTdlModal(initialSel.id);
-</script>
-<script>
-
-/* ==========================================================
-   ROADMAP. Kanban inside the tool. State saves in localStorage
-   on this machine, so moves and done items survive a reload.
-   ========================================================== */
-const RM_KEY = "logix-roadmap-v3";
-const RM_COLS = [
-  {id:"now", title:"Now", hint:"Being worked on."},
-  {id:"next", title:"Next", hint:"Queued up."},
-  {id:"later", title:"Later", hint:"Worth doing, not yet."},
-  {id:"done", title:"Done", hint:"Shipped. Closed out."}
-];
-const RM_DEFAULT = [
-  {id:"finish-tdls", col:"done", tag:"Spec", by:"Max Skalatsky", title:"Finish the remaining TDLs", note:"Done Dec 10, 2026. All 25 TDLs now have title, mission partner, current funding, and a one-line description, from the LOGIX TDL Short Sheets (GSA CUI)."},
-  {id:"tdl-details", col:"next", tag:"Spec", by:"Max Skalatsky", title:"Mission partner, description, and contact info per TDL", note:"Full profiles are now in for all 25 TDLs (Dec 10, 2026, LOGIX TDL Short Sheets): what each TDL does, key deliverables, work products, and status. Contact info per lead is still open."},
-  {id:"mod-auto", col:"next", tag:"Angela", by:"Angela Edwards", title:"A mod change updates the chart by itself", note:"When a mod changes a COR or ACOR, the new name should land in the chart and the short sheets without someone retyping it. Start with COR and ACOR only."},
-  {id:"person-docs", col:"next", tag:"Angela", by:"Angela Edwards", title:"Click a name, see their documents", note:"RIPs, training records, and links tied to the person, searchable from their name. Angela asked for this."},
-  {id:"partner-view", col:"next", tag:"Eric", by:"Eric Lachance", title:"A view for mission partners and customers", note:"Let the customer see their contractor team. Open question: they are off the HII network, so access needs a decision before this ships."},
-  {id:"onboarding", col:"next", tag:"Angela", by:"Angela Edwards", title:"A first day view for new joiners", note:"Hand a new person the chart and they can see who is responsible for what and where they sit, without a deck."},
-  {id:"link-pages", col:"next", tag:"Team", by:"Max Skalatsky", title:"Link the set: AFEB dashboard and master search", note:"Page 2 is the AFEB dashboard. Tie the pages together and add one search across all of them."},
-  {id:"scope-calls", col:"next", tag:"Spec", by:"Max Skalatsky", title:"Settle the open scope questions", note:"Which TDLs are future state versus the current 23, and whether the government side or the EPMO belongs in the chart."},
-  {id:"print-export", col:"later", tag:"Max", by:"Max Skalatsky", title:"A print and export view for the award fee deck", note:"Max has to put an org chart inside the AFEB deck. A clean print view does that without screenshots."},
-  {id:"changelog", col:"later", tag:"Team", by:"Sarah", title:"A what changed log", note:"Every update lists what moved, so the team can see the chart is alive and what is new since they last looked."},
-  {id:"story-mode", col:"later", tag:"Angela", by:"Angela Edwards", title:"A guided walkthrough mode", note:"Short tours that move through the chart and tell the story, the way Angela described. No slides."},
-  {id:"ship-v1", col:"done", tag:"Team", by:"Max Skalatsky", title:"Ship v1: a searchable org chart", note:"Searchable by name, role, and TDL. Live on muse-demos, working on the HII laptop."},
-  {id:"tdl-pattern", col:"done", tag:"Spec", by:"Max Skalatsky", title:"Three TDLs filled in to set the pattern", note:"1C8, 1U1, and 1L5 are filled in to show what a finished TDL looks like."}
-];
-let rmCards = [];
-let rmFilter = "";
-function rmVisible(c){
-  if (!rmFilter) return true;
-  const hay = (c.title + " " + c.note + " " + (c.by || "") + " " + c.tag).toLowerCase();
-  return hay.includes(rmFilter);
-}
-function rmLoad(){
-  try{
-    // v2 seed had "Finish the 20 remaining TDLs" in Now. v3 defaults mark it Done.
-    // Ignore and clear the v2 seed so it can never override the Done state.
-    localStorage.removeItem("logix-roadmap-v2");
-    const raw = localStorage.getItem(RM_KEY);
-    if (raw){
-      const saved = JSON.parse(raw);
-      if (saved && Array.isArray(saved.cards)){
-        rmCards = saved.cards;
-        // Migration: "Finish the remaining TDLs" is Done as of Dec 10, 2026, whatever an older seed says.
-        rmCards.forEach(c => {
-          if (c.id === "finish-tdls"){ c.col = "done"; c.title = "Finish the remaining TDLs"; c.note = "Done Dec 10, 2026. All 25 TDLs now have title, mission partner, current funding, and a one-line description, from the LOGIX TDL Short Sheets (GSA CUI)."; }
-        });
-        rmCards.forEach(c => { if (!c.by){ const d = RM_DEFAULT.find(x => x.id === c.id); c.by = d ? d.by : (c.tag || "Team"); } });
-        const have = new Set(rmCards.map(c => c.id));
-        RM_DEFAULT.forEach(d => { if (!have.has(d.id)) rmCards.push({...d}); });
-        return;
-      }
-    }
-  }catch(e){ /* storage unavailable, fall through to defaults */ }
-  rmCards = RM_DEFAULT.map(c => ({...c}));
-}
-function rmSave(){
-  try{ localStorage.setItem(RM_KEY, JSON.stringify({v:1, cards:rmCards})); }catch(e){ /* ignore */ }
-}
-function rmOpenCount(){ return rmCards.filter(c => c.col !== "done").length; }
-function rmRender(){
-  const cols = document.getElementById("rmCols");
-  cols.innerHTML = RM_COLS.map(col => {
-    const cards = rmCards.filter(c => c.col === col.id && rmVisible(c));
-    return `<div class="rmcol" data-col="${col.id}">
-      <h3>${col.title}<span>${cards.length}</span></h3>
-      <p class="hint">${col.hint}</p>
-      <div class="rmcards">${cards.map(rmCardHtml).join("") || `<p class="hint">${rmFilter ? "No match in this column." : "Nothing here yet."}</p>`}</div>
-    </div>`;
-  }).join("");
-  const open = rmOpenCount();
-  document.getElementById("rmCount").textContent = open;
-  document.getElementById("rmMeta").textContent = open + " open item" + (open === 1 ? "" : "s") + " | " +
-    rmCards.filter(c => c.col === "done").length + " done";
-  cols.querySelectorAll(".rmcard").forEach(el => {
-    el.addEventListener("dragstart", e => {
-      e.dataTransfer.setData("text/plain", el.dataset.id);
-      el.classList.add("dragging");
-    });
-    el.addEventListener("dragend", () => el.classList.remove("dragging"));
-  });
-  cols.querySelectorAll(".rmcol").forEach(colEl => {
-    colEl.addEventListener("dragover", e => { e.preventDefault(); colEl.classList.add("drop"); });
-    colEl.addEventListener("dragleave", () => colEl.classList.remove("drop"));
-    colEl.addEventListener("drop", e => {
-      e.preventDefault();
-      colEl.classList.remove("drop");
-      const id = e.dataTransfer.getData("text/plain");
-      const card = rmCards.find(c => c.id === id);
-      if (card && card.col !== colEl.dataset.col){ card.col = colEl.dataset.col; rmSave(); rmRender(); }
-    });
-  });
-}
-function rmCardHtml(c){
-  const move = c.col === "done"
-    ? `<button data-act="reopen" data-id="${c.id}">Reopen</button>`
-    : `<button class="donebtn" data-act="done" data-id="${c.id}">Mark done</button>`;
-  const opts = RM_COLS.map(col => `<option value="${col.id}" ${col.id === c.col ? "selected" : ""}>${col.title}</option>`).join("");
-  return `<div class="rmcard ${c.col === "done" ? "done" : ""}" draggable="true" data-id="${c.id}">
-    <span class="tag">${esc(c.tag)}</span>
-    <h4>${esc(c.title)}</h4>
-    <p>${esc(c.note)}</p>
-    <div class="req">Requested by <b>${esc(c.by || c.tag)}</b></div>
-    <div class="acts">${move}
-      <button data-act="request" data-id="${c.id}">Request this</button>
-      <select data-act="move" data-id="${c.id}" aria-label="Move to">${opts}</select>
-    </div>
-  </div>`;
-}
-document.getElementById("rmCols").addEventListener("click", e => {
-  const btn = e.target.closest("[data-act]");
-  if (!btn) return;
-  const card = rmCards.find(c => c.id === btn.dataset.id);
-  if (!card) return;
-  if (btn.dataset.act === "request"){
-    rmToggle(false);
-    openFeedbackModal(null, {type: "Roadmap request", details: "Please add to the roadmap: " + card.title + (card.note ? " " + card.note : "")});
-    return;
-  }
-  if (btn.dataset.act === "done") card.col = "done";
-  else if (btn.dataset.act === "reopen") card.col = "next";
-  rmSave(); rmRender();
-});
-document.getElementById("rmCols").addEventListener("change", e => {
-  const sel = e.target.closest("select[data-act='move']");
-  if (!sel) return;
-  const card = rmCards.find(c => c.id === sel.dataset.id);
-  if (!card) return;
-  card.col = sel.value;
-  rmSave(); rmRender();
-});
-document.getElementById("rmQ").addEventListener("input", e => {
-  rmFilter = e.target.value.trim().toLowerCase();
-  rmRender();
-});
-document.getElementById("rmReset").addEventListener("click", () => {
-  rmCards = RM_DEFAULT.map(c => ({...c}));
-  rmSave(); rmRender();
-});
-function rmToggle(open){
-  document.getElementById("rmPanel").classList.toggle("open", open);
-  document.getElementById("rmOverlay").classList.toggle("open", open);
-}
-document.getElementById("rmOpen").addEventListener("click", () => rmToggle(true));
-document.getElementById("rmClose").addEventListener("click", () => rmToggle(false));
-document.getElementById("rmOverlay").addEventListener("click", () => rmToggle(false));
-document.addEventListener("keydown", e => { if (e.key === "Escape") rmToggle(false); });
-function rmForPerson(name){
-  const n = (name || "").trim().toLowerCase();
-  return rmCards.filter(c => (c.by || "").trim().toLowerCase() === n);
-}
-function rmPersonSection(p){
-  const items = rmForPerson(p.name);
-  if (!items.length) return "";
-  const order = {now:0, next:1, later:2, done:3};
-  const dot = {now:"#00C99C", next:"#006699", later:"#9ca3af", done:"#0d2d6b"};
-  const label = {now:"Now", next:"Next", later:"Later", done:"Done"};
-  items.sort((a,b) => order[a.col] - order[b.col]);
-  return `<div class="f"><div class="fl">On the Feature Roadmap <button class="rm-link" data-open-roadmap>Open roadmap</button></div>
-    <div class="fv stacklist">${items.map(c => `<button class="rm-item" data-open-roadmap">${esc(c.title)}</button>`).join("")}</div></div>`;
-}
-document.addEventListener("click", e => {
-  if (e.target.closest("[data-open-roadmap]")) rmToggle(true);
-});
-rmLoad();
-rmRender();
-
 </script>
 </body>
 </html>
