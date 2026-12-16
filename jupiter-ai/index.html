@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jupiter AI | Local AI help for Jupiter business owners</title>
+<meta name="description" content="Local AI help for Jupiter business owners. Set it up, fix it, connect it to your business. Weekdays 9 to 5 by appointment. Phone first, then in person for the work session at your location in Jupiter, Florida.">
+<!-- Confirm canonical before launch -->
+<link rel="canonical" href="https://jup-ai.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://jup-ai.com/">
+<meta property="og:title" content="Jupiter AI | Local AI help for Jupiter business owners">
+<meta property="og:description" content="Set it up, fix it, connect it to your business. Weekdays 9 to 5 by appointment in Jupiter, Florida.">
+<meta name="robots" content="noindex, nofollow">
+<!-- Draft schema. No public phone, no street address, no rating.
+     Hours are weekdays 9 to 5 by appointment. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "Jupiter AI",
+  "url": "https://jup-ai.com/",
+  "description": "Local AI help for Jupiter business owners. Set it up, fix it, connect it to your business. Weekdays 9 to 5 by appointment. Phone first, then in person for the work session at the client location.",
+  "areaServed": { "@type": "City", "name": "Jupiter, Florida" }
+}
+</script>
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --navy:#0d2d6b; --blue:#006699; --blue2:#0069AA; --deep:#003560; --deep2:#004F82;
+  --teal:#00C99C; --wash:#f7f9fb; --ink:#1a1a1a; --body:#4b5563; --muted:#6b7280; --faint:#9ca3af;
+  --line:#e2eaf0; --line2:#d0dce8; --tint:#f0f6fb; --onnavy:#c8e0ec;
+  --max:1160px; --pad:clamp(20px,5vw,48px);
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:#fff;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:4px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:6px;z-index:50}
+.skip:focus{top:12px}
+
+/* Top bar */
+header.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:32px;min-height:68px}
+.mark{font-weight:750;font-size:20px;letter-spacing:-.01em;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:10px;min-height:44px}
+.mark i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
+nav.top ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
+nav.top a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--body);text-decoration:none;font-size:14.5px;font-weight:550;border-radius:6px;white-space:nowrap}
+nav.top a:hover{color:var(--navy);background:var(--tint)}
+.bar .hours{margin-left:auto;font-size:13.5px;color:var(--muted);white-space:nowrap}
+
+/* Type */
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin:0 0 18px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:18px;height:2px;background:var(--teal)}
+h1,h2,h3{color:var(--navy);margin:0;letter-spacing:-.022em}
+h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;font-weight:750;max-width:18ch}
+h3{font-size:22px;line-height:1.25;font-weight:700}
+.lede{font-size:19px;color:var(--body);max-width:56ch;margin:22px 0 0}
+
+section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line);scroll-margin-top:68px}
+section.wash{background:var(--wash)}
+
+/* Hero */
+.hero{padding:clamp(64px,10vw,132px) 0 clamp(64px,8vw,104px);border-top:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px;align-items:center}
+.hero h1{font-size:clamp(38px,6.4vw,80px);line-height:1.02;font-weight:780;letter-spacing:-.035em;max-width:15ch}
+.hero h1 .l{display:block}
+.hero h1 .l2{color:var(--blue);margin-top:.18em;font-size:.72em;line-height:1.08;max-width:19ch}
+.hero .lede{margin-top:30px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font-weight:700;font-size:16px;text-decoration:none;transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--deep2)}
+.btn.ghost{color:var(--navy);border:1px solid var(--line2);background:#fff}
+.btn.ghost:hover{border-color:var(--blue);background:var(--tint)}
+.btn .arr{transition:transform .18s ease}
+.btn:hover .arr{transform:translateX(3px)}
+.trust{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 22px}
+.trust span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--teal);margin-right:9px;vertical-align:2px}
+.first{border-top:2px solid var(--navy);padding-top:18px}
+.first p.k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.first ol{list-style:none;margin:0;padding:0}
+.first li{display:grid;grid-template-columns:36px 1fr;padding:14px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--ink)}
+.first li b{font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums;font-size:14px;padding-top:2px}
+
+/* Hero load reveal */
+.js .hr{opacity:0;transform:translateY(14px);animation:rise .48s cubic-bezier(.2,.7,.2,1) forwards}
+.js .hr.d1{animation-delay:.12s}.js .hr.d2{animation-delay:.24s}.js .hr.d3{animation-delay:.32s}.js .hr.d4{animation-delay:.4s}
+@keyframes rise{to{opacity:1;transform:none}}
+
+/* Scroll reveal */
+.js [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+.js [data-reveal].in{opacity:1;transform:none}
+
+/* Section heads */
+.head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:56px;align-items:end;margin-bottom:56px}
+.head .lede{margin:0}
+
+/* Numbered rows */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.row{display:grid;grid-template-columns:64px minmax(0,4fr) minmax(0,4fr) minmax(0,5fr);gap:28px;padding:28px 16px;margin:0 -16px;border-bottom:1px solid var(--line2);transition:background-color .2s ease;border-radius:2px}
+.row:hover{background:#fff}
+.wash .row:hover{background:#fff}
+.num{font-size:14px;font-weight:650;color:var(--blue);font-variant-numeric:tabular-nums;padding-top:4px;transition:transform .2s ease}
+.row:hover .num{transform:translateX(3px)}
+.row h3{font-size:20px}
+.row p{margin:0;color:var(--body);font-size:16px}
+.row .check{font-size:15.5px;color:var(--ink)}
+.row .check em{display:block;font-style:normal;font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.note{margin-top:28px;font-size:15px;color:var(--muted);max-width:60ch}
+
+/* Set up / Fix / Connect */
+.blocks{border-top:1px solid var(--line2)}
+.block{display:grid;grid-template-columns:64px minmax(0,4fr) minmax(0,7fr);gap:28px;padding:40px 16px;margin:0 -16px;border-bottom:1px solid var(--line2);transition:background-color .2s ease}
+.block:hover{background:var(--wash)}
+.block:hover .num{transform:translateX(3px)}
+.block h3{font-size:clamp(26px,3vw,34px);letter-spacing:-.025em}
+.block p{margin:0 0 14px;color:var(--body)}
+.ticks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.ticks li{font-size:15.5px;color:var(--ink);padding:8px 0 8px 20px;position:relative;border-top:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:0;top:18px;width:8px;height:2px;background:var(--teal)}
+
+/* Diagram band (the one navy section) */
+.band{background:var(--navy);color:var(--onnavy);border-top:0;margin-top:clamp(72px,9vw,112px);padding:clamp(56px,8vw,96px) 0}
+.band .eyebrow{color:var(--teal)}
+.band h2{color:#fff;max-width:20ch}
+.band .lede{color:var(--onnavy)}
+.tabs{display:flex;gap:0;margin:40px 0 8px;border-bottom:1px solid rgba(200,224,236,.22);overflow-x:auto}
+.tab{appearance:none;background:none;border:0;color:var(--onnavy);font:inherit;font-size:16px;font-weight:650;min-height:48px;padding:0 20px 0 0;margin-right:28px;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.tab b{font-size:12px;font-weight:650;color:rgba(200,224,236,.75);font-variant-numeric:tabular-nums}
+.tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
+.tab[aria-selected="true"]{color:#fff}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
+.tab:hover{color:#fff}
+.tab:focus-visible{outline-color:var(--teal)}
+.diagram{margin-top:24px}
+.diagram svg{display:block;width:100%;height:auto}
+.diagram svg.m{display:none}
+.caption{margin:20px 0 0;min-height:3.2em;font-size:17px;color:#fff;max-width:62ch;transition:opacity .3s ease}
+.caption strong{color:var(--teal);font-weight:700}
+.legend{margin-top:16px;font-size:14px;color:rgba(200,224,236,.85)}
+svg .ln{fill:none;stroke:rgba(200,224,236,.2);stroke-width:1.5;transition:stroke .5s ease,opacity .5s ease}
+svg .ln.on{stroke:rgba(255,255,255,.7)}
+svg .dot{fill:var(--navy);stroke:rgba(200,224,236,.45);stroke-width:1.5;transition:fill .5s ease,stroke .5s ease}
+svg .dot.on{fill:var(--teal);stroke:var(--teal)}
+svg .lbl{fill:rgba(200,224,236,.75);font-family:var(--font);font-size:15px;font-weight:550;transition:fill .5s ease}
+svg .lbl.on{fill:#fff}
+svg .col{fill:rgba(200,224,236,.75);font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.14em}
+svg .hub{fill:var(--deep);stroke:rgba(255,255,255,.55);stroke-width:1.5}
+svg .hubt{fill:#fff;font-family:var(--font);font-size:16px;font-weight:700}
+svg .pulse{fill:var(--teal)}
+.js svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
+.js svg.drawn .draw{stroke-dashoffset:0;transition:stroke-dashoffset 1.1s ease,stroke .5s ease}
+
+/* Process */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--navy)}
+.step{padding:28px 28px 8px 0;position:relative}
+.step + .step{padding-left:28px;border-left:1px solid var(--line2)}
+.step .k{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+.step .k b{color:var(--blue);font-size:14px;letter-spacing:0}
+.step h3{margin:14px 0 10px;font-size:22px}
+.step p{margin:0;color:var(--body);font-size:16px}
+.statement{margin-top:72px;display:grid;grid-template-columns:64px minmax(0,1fr);gap:28px;align-items:start;max-width:880px}
+.statement .bar2{height:2px;background:var(--teal);margin-top:20px}
+.statement p{margin:0;font-size:clamp(22px,2.6vw,30px);line-height:1.3;color:var(--navy);font-weight:650;letter-spacing:-.015em}
+
+/* Boundaries */
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:72px}
+.nots{list-style:none;margin:0;padding:0;border-top:1px solid var(--line2)}
+.nots li{display:grid;grid-template-columns:40px 1fr;padding:20px 0;border-bottom:1px solid var(--line2);font-size:18px;color:var(--ink)}
+.nots li span{color:var(--muted);font-size:14px;font-weight:650;padding-top:3px;font-variant-numeric:tabular-nums}
+
+/* FAQ */
+.faq{border-top:1px solid var(--line2)}
+.faq details{border-bottom:1px solid var(--line2)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:24px;min-height:64px;padding:16px 0;font-size:19px;font-weight:650;color:var(--navy)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary .pm{flex:none;width:28px;height:28px;border:1px solid var(--line2);border-radius:50%;position:relative;transition:border-color .2s ease,background-color .2s ease}
+.faq summary .pm::before,.faq summary .pm::after{content:"";position:absolute;left:50%;top:50%;width:10px;height:1.5px;background:var(--navy);transform:translate(-50%,-50%)}
+.faq summary .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease}
+.faq details[open] .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.faq summary:hover .pm{border-color:var(--blue);background:#fff}
+.faq details p{margin:0 0 24px;color:var(--body);max-width:64ch}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:72px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 24px;margin-top:8px}
+.f{display:flex;flex-direction:column;gap:8px}
+.f.full{grid-column:1/-1}
+label{font-size:14px;font-weight:650;color:var(--ink)}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line2);border-radius:8px;padding:12px 14px;min-height:48px;width:100%;transition:border-color .18s ease,box-shadow .18s ease}
+textarea{min-height:120px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,102,153,.18)}
+.formfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 24px;align-items:center}
+.formfoot small{color:var(--muted);font-size:14px}
+button.btn{border:0;cursor:pointer;font-family:inherit}
+.status{grid-column:1/-1;margin:0;padding:16px 18px;border-left:3px solid var(--teal);background:var(--wash);color:var(--ink);font-size:15.5px}
+.status[hidden]{display:none}
+.facts{border-top:2px solid var(--navy)}
+.facts dl{margin:0}
+.facts div{padding:16px 0;border-bottom:1px solid var(--line)}
+.facts dt{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.facts dd{margin:0;font-size:16.5px;color:var(--ink)}
+.facts .ph{color:var(--muted)}
+
+/* Footer */
+footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40px;font-size:14.5px;color:var(--muted)}
+.foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
+.foot .mark{font-size:18px}
+.foot p{margin:6px 0 0}
+.foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
+.foot ul a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--body);text-decoration:none}
+.foot ul a:hover{color:var(--navy);text-decoration:underline}
+.draftnote{grid-column:1/-1;border-top:1px solid var(--line2);padding-top:18px;font-size:13.5px}
+
+/* Responsive */
+@media (max-width:1020px){
+  .bar .hours{display:none}
+  .hero-grid,.head,.split,.contact-grid{grid-template-columns:1fr;gap:40px}
+  .row{grid-template-columns:48px minmax(0,1fr) minmax(0,1fr);gap:8px 24px}
+  .row .check{grid-column:2/-1}
+  .steps{grid-template-columns:1fr 1fr}
+  .step:nth-child(3){padding-left:0;border-left:0}
+  .step:nth-child(n+3){border-top:1px solid var(--line2);margin-top:20px}
+}
+@media (max-width:820px){
+  .bar .wrap{flex-wrap:wrap;gap:0;min-height:0;padding-top:6px}
+  nav.top{width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad));overflow-x:auto;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
+  nav.top ul{padding:0 calc(var(--pad) - 12px)}
+  section{scroll-margin-top:112px}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .lede{font-size:17px}
+  .row{grid-template-columns:36px minmax(0,1fr);padding:24px 12px;margin:0 -12px}
+  .row > *:not(.num){grid-column:2}
+  .block{grid-template-columns:36px minmax(0,1fr);gap:8px 12px;padding:32px 12px;margin:0 -12px}
+  .block > *:not(.num){grid-column:2}
+  .ticks{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .step,.step + .step{padding:24px 0 8px;border-left:0}
+  .step + .step{border-top:1px solid var(--line2);margin-top:12px}
+  .statement{grid-template-columns:36px 1fr;gap:12px}
+  .diagram svg.d{display:none}
+  .diagram svg.m{display:block}
+  form{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .actions{gap:10px}
+  .tab{margin-right:18px;padding-right:4px;font-size:15px}
+  .foot{grid-template-columns:1fr}
+  .foot ul{margin-left:-10px}
+}
+
+/* Reduced motion: final state, no travel */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .hr,.js [data-reveal]{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+  .js svg .draw{stroke-dasharray:none!important;stroke-dashoffset:0!important}
+  svg .pulse{display:none}
+  *{transition-duration:0s!important}
+}
+</style>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="mark" href="#top" aria-label="Jupiter AI, back to top"><i aria-hidden="true"></i>Jupiter AI</a>
+    <nav class="top" aria-label="Sections">
+      <ul>
+        <li><a href="#problems">Problems</a></li>
+        <li><a href="#services">Set up / Fix / Connect</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <span class="hours">Weekdays 9 to 5 by appointment</span>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- Hero -->
+<section class="hero" aria-labelledby="hero-h">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow hr">Jupiter, Florida. Weekdays 9 to 5 by appointment.</p>
+      <h1 id="hero-h">
+        <span class="l hr">Local AI help for Jupiter business owners.</span>
+        <span class="l l2 hr d1">Set it up, fix it, connect it to your business.</span>
+      </h1>
+      <p class="lede hr d2">For owners who want AI set up right, fixed when it breaks, and connected to the tools the business already uses.</p>
+      <div class="actions hr d3">
+        <a class="btn primary" href="#contact">Start with a conversation <span class="arr" aria-hidden="true">&rarr;</span></a>
+        <a class="btn ghost" href="#process">See how it works</a>
+      </div>
+      <p class="trust hr d4"><span>No storefront</span><span>Phone first, in person for the work session</span><span>Weekdays 9 to 5 by appointment</span></p>
+    </div>
+    <aside class="first hr d4" aria-label="What the first conversation covers">
+      <p class="k">The first conversation covers</p>
+      <ol>
+        <li><b>01</b>What is not working, in your words.</li>
+        <li><b>02</b>Which tools and accounts are involved.</li>
+        <li><b>03</b>One first fix worth doing.</li>
+      </ol>
+    </aside>
+  </div>
+</section>
+
+<!-- Owner problems -->
+<section id="problems" class="wash" aria-labelledby="p-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Where it usually breaks</p>
+        <h2 id="p-h">The tool works. The business part does not.</h2>
+      </div>
+      <p class="lede">These are common break points. We do not assume any of them are yours. We look at them together and start with the one that costs you the most.</p>
+    </div>
+    <ol class="rows" data-reveal>
+      <li class="row"><span class="num">01</span><h3>The connector will not authorize.</h3><p>You sign in, it spins, and nothing links up.</p><p class="check"><em>Checked first</em>Who owns the account, what permission it asks for, and which sign in it expects.</p></li>
+      <li class="row"><span class="num">02</span><h3>The automation stopped firing.</h3><p>Nobody notices until a customer does.</p><p class="check"><em>Checked first</em>The trigger, the last run that worked, and what changed since.</p></li>
+      <li class="row"><span class="num">03</span><h3>The instructions will not stick.</h3><p>You explain the business again every session.</p><p class="check"><em>Checked first</em>Where the rules live and whether the tool can actually read them.</p></li>
+      <li class="row"><span class="num">04</span><h3>Follow up depends on memory.</h3><p>Quotes and callbacks slip when the week gets busy.</p><p class="check"><em>Checked first</em>Where requests come in and what should happen next, in order.</p></li>
+      <li class="row"><span class="num">05</span><h3>Customer details live in too many places.</h3><p>Email, a spreadsheet, a phone, a notebook. None of them agree.</p><p class="check"><em>Checked first</em>Which record is the real one.</p></li>
+      <li class="row"><span class="num">06</span><h3>You cannot tell whether it ran.</h3><p>So you do it by hand anyway, just in case.</p><p class="check"><em>Checked first</em>What proof of a run looks like, and who sees it.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Set up / Fix / Connect -->
+<section id="services" aria-labelledby="s-h" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Set up / Fix / Connect</p>
+        <h2 id="s-h">Three kinds of help. You stay in control of all of it.</h2>
+      </div>
+      <p class="lede">Some owners are starting from nothing. Some have a setup that broke. Most need the pieces to talk to each other. The work is the same either way: small, written down, and in your name.</p>
+    </div>
+    <div class="blocks" data-reveal>
+      <article class="block">
+        <span class="num">01</span>
+        <h3>Set it up</h3>
+        <div>
+          <p>Choose the right starting point for how your business actually runs.</p>
+          <ul class="ticks"><li>Accounts in the owner's name</li><li>Least access needed</li><li>Rules written down</li><li>A clear way to turn it off</li></ul>
+        </div>
+      </article>
+      <article class="block">
+        <span class="num">02</span>
+        <h3>Fix it</h3>
+        <div>
+          <p>Find where the chain broke and repair it properly, not with another patch.</p>
+          <ul class="ticks"><li>Broken connectors</li><li>Silent automations</li><li>Drifting instructions</li><li>Fragile workarounds replaced with a direct connection</li></ul>
+        </div>
+      </article>
+      <article class="block">
+        <span class="num">03</span>
+        <h3>Connect it</h3>
+        <div>
+          <p>Your tools share what they need. You approve the decisions that matter.</p>
+          <ul class="ticks"><li>Email and calendar</li><li>Files and customer records</li><li>Follow up</li><li>Approvals where money, customers, or records are touched</li></ul>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <div class="band" aria-labelledby="d-h">
+    <div class="wrap">
+      <p class="eyebrow">How it connects</p>
+      <h2 id="d-h">Your tools on one side. What gets done on the other.</h2>
+      <div class="tabs" role="tablist" aria-label="Diagram states">
+        <button class="tab" role="tab" id="t-setup" aria-selected="true" aria-controls="diagram" data-state="setup"><b>01</b>Set it up</button>
+        <button class="tab" role="tab" id="t-fix" aria-selected="false" aria-controls="diagram" data-state="fix" tabindex="-1"><b>02</b>Fix it</button>
+        <button class="tab" role="tab" id="t-connect" aria-selected="false" aria-controls="diagram" data-state="connect" tabindex="-1"><b>03</b>Connect it</button>
+      </div>
+      <div class="diagram" id="diagram" role="tabpanel" aria-labelledby="t-setup">
+        <div id="svgs"></div>
+        <p class="caption" id="caption" aria-live="polite"><strong>Set it up.</strong> Email, calendar, and files connected in your name, with the rules written down before anything runs.</p>
+        <p class="legend">Owner tools: email, calendar, files, customer list, follow up. Outcomes: answered, booked, updated, reported.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section id="process" class="wash" aria-labelledby="h-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">How it works</p>
+        <h2 id="h-h">Small first. Proven before anything grows.</h2>
+      </div>
+      <p class="lede">Four steps, in order. Nothing moves to the next one until the last one holds.</p>
+    </div>
+    <ol class="steps" data-reveal>
+      <li class="step"><p class="k"><b>01</b>First</p><h3>Conversation</h3><p>Weekdays 9 to 5 by appointment, by phone first. Name the leak or the goal in plain words.</p></li>
+      <li class="step"><p class="k"><b>02</b>Then</p><h3>Small first build</h3><p>In person at your location in Jupiter. One workflow. You sign in. Approval gates wherever money, customers, or records are touched.</p></li>
+      <li class="step"><p class="k"><b>03</b>Then</p><h3>Prove it ran</h3><p>A receipt, a log, or a short report. You see what happened and how to stop it.</p></li>
+      <li class="step"><p class="k"><b>04</b>Only after</p><h3>Keep or expand</h3><p>Fix the next break point once the first one holds. Or stop there. Your call.</p></li>
+    </ol>
+    <div class="statement" data-reveal>
+      <span class="bar2" aria-hidden="true"></span>
+      <p>One business set up properly is worth more than a pile of half finished setups. That is why Jupiter AI takes on very few at a time.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Boundaries -->
+<section id="boundaries" aria-labelledby="b-h">
+  <div class="wrap split">
+    <div data-reveal>
+      <p class="eyebrow">Boundaries</p>
+      <h2 id="b-h">What Jupiter AI does not do.</h2>
+      <p class="lede">Knowing the edges up front saves both of us time.</p>
+    </div>
+    <ul class="nots" data-reveal>
+      <li><span>01</span>No storefront and no walk ins.</li>
+      <li><span>02</span>No enterprise rollout pitch.</li>
+      <li><span>03</span>No taking over your accounts. You sign in and keep control.</li>
+      <li><span>04</span>No black box automation touching customers or money without your approval.</li>
+      <li><span>05</span>No invented reviews, results, or customer names.</li>
+      <li><span>06</span>No pressure to buy a platform before the first useful workflow works.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="wash" aria-labelledby="f-h">
+  <div class="wrap split">
+    <div data-reveal>
+      <p class="eyebrow">FAQ</p>
+      <h2 id="f-h">Plain answers.</h2>
+    </div>
+    <div class="faq" data-reveal>
+      <details><summary>Do I need to already use AI? <span class="pm" aria-hidden="true"></span></summary><p>No. Setting it up is part of the offer. Plenty of owners start from nothing.</p></details>
+      <details><summary>What if I already tried and it broke? <span class="pm" aria-hidden="true"></span></summary><p>That is the fix path. Bring what you tried, and we start from where it stopped working.</p></details>
+      <details><summary>Where do we meet? <span class="pm" aria-hidden="true"></span></summary><p>Phone first, then in person for the work session at your location in Jupiter. Weekdays 9 to 5 by appointment. There is no office to visit.</p></details>
+      <details><summary>What tools can it connect to? <span class="pm" aria-hidden="true"></span></summary><p>Email, calendar, files, and common business apps, checked case by case. No blanket promise until we have looked at your setup.</p></details>
+      <details><summary>Who controls access? <span class="pm" aria-hidden="true"></span></summary><p>You do. Least access needed, accounts in your name, and the way to disconnect named before any work starts.</p></details>
+      <details><summary>What does it cost? <span class="pm" aria-hidden="true"></span></summary><p>Pricing is discussed after the first conversation, before any work starts.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" aria-labelledby="c-h">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2 id="c-h">Start with the problem, not the tool.</h2>
+      </div>
+      <p class="lede">Tell us what is not working, in your own words. No jargon needed.</p>
+    </div>
+    <div class="contact-grid">
+      <form id="form" novalidate data-reveal aria-describedby="form-note">
+        <div class="f"><label for="name">Your name</label><input id="name" name="name" type="text" autocomplete="name"></div>
+        <div class="f"><label for="biz">Business</label><input id="biz" name="business" type="text" autocomplete="organization"></div>
+        <div class="f"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="phone">Phone</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f full"><label for="issue">What is not working</label><textarea id="issue" name="issue"></textarea></div>
+        <div class="f full"><label for="window">Preferred weekday window</label>
+          <select id="window" name="window">
+            <option value="">Choose a window</option>
+            <option>Weekday mornings</option>
+            <option>Weekday midday</option>
+            <option>Weekday afternoons</option>
+            <option>No preference</option>
+          </select>
+        </div>
+        <div class="formfoot">
+          <button class="btn primary" type="submit">Send <span class="arr" aria-hidden="true">&rarr;</span></button>
+          <small id="form-note">Draft mock. At launch this form will send to hello@jup-ai.com. For now it sends nothing and stores nothing.</small>
+        </div>
+        <p class="status" id="status" role="status" hidden>Draft only. Nothing was sent and nothing was stored. At launch, this form will send to hello@jup-ai.com.</p>
+      </form>
+      <aside class="facts" data-reveal aria-label="Contact details">
+        <dl>
+          <div><dt>Where</dt><dd>Jupiter, Florida only</dd></div>
+          <div><dt>When</dt><dd>Weekdays 9 to 5 by appointment</dd></div>
+          <div><dt>How</dt><dd>Phone first, then in person for the work session at your location. No storefront.</dd></div>
+          <div><dt>Email</dt><dd>hello@jup-ai.com</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <a class="mark" href="#top"><i aria-hidden="true"></i>Jupiter AI</a>
+      <p>jup-ai.com</p>
+      <p>Jupiter, Florida. Weekdays 9 to 5 by appointment.</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="#problems">Problems</a></li>
+        <li><a href="#services">Set up / Fix / Connect</a></li>
+        <li><a href="#process">How it works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#top">Back to top</a></li>
+      </ul>
+    </nav>
+    <p class="draftnote">Draft mock. Form sends to hello@jup-ai.com at launch. Nothing is sent or stored in this draft.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Scroll reveal, once only */
+  var els = document.querySelectorAll('[data-reveal]');
+  if (!('IntersectionObserver' in window) || reduce) {
+    els.forEach(function(e){ e.classList.add('in'); });
+  } else {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){ if (en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, {rootMargin:'0px 0px -8% 0px', threshold:0.08});
+    els.forEach(function(e){ io.observe(e); });
+  }
+
+  /* Draft only form */
+  var form = document.getElementById('form'), status = document.getElementById('status');
+  form.addEventListener('submit', function(ev){ ev.preventDefault(); status.hidden = false; status.focus && status.setAttribute('tabindex','-1'); status.focus(); });
+
+  /* Connection diagram */
+  var NS = 'http://www.w3.org/2000/svg';
+  var tools = ['Email','Calendar','Files','Customer list','Follow up'];
+  var outs = ['Answered','Booked','Updated','Reported'];
+  var STATES = {
+    setup:   {t:[0,1,2], o:[0,1], cap:'<strong>Set it up.</strong> Email, calendar, and files connected in your name, with the rules written down before anything runs.'},
+    fix:     {t:[3,4],   o:[2,3], cap:'<strong>Fix it.</strong> Customer records and follow up repaired with a direct connection, and a report that shows the run happened.'},
+    connect: {t:[0,1,2,3,4], o:[0,1,2,3], cap:'<strong>Connect it.</strong> Everything shares what it needs. Anything touching money, customers, or records waits for your approval.'}
+  };
+  var LAYOUTS = {
+    d:{w:960,h:440, tx:150, cx:480, cy:226, ox:810, ty0:70, ty1:390, oy0:110, oy1:350, r:44, side:'out', colY:28},
+    m:{w:360,h:430, tx:112, cx:190, cy:226, ox:266, ty0:72, ty1:384, oy0:112, oy1:344, r:40, side:'in', colY:30}
+  };
+  function el(n,a){ var e=document.createElementNS(NS,n); for (var k in a) e.setAttribute(k,a[k]); return e; }
+  function curve(x1,y1,x2,y2){ var dx=(x2-x1)*0.55; return 'M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+' '+(x2-dx)+' '+y2+' '+x2+' '+y2; }
+
+  var diagrams = [];
+  function build(key){
+    var L = LAYOUTS[key];
+    var svg = el('svg',{viewBox:'0 0 '+L.w+' '+L.h, 'class':key, role:'img', 'aria-label':'Diagram: owner tools on the left connect through Jupiter AI to outcomes on the right.'});
+    var gL = el('g',{}), gN = el('g',{}), gP = el('g',{});
+    svg.appendChild(gL); svg.appendChild(gN); svg.appendChild(gP);
+    var colT = el('text',{x: key==='d'? L.tx : 8, y:L.colY, 'class':'col', 'text-anchor': key==='d'?'end':'start'}); colT.textContent='YOUR TOOLS';
+    var colO = el('text',{x: key==='d'? L.ox : L.w-8, y:L.colY, 'class':'col', 'text-anchor': key==='d'?'start':'end'}); colO.textContent='OUTCOMES';
+    gN.appendChild(colT); gN.appendChild(colO);
+    var D = {svg:svg, inL:[], outL:[], tD:[], oD:[], tT:[], oT:[], pulses:gP, L:L};
+    tools.forEach(function(name,i){
+      var y = L.ty0 + i*(L.ty1-L.ty0)/(tools.length-1);
+      var p = el('path',{d:curve(L.tx,y,L.cx-L.r,L.cy),'class':'ln draw'}); gL.appendChild(p); D.inL.push(p);
+      var c = el('circle',{cx:L.tx,cy:y,r:6,'class':'dot'}); gN.appendChild(c); D.tD.push(c);
+      var t = el('text',{x: key==='d'? L.tx-18 : L.tx-14, y:y+5,'class':'lbl','text-anchor':'end'}); t.textContent=name; gN.appendChild(t); D.tT.push(t);
+      if (key==='m') t.setAttribute('font-size','12.5');
+    });
+    outs.forEach(function(name,i){
+      var y = L.oy0 + i*(L.oy1-L.oy0)/(outs.length-1);
+      var p = el('path',{d:curve(L.cx+L.r,L.cy,L.ox,y),'class':'ln draw'}); gL.appendChild(p); D.outL.push(p);
+      var c = el('circle',{cx:L.ox,cy:y,r:6,'class':'dot'}); gN.appendChild(c); D.oD.push(c);
+      var t = el('text',{x: key==='d'? L.ox+18 : L.ox+14, y:y+5,'class':'lbl','text-anchor':'start'}); t.textContent=name; gN.appendChild(t); D.oT.push(t);
+      if (key==='m') t.setAttribute('font-size','12.5');
+    });
+    var hub = el('circle',{cx:L.cx,cy:L.cy,r:L.r,'class':'hub'}); gN.appendChild(hub);
+    var ring = el('circle',{cx:L.cx,cy:L.cy,r:L.r+8,fill:'none',stroke:'rgba(0,201,156,.55)','stroke-width':1}); gN.appendChild(ring);
+    var ht = el('text',{x:L.cx,y:L.cy+5,'class':'hubt','text-anchor':'middle'}); ht.textContent='Jupiter AI'; gN.appendChild(ht);
+    if (key==='m') ht.setAttribute('font-size','11.5');
+    document.getElementById('svgs').appendChild(svg);
+    [].concat(D.inL,D.outL).forEach(function(p){ p.style.setProperty('--len', Math.ceil(p.getTotalLength())+1); });
+    diagrams.push(D);
+  }
+  build('d'); build('m');
+
+  var current = 'setup', active = [];
+  function setState(s){
+    current = s;
+    var S = STATES[s];
+    diagrams.forEach(function(D){
+      D.inL.forEach(function(p,i){ var on=S.t.indexOf(i)>-1; p.classList.toggle('on',on); D.tD[i].classList.toggle('on',on); D.tT[i].classList.toggle('on',on); });
+      D.outL.forEach(function(p,i){ var on=S.o.indexOf(i)>-1; p.classList.toggle('on',on); D.oD[i].classList.toggle('on',on); D.oT[i].classList.toggle('on',on); });
+      while (D.pulses.firstChild) D.pulses.removeChild(D.pulses.firstChild);
+      D.active = [];
+      if (!reduce){
+        S.t.forEach(function(ti,k){ S.o.forEach(function(oi,j){
+          if (s==='connect' && (k+j)%2) return; /* fewer pulses when everything is on, keeps it calm */
+          var c = el('circle',{r:4,'class':'pulse',opacity:0}); D.pulses.appendChild(c);
+          D.active.push({a:D.inL[ti], b:D.outL[oi], c:c, off:(k*0.23+j*0.37)%1});
+        }); });
+      }
+    });
+    document.querySelectorAll('.tab').forEach(function(t){
+      var on = t.dataset.state===s; t.setAttribute('aria-selected',on); t.tabIndex = on?0:-1;
+      if (on) document.getElementById('diagram').setAttribute('aria-labelledby',t.id);
+    });
+    document.getElementById('caption').innerHTML = S.cap;
+  }
+
+  /* Pulse travel: one slow trip from tool to hub to outcome, transform and opacity only */
+  var PERIOD = 3600, running = false, t0 = performance.now();
+  function frame(now){
+    if (!running) return;
+    var ph = ((now - t0) % PERIOD) / PERIOD;
+    diagrams.forEach(function(D){
+      if (!D.active || D.svg.getBoundingClientRect().width === 0) return;
+      D.active.forEach(function(P){
+        var u = (ph + P.off) % 1, path, f;
+        if (u < 0.5){ path = P.a; f = u/0.5; } else { path = P.b; f = (u-0.5)/0.5; }
+        var len = path.getTotalLength(), pt = path.getPointAtLength(f*len);
+        P.c.setAttribute('transform','translate('+pt.x.toFixed(1)+' '+pt.y.toFixed(1)+')');
+        var fade = Math.min(1, u*8, (1-u)*8);
+        P.c.setAttribute('opacity', (0.95*fade).toFixed(2));
+      });
+    });
+    requestAnimationFrame(frame);
+  }
+
+  var order = ['setup','fix','connect'], timer = null, userPicked = false;
+  function auto(){ if (reduce || userPicked) return; clearInterval(timer); timer = setInterval(function(){ setState(order[(order.indexOf(current)+1)%3]); }, 5200); }
+  function stopAuto(){ clearInterval(timer); timer = null; }
+
+  var tabs = [].slice.call(document.querySelectorAll('.tab'));
+  tabs.forEach(function(t,i){
+    t.addEventListener('click', function(){ userPicked = true; stopAuto(); setState(t.dataset.state); });
+    t.addEventListener('keydown', function(e){
+      var n = null;
+      if (e.key==='ArrowRight') n = tabs[(i+1)%3]; else if (e.key==='ArrowLeft') n = tabs[(i+2)%3];
+      if (n){ e.preventDefault(); n.focus(); n.click(); }
+    });
+  });
+
+  if (reduce){
+    setState('connect');
+  } else {
+    setState('setup');
+    var band = document.querySelector('.band');
+    if ('IntersectionObserver' in window){
+      new IntersectionObserver(function(en){
+        en.forEach(function(x){
+          if (x.isIntersecting){
+            diagrams.forEach(function(D){ D.svg.classList.add('drawn'); });
+            if (!running){ running = true; t0 = performance.now(); requestAnimationFrame(frame); }
+            auto();
+          } else { running = false; stopAuto(); }
+        });
+      }, {threshold:0.25}).observe(band);
+    } else {
+      diagrams.forEach(function(D){ D.svg.classList.add('drawn'); });
+      running = true; requestAnimationFrame(frame); auto();
+    }
+  }
+})();
+</script>
+</body>
+</html>
