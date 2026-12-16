@@ -7,7 +7,10 @@
 <meta name="description" content="Local AI help for Jupiter business owners. Set it up, fix it, connect it to your business. Weekdays 9 to 5 by appointment. Phone first, then in person for the work session at your location in Jupiter, Florida.">
 <!-- Confirm canonical before launch -->
 <link rel="canonical" href="https://jup-ai.com/">
-<link rel="icon" type="image/png" href="favicon.png">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-3.0%2029%20342%20342%22%20role%3D%22img%22%20aria-label%3D%22Jupiter%20AI%22%3E%3Cpath%20fill%3D%22%230d2d6b%22%20d%3D%22M120%2071%20L165%2033%20L175%2033%20L222%2071%20Z%22/%3E%3Cpath%20fill%3D%22%230d2d6b%22%20fill-rule%3D%22evenodd%22%20d%3D%22M133%2071%20H207%20V118%20H133%20Z%20M150%2083%20H194%20V118%20H150%20Z%22/%3E%3Crect%20fill%3D%22%230d2d6b%22%20x%3D%22120%22%20y%3D%22118%22%20width%3D%22102%22%20height%3D%2222%22/%3E%3Cpath%20fill%3D%22%230d2d6b%22%20d%3D%22M131%20140%20H213%20V162.12%20L124%20240%20Z%22/%3E%3Cpath%20fill%3D%22%230069AA%22%20d%3D%22M172%2099%20L297%2064%20V134%20Z%22/%3E%3Cpath%20fill%3D%22%230d2d6b%22%20d%3D%22M214%20187.25%20L241%20163.62%20V266%20A101%20101%200%200%201%2039%20266%20V246%20H111%20V266%20H66%20A74%2074%200%200%200%20214%20266%20Z%22/%3E%3Cpath%20fill%3D%22%23006699%22%20d%3D%22M172%20224.0%20L190%20208.25%20V266%20A50%2050%200%200%201%2090%20266%20H110%20A31%2031%200%200%200%20172%20266%20Z%22/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jup-ai.com/">
 <meta property="og:title" content="Jupiter AI | Local AI help for Jupiter business owners">
@@ -44,12 +47,19 @@ a{color:var(--blue)}
 .skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:6px;z-index:50}
 .skip:focus{top:12px}
 
+
+/* Jupiter AI lockup: Beacon Mark plus outlined Inter Bold wordmark.
+   --h is the icon height. Wordmark cap height is vertically centered on the icon. */
+.lockup{--h:48px;display:inline-flex;align-items:flex-start;gap:calc(var(--h)*.16);text-decoration:none;padding:4px 0;line-height:0;flex:none}
+.lockup .bm{height:var(--h);width:calc(var(--h)*0.7886);display:block;overflow:visible}
+.lockup .wm{height:calc(var(--h)*0.4427);width:auto;display:block;margin-top:calc(var(--h)*0.3271);margin-bottom:calc(var(--h)*0.2302)}
+.lockup:focus-visible{outline-offset:6px}
+.foot .lockup{--h:44px}
+@media (max-width:820px){.bar .lockup{--h:42px}}
+
 /* Top bar */
 header.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;gap:32px;min-height:68px}
-.mark{font-weight:750;font-size:20px;line-height:1;letter-spacing:-.01em;color:var(--navy);text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px}
-.mark i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
-.brand-logo__mark{height:32px;width:auto;display:block}
+.bar .wrap{display:flex;align-items:center;gap:32px;min-height:76px}
 nav.top ul{list-style:none;display:flex;gap:4px;margin:0;padding:0}
 nav.top a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--body);text-decoration:none;font-size:14.5px;font-weight:550;border-radius:6px;white-space:nowrap}
 nav.top a:hover{color:var(--navy);background:var(--tint)}
@@ -63,7 +73,7 @@ h2{font-size:clamp(30px,4.2vw,48px);line-height:1.08;font-weight:750;max-width:1
 h3{font-size:22px;line-height:1.25;font-weight:700}
 .lede{font-size:19px;color:var(--body);max-width:56ch;margin:22px 0 0}
 
-section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line);scroll-margin-top:68px}
+section{padding:clamp(72px,10vw,128px) 0;border-top:1px solid var(--line);scroll-margin-top:76px}
 section.wash{background:var(--wash)}
 
 /* Hero */
@@ -152,7 +162,7 @@ svg .dot.on{fill:var(--teal);stroke:var(--teal)}
 svg .lbl{fill:rgba(200,224,236,.75);font-family:var(--font);font-size:15px;font-weight:550;transition:fill .5s ease}
 svg .lbl.on{fill:#fff}
 svg .col{fill:rgba(200,224,236,.75);font-family:var(--font);font-size:11.5px;font-weight:700;letter-spacing:.14em}
-svg .hub{fill:var(--deep);stroke:rgba(255,255,255,.55);stroke-width:1.5}
+svg .hub{fill:var(--navy);stroke:rgba(255,255,255,.55);stroke-width:1.5}
 svg .hubt{fill:#fff;font-family:var(--font);font-size:16px;font-weight:700}
 svg .pulse{fill:var(--teal)}
 .js svg .draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len)}
@@ -212,8 +222,7 @@ button.btn{border:0;cursor:pointer;font-family:inherit}
 /* Footer */
 footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40px;font-size:14.5px;color:var(--muted)}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}
-.foot .mark{font-size:18px}
-.foot p{margin:6px 0 0}
+.foot .foot p{margin:6px 0 0}
 .foot ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 4px}
 .foot ul a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--body);text-decoration:none}
 .foot ul a:hover{color:var(--navy);text-decoration:underline}
@@ -272,7 +281,7 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
 
 <header class="bar">
   <div class="wrap">
-    <a class="mark" href="#top" aria-label="Jupiter AI, back to top"><img src="favicon.png" alt="" style="height:48px;width:auto;display:block">Jupiter AI</a>
+    <a class="lockup" href="#top" aria-label="Jupiter AI, back to top"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 24 276 350" class="bm" aria-hidden="true" focusable="false"><path fill="#0d2d6b" d="M120 71 L165 33 L175 33 L222 71 Z"/><path fill="#0d2d6b" fill-rule="evenodd" d="M133 71 H207 V118 H133 Z M150 83 H194 V118 H150 Z"/><rect fill="#0d2d6b" x="120" y="118" width="102" height="22"/><path fill="#0d2d6b" d="M131 140 H213 V162.12 L124 240 Z"/><path fill="#0069AA" d="M172 99 L297 64 V134 Z"/><path fill="#0d2d6b" d="M214 187.25 L241 163.62 V266 A101 101 0 0 1 39 266 V246 H111 V266 H66 A74 74 0 0 0 214 266 Z"/><path fill="#006699" d="M172 224.0 L190 208.25 V266 A50 50 0 0 1 90 266 H110 A31 31 0 0 0 172 266 Z"/></svg><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1490 9451 1908" aria-hidden="true" focusable="false"><path fill="#0d2d6b" d="M567 20Q335 20 201.5 -101.5Q68 -223 68 -448V-535H373V-443Q373 -336 425.5 -281.0Q478 -226 567 -226Q656 -226 708.0 -281.0Q760 -336 760 -444V-1490H1062V-449Q1062 -223 930.0 -101.5Q798 20 567 20Z M1669.04 14Q1553.04 14 1466.04 -36.5Q1379.04 -87 1331.54 -181.5Q1284.04 -276 1284.04 -407V-1118H1584.04V-459Q1584.04 -355 1638.04 -296.0Q1692.04 -237 1786.04 -237Q1850.04 -237 1899.04 -264.5Q1948.04 -292 1975.54 -344.5Q2003.04 -397 2003.04 -471V-1118H2304.04V0H2020.04L2016.04 -279H2033.04Q1989.04 -138 1898.54 -62.0Q1808.04 14 1669.04 14Z M2518.08 418V-1118H2813.08V-930H2827.08Q2848.08 -974 2886.58 -1021.0Q2925.08 -1068 2988.08 -1100.0Q3051.08 -1132 3146.08 -1132Q3270.08 -1132 3373.08 -1068.0Q3476.08 -1004 3537.58 -876.0Q3599.08 -748 3599.08 -557Q3599.08 -371 3539.08 -242.5Q3479.08 -114 3376.08 -47.5Q3273.08 19 3144.08 19Q3053.08 19 2990.08 -12.0Q2927.08 -43 2887.58 -88.5Q2848.08 -134 2827.08 -179H2818.08V418ZM3052.08 -222Q3130.08 -222 3183.58 -265.0Q3237.08 -308 3264.58 -384.0Q3292.08 -460 3292.08 -558Q3292.08 -656 3264.58 -731.0Q3237.08 -806 3184.08 -849.0Q3131.08 -892 3052.08 -892Q2975.08 -892 2921.08 -850.5Q2867.08 -809 2839.08 -734.5Q2811.08 -660 2811.08 -558Q2811.08 -457 2839.58 -381.5Q2868.08 -306 2922.08 -264.0Q2976.08 -222 3052.08 -222Z M3768.12 0V-1118H4068.12V0ZM3918.12 -1264Q3850.12 -1264 3802.12 -1309.0Q3754.12 -1354 3754.12 -1418Q3754.12 -1482 3802.12 -1527.0Q3850.12 -1572 3918.12 -1572Q3986.12 -1572 4034.62 -1527.5Q4083.12 -1483 4083.12 -1418Q4083.12 -1354 4034.62 -1309.0Q3986.12 -1264 3918.12 -1264Z M4837.16 -1118V-889H4174.16V-1118ZM4328.16 -1384H4628.16V-327Q4628.16 -274 4651.66 -248.5Q4675.16 -223 4730.16 -223Q4747.16 -223 4778.16 -227.5Q4809.16 -232 4825.16 -236L4868.16 -11Q4818.16 4 4768.66 10.0Q4719.16 16 4674.16 16Q4506.16 16 4417.16 -66.0Q4328.16 -148 4328.16 -301Z M5496.2 22Q5325.2 22 5201.2 -48.0Q5077.2 -118 5010.7 -247.0Q4944.2 -376 4944.2 -553Q4944.2 -726 5010.2 -856.0Q5076.2 -986 5197.2 -1059.0Q5318.2 -1132 5481.2 -1132Q5591.2 -1132 5686.2 -1097.0Q5781.2 -1062 5853.2 -991.5Q5925.2 -921 5965.7 -815.0Q6006.2 -709 6006.2 -565V-481H5067.2V-669H5859.2L5719.2 -619Q5719.2 -706 5692.7 -770.5Q5666.2 -835 5613.7 -870.5Q5561.2 -906 5484.2 -906Q5406.2 -906 5351.7 -870.0Q5297.2 -834 5269.2 -772.5Q5241.2 -711 5241.2 -632V-499Q5241.2 -402 5273.7 -336.0Q5306.2 -270 5364.7 -237.0Q5423.2 -204 5501.2 -204Q5554.2 -204 5597.2 -219.0Q5640.2 -234 5670.7 -263.5Q5701.2 -293 5717.2 -336L5989.2 -285Q5962.2 -193 5895.2 -123.5Q5828.2 -54 5727.7 -16.0Q5627.2 22 5496.2 22Z M6170.24 0V-1118H6460.24V-923H6472.24Q6503.24 -1027 6575.74 -1080.0Q6648.24 -1133 6742.24 -1133Q6765.24 -1133 6792.24 -1130.5Q6819.24 -1128 6839.24 -1123V-855Q6819.24 -862 6781.24 -866.0Q6743.24 -870 6709.24 -870Q6641.24 -870 6586.24 -840.5Q6531.24 -811 6500.74 -758.5Q6470.24 -706 6470.24 -636V0Z"/><path fill="#006699" d="M7416.76 0 7925.76 -1490H8325.76L8847.76 0H8508.76L8269.76 -719Q8226.76 -858 8182.26 -1023.5Q8137.76 -1189 8088.76 -1385H8155.76Q8107.76 -1188 8066.26 -1021.5Q8024.76 -855 7983.76 -719L7753.76 0ZM7734.76 -346V-585H8529.76V-346Z M9316.28 -1490V0H9011.28V-1490Z"/></svg></a>
     <nav class="top" aria-label="Sections">
       <ul>
         <li><a href="#problems">Problems</a></li>
@@ -501,7 +510,7 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
 <footer>
   <div class="wrap foot">
     <div>
-      <a class="mark" href="#top"><img src="favicon.png" alt="" style="height:48px;width:auto;display:block">Jupiter AI</a>
+      <a class="lockup" href="#top" aria-label="Jupiter AI, back to top of page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="30 24 276 350" class="bm" aria-hidden="true" focusable="false"><path fill="#0d2d6b" d="M120 71 L165 33 L175 33 L222 71 Z"/><path fill="#0d2d6b" fill-rule="evenodd" d="M133 71 H207 V118 H133 Z M150 83 H194 V118 H150 Z"/><rect fill="#0d2d6b" x="120" y="118" width="102" height="22"/><path fill="#0d2d6b" d="M131 140 H213 V162.12 L124 240 Z"/><path fill="#0069AA" d="M172 99 L297 64 V134 Z"/><path fill="#0d2d6b" d="M214 187.25 L241 163.62 V266 A101 101 0 0 1 39 266 V246 H111 V266 H66 A74 74 0 0 0 214 266 Z"/><path fill="#006699" d="M172 224.0 L190 208.25 V266 A50 50 0 0 1 90 266 H110 A31 31 0 0 0 172 266 Z"/></svg><svg class="wm" xmlns="http://www.w3.org/2000/svg" viewBox="0 -1490 9451 1908" aria-hidden="true" focusable="false"><path fill="#0d2d6b" d="M567 20Q335 20 201.5 -101.5Q68 -223 68 -448V-535H373V-443Q373 -336 425.5 -281.0Q478 -226 567 -226Q656 -226 708.0 -281.0Q760 -336 760 -444V-1490H1062V-449Q1062 -223 930.0 -101.5Q798 20 567 20Z M1669.04 14Q1553.04 14 1466.04 -36.5Q1379.04 -87 1331.54 -181.5Q1284.04 -276 1284.04 -407V-1118H1584.04V-459Q1584.04 -355 1638.04 -296.0Q1692.04 -237 1786.04 -237Q1850.04 -237 1899.04 -264.5Q1948.04 -292 1975.54 -344.5Q2003.04 -397 2003.04 -471V-1118H2304.04V0H2020.04L2016.04 -279H2033.04Q1989.04 -138 1898.54 -62.0Q1808.04 14 1669.04 14Z M2518.08 418V-1118H2813.08V-930H2827.08Q2848.08 -974 2886.58 -1021.0Q2925.08 -1068 2988.08 -1100.0Q3051.08 -1132 3146.08 -1132Q3270.08 -1132 3373.08 -1068.0Q3476.08 -1004 3537.58 -876.0Q3599.08 -748 3599.08 -557Q3599.08 -371 3539.08 -242.5Q3479.08 -114 3376.08 -47.5Q3273.08 19 3144.08 19Q3053.08 19 2990.08 -12.0Q2927.08 -43 2887.58 -88.5Q2848.08 -134 2827.08 -179H2818.08V418ZM3052.08 -222Q3130.08 -222 3183.58 -265.0Q3237.08 -308 3264.58 -384.0Q3292.08 -460 3292.08 -558Q3292.08 -656 3264.58 -731.0Q3237.08 -806 3184.08 -849.0Q3131.08 -892 3052.08 -892Q2975.08 -892 2921.08 -850.5Q2867.08 -809 2839.08 -734.5Q2811.08 -660 2811.08 -558Q2811.08 -457 2839.58 -381.5Q2868.08 -306 2922.08 -264.0Q2976.08 -222 3052.08 -222Z M3768.12 0V-1118H4068.12V0ZM3918.12 -1264Q3850.12 -1264 3802.12 -1309.0Q3754.12 -1354 3754.12 -1418Q3754.12 -1482 3802.12 -1527.0Q3850.12 -1572 3918.12 -1572Q3986.12 -1572 4034.62 -1527.5Q4083.12 -1483 4083.12 -1418Q4083.12 -1354 4034.62 -1309.0Q3986.12 -1264 3918.12 -1264Z M4837.16 -1118V-889H4174.16V-1118ZM4328.16 -1384H4628.16V-327Q4628.16 -274 4651.66 -248.5Q4675.16 -223 4730.16 -223Q4747.16 -223 4778.16 -227.5Q4809.16 -232 4825.16 -236L4868.16 -11Q4818.16 4 4768.66 10.0Q4719.16 16 4674.16 16Q4506.16 16 4417.16 -66.0Q4328.16 -148 4328.16 -301Z M5496.2 22Q5325.2 22 5201.2 -48.0Q5077.2 -118 5010.7 -247.0Q4944.2 -376 4944.2 -553Q4944.2 -726 5010.2 -856.0Q5076.2 -986 5197.2 -1059.0Q5318.2 -1132 5481.2 -1132Q5591.2 -1132 5686.2 -1097.0Q5781.2 -1062 5853.2 -991.5Q5925.2 -921 5965.7 -815.0Q6006.2 -709 6006.2 -565V-481H5067.2V-669H5859.2L5719.2 -619Q5719.2 -706 5692.7 -770.5Q5666.2 -835 5613.7 -870.5Q5561.2 -906 5484.2 -906Q5406.2 -906 5351.7 -870.0Q5297.2 -834 5269.2 -772.5Q5241.2 -711 5241.2 -632V-499Q5241.2 -402 5273.7 -336.0Q5306.2 -270 5364.7 -237.0Q5423.2 -204 5501.2 -204Q5554.2 -204 5597.2 -219.0Q5640.2 -234 5670.7 -263.5Q5701.2 -293 5717.2 -336L5989.2 -285Q5962.2 -193 5895.2 -123.5Q5828.2 -54 5727.7 -16.0Q5627.2 22 5496.2 22Z M6170.24 0V-1118H6460.24V-923H6472.24Q6503.24 -1027 6575.74 -1080.0Q6648.24 -1133 6742.24 -1133Q6765.24 -1133 6792.24 -1130.5Q6819.24 -1128 6839.24 -1123V-855Q6819.24 -862 6781.24 -866.0Q6743.24 -870 6709.24 -870Q6641.24 -870 6586.24 -840.5Q6531.24 -811 6500.74 -758.5Q6470.24 -706 6470.24 -636V0Z"/><path fill="#006699" d="M7416.76 0 7925.76 -1490H8325.76L8847.76 0H8508.76L8269.76 -719Q8226.76 -858 8182.26 -1023.5Q8137.76 -1189 8088.76 -1385H8155.76Q8107.76 -1188 8066.26 -1021.5Q8024.76 -855 7983.76 -719L7753.76 0ZM7734.76 -346V-585H8529.76V-346Z M9316.28 -1490V0H9011.28V-1490Z"/></svg></a>
     </div>
     <nav aria-label="Footer">
       <ul>
@@ -545,8 +554,8 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
     connect: {t:[0,1,2,3,4], o:[0,1,2,3], cap:'<strong>Connect it.</strong> Everything shares what it needs. Anything touching money, customers, or records waits for your approval.'}
   };
   var LAYOUTS = {
-    d:{w:960,h:440, tx:150, cx:480, cy:226, ox:810, ty0:70, ty1:390, oy0:110, oy1:350, r:44, side:'out', colY:28},
-    m:{w:360,h:430, tx:112, cx:190, cy:226, ox:266, ty0:72, ty1:384, oy0:112, oy1:344, r:40, side:'in', colY:30}
+    d:{w:960,h:440, tx:150, cx:480, cy:226, ox:810, ty0:70, ty1:390, oy0:110, oy1:350, r:56, side:'out', colY:28},
+    m:{w:360,h:430, tx:112, cx:190, cy:226, ox:266, ty0:72, ty1:384, oy0:112, oy1:344, r:46, side:'in', colY:30}
   };
   function el(n,a){ var e=document.createElementNS(NS,n); for (var k in a) e.setAttribute(k,a[k]); return e; }
   function curve(x1,y1,x2,y2){ var dx=(x2-x1)*0.55; return 'M'+x1+' '+y1+' C'+(x1+dx)+' '+y1+' '+(x2-dx)+' '+y2+' '+x2+' '+y2; }
@@ -577,7 +586,9 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
     });
     var hub = el('circle',{cx:L.cx,cy:L.cy,r:L.r,'class':'hub'}); gN.appendChild(hub);
     var ring = el('circle',{cx:L.cx,cy:L.cy,r:L.r+8,fill:'none',stroke:'rgba(0,201,156,.55)','stroke-width':1}); gN.appendChild(ring);
-    var ht = el('image',{x:L.cx-28,y:L.cy-38,width:56,height:76,href:'beacon-blue.png','aria-hidden':'true'}); gN.appendChild(ht);
+    var hs = (L.r-5)/222.87;
+    var ht = el('g',{transform:'translate('+(L.cx-168.0*hs).toFixed(2)+' '+(L.cy-199.0*hs).toFixed(2)+') scale('+hs.toFixed(4)+')','aria-hidden':'true','class':'hubmark'});
+    ht.innerHTML = "<path fill='#ffffff' d='M120 71 L165 33 L175 33 L222 71 Z'/><path fill='#ffffff' fill-rule='evenodd' d='M133 71 H207 V118 H133 Z M150 83 H194 V118 H150 Z'/><rect fill='#ffffff' x='120' y='118' width='102' height='22'/><path fill='#ffffff' d='M131 140 H213 V162.12 L124 240 Z'/><path fill='#00C99C' d='M172 99 L297 64 V134 Z'/><path fill='#ffffff' d='M214 187.25 L241 163.62 V266 A101 101 0 0 1 39 266 V246 H111 V266 H66 A74 74 0 0 0 214 266 Z'/><path fill='#c8e0ec' d='M172 224.0 L190 208.25 V266 A50 50 0 0 1 90 266 H110 A31 31 0 0 0 172 266 Z'/>"; gN.appendChild(ht);
     document.getElementById('svgs').appendChild(svg);
     [].concat(D.inL,D.outL).forEach(function(p){ p.style.setProperty('--len', Math.ceil(p.getTotalLength())+1); });
     diagrams.push(D);
