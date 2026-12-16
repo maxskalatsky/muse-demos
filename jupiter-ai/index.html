@@ -577,8 +577,7 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
     });
     var hub = el('circle',{cx:L.cx,cy:L.cy,r:L.r,'class':'hub'}); gN.appendChild(hub);
     var ring = el('circle',{cx:L.cx,cy:L.cy,r:L.r+8,fill:'none',stroke:'rgba(0,201,156,.55)','stroke-width':1}); gN.appendChild(ring);
-    var ht = el('text',{x:L.cx,y:L.cy+5,'class':'hubt','text-anchor':'middle'}); ht.textContent='Jupiter AI'; gN.appendChild(ht);
-    if (key==='m') ht.setAttribute('font-size','11.5');
+    var ht = el('image',{x:L.cx-22,y:L.cy-30,width:44,height:60,href:'beacon-blue.png','aria-hidden':'true'}); gN.appendChild(ht);
     document.getElementById('svgs').appendChild(svg);
     [].concat(D.inL,D.outL).forEach(function(p){ p.style.setProperty('--len', Math.ceil(p.getTotalLength())+1); });
     diagrams.push(D);
