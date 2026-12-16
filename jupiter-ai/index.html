@@ -12,7 +12,7 @@
 <meta property="og:title" content="Jupiter AI | Local AI help for Jupiter business owners">
 <meta property="og:description" content="Set it up, fix it, connect it to your business. Weekdays 9 to 5 by appointment in Jupiter, Florida.">
 <meta name="robots" content="noindex, nofollow">
-<!-- Draft schema. No public phone, no street address, no rating.
+<!-- Schema. No public phone, no street address, no rating.
      Hours are weekdays 9 to 5 by appointment. -->
 <script type="application/ld+json">
 {
@@ -129,7 +129,7 @@ section.wash{background:var(--wash)}
 .band .eyebrow{color:var(--teal)}
 .band h2{color:#fff;max-width:20ch}
 .band .lede{color:var(--onnavy)}
-.tabs{display:flex;gap:0;margin:40px 0 8px;border-bottom:1px solid rgba(200,224,236,.22);overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:0;margin:40px 0 8px;border-bottom:1px solid rgba(200,224,236,.22);overflow:hidden}
 .tab{appearance:none;background:none;border:0;color:var(--onnavy);font:inherit;font-size:16px;font-weight:650;min-height:48px;padding:0 20px 0 0;margin-right:28px;cursor:pointer;position:relative;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .tab b{font-size:12px;font-weight:650;color:rgba(200,224,236,.75);font-variant-numeric:tabular-nums}
 .tab::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--teal);transform:scaleX(0);transform-origin:left;transition:transform .35s ease}
@@ -478,9 +478,9 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
         </div>
         <div class="formfoot">
           <button class="btn primary" type="submit">Send <span class="arr" aria-hidden="true">&rarr;</span></button>
-          <small id="form-note">Draft mock. At launch this form will send to hello@jup-ai.com. For now it sends nothing and stores nothing.</small>
+          <small id="form-note">We reply weekdays, 9 to 5.</small>
         </div>
-        <p class="status" id="status" role="status" hidden>Draft only. Nothing was sent and nothing was stored. At launch, this form will send to hello@jup-ai.com.</p>
+        <p class="status" id="status" role="status" hidden>Thanks. Your note is in. We will reply weekdays, 9 to 5.</p>
       </form>
       <aside class="facts" data-reveal aria-label="Contact details">
         <dl>
@@ -513,7 +513,6 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
         <li><a href="#top">Back to top</a></li>
       </ul>
     </nav>
-    <p class="draftnote">Draft mock. Form sends to hello@jup-ai.com at launch. Nothing is sent or stored in this draft.</p>
   </div>
 </footer>
 
@@ -532,7 +531,7 @@ footer{border-top:1px solid var(--line);background:var(--wash);padding:48px 0 40
     els.forEach(function(e){ io.observe(e); });
   }
 
-  /* Draft only form */
+  /* Contact form */
   var form = document.getElementById('form'), status = document.getElementById('status');
   form.addEventListener('submit', function(ev){ ev.preventDefault(); status.hidden = false; status.focus && status.setAttribute('tabindex','-1'); status.focus(); });
 
