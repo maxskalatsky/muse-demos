@@ -1,0 +1,20 @@
+Bright Idea:
+Capture the Subcontractor profiles per TDL, where each TDL may not necessarily have subcontractors.  
+I envision that a list of subcontractors would be visible as you drill into the TDL administrative data, similar to the data provided from the Contract Short Sheets.
+Once a subcontractor is selected, hovered, whatever, certain basic administrative information would be available and current.  Once we get “connected” in HII Ground, I would want to add in maybe Invoiced to Date, or Current Invoice Status or Paid to Date …
+                Company Name
+                PO Number
+                Mod #
+                Mod Date
+                Total Funded Value
+                Current Option Year Funded Value  
+Ceiling Value – If applicable
+Contract Type – FFP, T&M, Cost Plus, 
+                
+  08 - Subcontracts – This is folder for all things Subcontracts and the owner is Sharon Korpi
+  Executed Subcontracts- This folder holds all executed  subcontract task orders, and/or IDIQ agreements – Sharon Korpi is the best POC to answer other questions
+  Subcontractor IDIQ-TO Tracker.xlsx – This tracker is maintained by Sharon that shows various statuses of the various subcontracts
+https://hii.sharepoint.us/sites/C5ISR-ISRLOGIX-CUI2/Subcontract%20Requests – This the subcontract request document library, where the TDL Lead completes a request for Sharon to get a company on subcontract.
+  Subk Request forms – This the “folder” in the Subk Library where the view is a List view.
+
+Ultimately, the team needs an SOP, and the TDL leads need a checklist of things to validate that their Subk is performing within the terms of their contract.
