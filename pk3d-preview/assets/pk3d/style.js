@@ -70,6 +70,29 @@ function mat(name,o){o=o||{};var key=o.map||o.fresh?null:name+JSON.stringify(o);
   m.customProgramCacheKey=function(){return "pk3d-flat";};
   if(key)cache[key]=m;return m;}
 
+/* Painted two tone material for a mesh made of many colored pieces drawn in one go (Build 1, the keeper).
+   Mesh attributes: pkA and pkB, numbers in the names list; pkD, metres to the border between them (above 0 is A, below is B, 9 is all A);
+   pkL, metres to an ink line (9 is none). opts.face: a drawn see through picture laid on by uv. */
+COLORS.skinLow=["#d38c6b","#d38c6b"];               /* goalie-ready.webp, the shaded skin under the chin and inside the ear */
+var PAINT=["shirt","stripe","shorts","skin","hair","hairHi","glove","cuff","sock","sockBand","boot","bootSole","lace","skinLow"];
+/* Where each piece turns to shade. The sprites keep faces and gloves mostly lit. */
+var PAINTSTEP={skin:.36,skinLow:.3,glove:.42,hair:.5,hairHi:.4,shirt:.47};
+function paint(o){o=o||{};var lit=[],sh=[],st=[];PAINT.forEach(function(n){st.push(PAINTSTEP[n]||.5);var a=color(n),b=color(n,true);lit.push(new E.Vector3(a.r,a.g,a.b));sh.push(new E.Vector3(b.r,b.g,b.b));});
+  var ink=PAINT.map(function(n){var c=n==="hair"||n==="hairHi"?color("hair",true):new E.Color(LINES.keeper[0]);return new E.Vector3(c.r,c.g,c.b);}),soft=PAINT.map(function(n){return n==="hairHi"||n==="skinLow"?0:1;}),blank=null;if(!o.face){blank=new E.DataTexture(new Uint8Array(4),1,1);blank.needsUpdate=true;}
+  var u={pkLit:{value:lit},pkSh:{value:sh},pkInk:{value:ink},pkSoft:{value:soft},pkFace:{value:o.face||blank},pkStep:{value:st},pkLine:{value:o.line===undefined?.0045:o.line}};
+  var m=new E.MeshToonMaterial({color:new E.Color(1,1,1),gradientMap:rampTex(),fog:false});m.userData.uniforms=u;
+  m.onBeforeCompile=function(s){Object.keys(u).forEach(function(k){s.uniforms[k]=u[k];});var N=PAINT.length;
+    s.vertexShader=patch(patch(s.vertexShader,"#include <common>","#include <common>\nattribute float pkA; attribute float pkB; attribute float pkD; attribute float pkL; attribute vec3 pkUv;\nvarying vec4 pkV; varying vec3 pkF;"),"#include <begin_vertex>","#include <begin_vertex>\npkV = vec4( pkA, pkB, pkD, pkL ); pkF = pkUv;");
+    var f=patch(s.fragmentShader,"#include <common>","#include <common>\nuniform vec3 pkLit["+N+"]; uniform vec3 pkSh["+N+"]; uniform vec3 pkInk["+N+"]; uniform float pkSoft["+N+"]; uniform sampler2D pkFace; uniform float pkStep["+N+"]; uniform float pkLine;\nvarying vec4 pkV; varying vec3 pkF;");
+    f=patch(f,"#include <lights_toon_fragment>","#include <lights_toon_fragment>\nmaterial.diffuseColor = vec3( 1.0 );");
+    f=patch(f,FLAT,"float pkK = reflectedLight.directDiffuse.r; float pkW = fwidth( pkK ) * 0.7 + 0.02;\n"+
+      "int pkI = int( pkV.x + 0.5 ); int pkJ = int( pkV.y + 0.5 ); float pkT = smoothstep( pkStep[ pkI ] - pkW, pkStep[ pkI ] + pkW, pkK ); float pkE = fwidth( pkV.z ) * 0.7 + 0.0001; float pkM = smoothstep( - pkE, pkE, pkV.z );\n"+
+      "vec3 outgoingLight = mix( mix( pkSh[ pkJ ], pkSh[ pkI ], pkM ), mix( pkLit[ pkJ ], pkLit[ pkI ], pkM ), pkT );\n"+
+      "vec4 pkG = texture2D( pkFace, pkF.xy ); outgoingLight = mix( outgoingLight, pkG.rgb * mix( 0.86, 1.0, pkT ), pkG.a * smoothstep( 0.3, 0.6, pkF.z ) );\n"+
+      "float pkQ = min( abs( pkV.z ) + 9.0 * ( 1.0 - pkSoft[ pkJ ] ), abs( pkV.w ) ); float pkR = fwidth( pkQ ) * 0.8 + 0.0001; outgoingLight = mix( pkInk[ pkI ], outgoingLight, smoothstep( pkLine - pkR, pkLine + pkR, pkQ ) );");
+    s.fragmentShader=f;};
+  m.customProgramCacheKey=function(){return "pk3d-paint";};return m;}
+
 /* Outline: the same mesh again, a little fatter, drawn inside out in one dark color. Bones, morphs and copies still work.
    If a mesh has hard edges, give its geometry an "outline" normal attribute with smoothed normals so corners stay closed. */
 var view={value:1};                                  /* pixels per metre at 1 m, set by view.js */
@@ -99,6 +122,7 @@ function grassShadow(){return new E.ShadowMaterial({color:new E.Color(SHADOW.col
 function haze(){return new E.Fog(new E.Color(HAZE.color),HAZE.near,HAZE.far);}
 
 PK.style={color:color,css:css,mat:mat,outline:outline,light:light,grassShadow:grassShadow,haze:haze,names:Object.keys(COLORS),lines:Object.keys(LINES),view:view};
+PK.style.paint=paint;PK.style.paintNames=PAINT;                    /* Build 1, the keeper */
 /* Game space to 3D space. Rules file: x right, y up, z from the ball to the goal. The engine's z points the other way.
    This is the only place the flip happens. */
 PK.toWorld=function(x,y,z,into){return(into||new E.Vector3()).set(x,y,-z);};
